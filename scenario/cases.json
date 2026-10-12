@@ -1,0 +1,50 @@
+[
+  {
+    "id": "healthy",
+    "provenance": "local_control",
+    "expected_category": "success",
+    "expected_exit": 0,
+    "evidence_pattern": "Ran 1 test",
+    "description": "Unmodified application and tests. The word ERROR appears in an informational line as a future false-positive check."
+  },
+  {
+    "id": "dependency_failure",
+    "provenance": "injected_fault",
+    "expected_category": "dependency_installation",
+    "expected_exit": 1,
+    "evidence_pattern": "No matching distribution found",
+    "description": "Ask pip to install an intentionally nonexistent demonstration package with package indexes disabled. No network access is used."
+  },
+  {
+    "id": "missing_module",
+    "provenance": "injected_fault",
+    "expected_category": "import_failure",
+    "expected_exit": 1,
+    "evidence_pattern": "ModuleNotFoundError: No module named 'report_format'",
+    "description": "Remove the application's own formatting helper from a temporary copy. This represents an incomplete source handoff, not a missing PyPI dependency."
+  },
+  {
+    "id": "missing_input",
+    "provenance": "injected_fault",
+    "expected_category": "file_or_configuration",
+    "expected_exit": 1,
+    "evidence_pattern": "FileNotFoundError:",
+    "description": "Remove the input CSV from a temporary copy, reproducing a missing project input."
+  },
+  {
+    "id": "test_failure",
+    "provenance": "injected_fault",
+    "expected_category": "test_assertion",
+    "expected_exit": 1,
+    "evidence_pattern": "AssertionError:",
+    "description": "Change the test's expected total from 13.00 to 99.00 in a temporary copy. The deliberately incorrect expectation produces a real failing assertion."
+  },
+  {
+    "id": "unknown_failure",
+    "provenance": "injected_fault",
+    "expected_category": "unknown",
+    "expected_exit": 7,
+    "evidence_pattern": "exited with status 7 without diagnostic details",
+    "description": "A Bash step exits with status 7 and no informative cause. The future analyser must avoid inventing a diagnosis."
+  }
+]

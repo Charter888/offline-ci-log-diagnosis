@@ -1,0 +1,2 @@
+# This initial scenario and test framework use only the Python 3.12 standard library.
+# Add exact version pins here if third-party dependencies are introduced later.

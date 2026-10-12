@@ -1,0 +1,15 @@
+# Requires a runner providing Python 3.12 and the venv module.
+# This configuration has not yet been verified on the group's Monash runner.
+stages:
+  - verify
+
+scenario_and_tests:
+  stage: verify
+  script:
+    - bash scripts/setup.sh
+    - bash scripts/test.sh
+    - bash scripts/demo.sh
+  artifacts:
+    when: always
+    paths:
+      - artifacts/logs/
