@@ -2,15 +2,21 @@
 
 The target workflow is a developer receiving a Python project, running checks in an automated job, and identifying a failure.
 A local CSV summary application provides controlled inputs, a verifiable normal result, and reproducible failure logs.
-This is a newly written educational scenario. It does not reuse source code, data, or configuration from the teacher's booking service sample.
+This is a newly written educational scenario: a CSV-reporting application with its own input data, configuration, unittest tests and temporary-copy fault scripts. It does not reuse the teaching team's booking-service application, cancellation/timezone scenario, code, data, configuration, tests or supplied logs. Sharing the broad CI-log diagnosis category does not mean using the supplied sample scenario.
 
-## Developer Pain Point to Validate
+## Prior Development Experience
 
-The target user is a developer in a Python group project who needs to read GitLab job logs.
-The proposed problem is that, after a job fails, the developer must search through environment preparation, installation, test, and cleanup output for the first meaningful error.
-They must distinguish dependency installation, module import, input file, and assertion failures.
-Searching only for `ERROR` can produce false positives and miss Python exceptions.
-This is a design hypothesis, not a fact the team has already observed.
+Before this group project, all three members independently debugged the provided A2 Python CLI. Tai's report dated 7 October 2026 records 15 pytest failures traced to ten functional defects and a separate missing-rich import failure. See the [historical evidence record](prior-experience.md) for sources, member confirmation and scope. This is prior experience, not reuse of A2 code or a claim of pytest support in the new analyser.
+
+## Selection Process and Observed Reporting Requirements
+
+The team compared CI-log diagnosis with Python environment checking for scope and workload. The team selected log diagnosis and developed its own CSV-reporting scenario. The selection preceded the pipeline state in OBS-001; that historical runner inspection is excluded from the selection rationale and pain-point evidence.
+
+The workflow problem is turning raw pass/fail output into a traceable handover record: command, stage, observed failure category, original evidence lines and a justified next check. The target user is a student developer preparing this record for a teammate.
+Tai manually investigated three locally executed cases and Jason personally reproduced and verified all three, inspecting source for both failures.
+Both failures returned exit code 1 but required different diagnostic evidence and follow-up checks. The final status alone could not supply the handover record; members assembled it from the command, traceback or assertion and context. Tai selected and refined four proposed automation tasks through AI-assisted discussion and the checks: normalisation, supported section context, evidence grouping and contextual classification.
+Completed verification concerns real command outcomes, diagnostic evidence, the controlled failure causes and preservation of the original project. Those findings inform the proposed reporting requirements. The familiar, guided and untimed observations do not measure the future tool's improvement.
+The healthy informational `ERROR` line is a regression-test input; neither member misclassified it.
 
 The proposed manual baseline is reading the same raw log, optionally using Week 10 text search methods, and recording the failure stage, category, evidence lines, and next check.
 The future tool will report the same information so classification accuracy, false positives, and the steps or time needed to locate evidence can be compared.
@@ -41,11 +47,10 @@ Faults affect only a temporary project copy, which is cleaned up after execution
 
 ## Case Provenance
 
-The current normal control and five injected fault cases are local experiments.
-They can test a diagnosis tool but do not, by themselves, establish that the team found a genuine developer pain point.
-Evidence for the HD scenario must include the team's own development and CI observations, with members checking the source and cause.
-Record actual observations and injected extensions separately, and report their evaluation results separately.
-Use the [observation record](real-observation.md) for team evidence.
+The normal control and five injected fault cases are local experiments with real command output and simulated GitLab formatting.
+Tai's completed manual triage, Jason's three-case reproduction/source checks and recorded user feedback are documented in the [observation record](real-observation.md).
+These are completed scenario/evidence checks. The reporting functions are proposed design choices; difficult/noisy logs, measured time saving and analyser accuracy are not established by these checks. Analyser implementation and comparative evaluation are planned subsequent work.
+No course GitLab runner is provided. Scenario logs capture actual local commands and exit statuses with simulated section markers following the [GitLab documented format](https://docs.gitlab.com/ci/jobs/job_logs/#create-custom-collapsible-sections). Runner execution is outside scope; retain each local log’s execution provenance.
 
 ## Evaluation Boundaries
 
