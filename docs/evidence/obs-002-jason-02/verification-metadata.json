@@ -1,0 +1,47 @@
+{
+  "record_id": "OBS-002-JASON-02",
+  "scope": "missing-input case only",
+  "collected_at": "2026-10-16T14:26:49+08:00",
+  "reported_executor": "Jason, as reported by Tai Chen in chat",
+  "collection_and_automated_checks": "ChatGPT",
+  "method": "guided, untimed member verification with prior exposure to Tai's conclusions; not blind",
+  "origin": "actual local execution; input deleted from a temporary copy; simulated GitLab markers and final job-status text",
+  "source_directory": "artifacts/jason-missing-input-KR8S0bju",
+  "commit": "68fc86b6cb59daa8e7881c8e4f92f232a6bcc7f0",
+  "branch": "TaiChen_1.0",
+  "python_version": "Python 3.12.14",
+  "checks": {
+    "normal_before_output": {
+      "items": 6,
+      "rows": 3,
+      "total": "13.00"
+    },
+    "normal_before_exit": 0,
+    "missing_input_exit": 1,
+    "missing_input_summary": "FAILED (errors=1)",
+    "missing_input_exception": "FileNotFoundError",
+    "missing_input_path": "artifacts/work/case.ASzOuG/data/items.csv",
+    "reported_file_check_results": [
+      "scenario/csv-report/data/items.csv: OK",
+      "scenario/csv-report/config.json: OK"
+    ],
+    "file_check_exit": 0,
+    "normal_after_output": {
+      "items": 6,
+      "rows": 3,
+      "total": "13.00"
+    },
+    "normal_after_exit": 0,
+    "automated_current_original_hashes_match_before": true,
+    "automated_temporary_directory_absent": true
+  },
+  "original_file_sha256": {
+    "scenario/csv-report/data/items.csv": "2155bb38985b7046d3a98e030012f4e9909cff8e810c965df1885ad2d62ae67a",
+    "scenario/csv-report/config.json": "25e74a507a6294865e2a810ef739110413ecf13fff57ef89802a167dce99f075"
+  },
+  "raw_trace_lf_line_count": 38,
+  "raw_trace_sha256": "c1b39bd9821386e79148cf94b1d65023950ba86e52be13760581a374848fb6e6",
+  "line_number_convention": "LF-delimited physical raw lines; embedded CR does not create an extra line",
+  "final_personal_verification_decision_reported_by_Tai": "Jason confirmed that both original files passed the hash check with exit 0 and normal execution still returned 13.00 with exit 0. This supports that the missing file was confined to the temporary copy and the original input and configuration were unaffected.",
+  "other_case_member_verification": "not established by this missing-input record"
+}

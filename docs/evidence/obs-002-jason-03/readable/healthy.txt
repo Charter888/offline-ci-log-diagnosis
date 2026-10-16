@@ -1,0 +1,23 @@
+0001 LOG_ORIGIN=local_reproduction
+0002 Section markers are simulated; command output and exit status are captured from local execution.
+0003 section_start:1792132084:prepareprepare
+0004 Preparing CSV report project
+0005 Python 3.12.14
+0006 section_end:1792132084:prepare
+0007 section_start:1792132084:installinstall
+0008 No external application dependencies are required.
+0009 section_end:1792132084:install
+0010 section_start:1792132084:testtest
+0011 INFO: ERROR is a searchable word; this line does not indicate a failure.
+0012 $ python -m unittest discover -s tests -v
+0013 test_totals (test_report.ReportTests.test_totals) ... ok
+0014 
+0015 ----------------------------------------------------------------------
+0016 Ran 1 test in 0.000s
+0017 
+0018 OK
+0019 section_end:1792132084:test
+0020 section_start:1792132084:cleanupcleanup
+0021 Temporary workspace cleanup follows.
+0022 section_end:1792132084:cleanup
+0023 Job succeeded

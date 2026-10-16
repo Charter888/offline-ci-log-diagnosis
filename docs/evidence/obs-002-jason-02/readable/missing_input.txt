@@ -1,0 +1,38 @@
+0001 LOG_ORIGIN=local_reproduction
+0002 Section markers are simulated; command output and exit status are captured from local execution.
+0003 section_start:1792131877:prepareprepare
+0004 Preparing CSV report project
+0005 Python 3.12.14
+0006 section_end:1792131877:prepare
+0007 section_start:1792131877:installinstall
+0008 No external application dependencies are required.
+0009 section_end:1792131877:install
+0010 section_start:1792131877:testtest
+0011 INFO: ERROR is a searchable word; this line does not indicate a failure.
+0012 $ python -m unittest discover -s tests -v
+0013 test_totals (test_report.ReportTests.test_totals) ... ERROR
+0014 
+0015 ======================================================================
+0016 ERROR: test_totals (test_report.ReportTests.test_totals)
+0017 ----------------------------------------------------------------------
+0018 Traceback (most recent call last):
+0019   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/tests/test_report.py", line 11, in test_totals
+0020     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
+0021              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+0022   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/report.py", line 19, in summarise
+0023     with input_path.open(encoding="utf-8", newline="") as stream:
+0024          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+0025   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+0026     return io.open(self, mode, buffering, encoding, errors, newline)
+0027            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+0028 FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/data/items.csv'
+0029 
+0030 ----------------------------------------------------------------------
+0031 Ran 1 test in 0.001s
+0032 
+0033 FAILED (errors=1)
+0034 section_end:1792131877:test
+0035 section_start:1792131877:cleanupcleanup
+0036 Temporary workspace cleanup follows.
+0037 section_end:1792131877:cleanup
+0038 ERROR: Job failed: exit code 1

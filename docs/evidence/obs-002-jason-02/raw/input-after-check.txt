@@ -1,0 +1,2 @@
+scenario/csv-report/data/items.csv: OK
+scenario/csv-report/config.json: OK

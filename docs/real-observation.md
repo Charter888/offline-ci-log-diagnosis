@@ -3,14 +3,14 @@
 [Chinese version](real-observation_cn.md) · [README](../README.md)
 
 Each record represents an actual observation. Retain project, commit, and job provenance, and clearly identify injected faults.
-OBS-002 records local execution of six controlled cases; OBS-001 retains the earlier GitLab scheduling inspection. Execution evidence alone does not establish manual investigation effort, member verification or analyser benefit.
+OBS-002 records completed local command execution; OBS-001 records the earlier GitLab scheduling failure. Tai has completed manual, untimed log investigation of three cases. Jason has completed verification and final decisions for all three: healthy, missing input and assertion failure. His checks include fresh execution of each case, source inspection of both failures, calculation for the assertion case and original-file preservation checks for missing input. Actual execution alone does not establish a developer pain point or improvement from the future analyser.
 
 ## OBS-002: Actual local execution of six controlled cases
 
 ### Completed execution and provenance
 
 - Execution: 16 October 2026, 13:31:03–13:31:06, Malaysia (UTC+8).
-- Initial execution snapshot: Collected before the manual investigations and member verification. Execution provenance is retained in the [run metadata](evidence/obs-002/run-metadata.json); subsequent manual work must be recorded separately.
+- Initial execution snapshot: Collected before the manual investigations and member verification. Execution provenance is retained in the [run metadata](evidence/obs-002/run-metadata.json); subsequent manual work is recorded separately below.
 - Environment: macOS 15.7.7, ARM64, Python 3.12.14 in the project virtual environment; no third-party application dependencies.
 - Source: branch `TaiChen_1.0`, commit `68fc86b6cb59daa8e7881c8e4f92f232a6bcc7f0`. Observation documents already had uncommitted edits; execution source was unchanged. No commit or push was made.
 - Commands: `bash scripts/setup.sh`, normal application, `bash scripts/test.sh`, `bash scripts/demo.sh`, then normal application again. Exact arguments, interpreter selection, execution times and statuses are in [run metadata](evidence/obs-002/run-metadata.json).
@@ -35,11 +35,11 @@ Raw bytes are unchanged. Readable copies remove ANSI display sequences and CR ch
 
 The saved logs demonstrate different causes with the same exit code, an informational `ERROR` in a healthy run, and a test failure that requires checking the expected value. They are only 15–40 lines long. Do not describe them as long/noisy logs or claim that a member was confused unless an actual investigation establishes that.
 
-For `test_failure`, the log establishes a mismatch, not whether the application or the test is wrong. Inspection of `run_case.sh` shows deliberate replacement of the temporary test's expected `13.00` with `99.00`. The original CSV calculation is `2×3.50 + 3×1.20 + 1×2.40 = 13.00`; the unchanged application produced that result before and after. This is a source-level check, recorded separately from log-based diagnosis and manual member verification.
+For `test_failure`, the log establishes a mismatch, not whether the application or the test is wrong. Inspection of `run_case.sh` shows deliberate replacement of the temporary test's expected `13.00` with `99.00`. The original CSV calculation is `2×3.50 + 3×1.20 + 1×2.40 = 13.00`; the unchanged application produced that result before and after. Jason subsequently verified this through calculation, source inspection and reproduction, as recorded below.
 
 ### Status and next action
 
-**Completed:** local execution, evidence preservation, reproduction checks and automatic source-isolation checks. **Not established by this execution snapshot:** member investigation, independent member verification, practical workflow need or analyser improvement; these must be recorded separately. No diagnosis tool has been evaluated.
+**Completed:** local execution, evidence preservation, reproduction checks, automatic source-isolation checks, Tai's manual, untimed investigation of three logs, and Jason's verification and final decisions for `healthy`, `missing_input` and `test_failure`. **Pending:** a team judgement about the workflow need. No diagnosis tool has been evaluated. Member verification of these three cases does not establish member verification of the other three development cases.
 
 Use the procedure and blank forms below. These existing development cases and their answers have already been discussed with Tai. Treat this as an initial user observation or familiarisation exercise, not a blind test, a held-out set or an unbiased efficiency baseline. Neutral filenames alone would not change that.
 
@@ -96,11 +96,11 @@ This was an AI-assisted browser inspection, not a measured human baseline. No ma
 3. Collect runtime failures either from actual development or from clearly labelled controlled cases. A real runner trace can contain an injected fault; it must not be presented as an accidental incident. The current demo deliberately handles expected failures, so a successful demo job does not mean its controlled cases all succeeded.
 4. Have one member independently diagnose unfamiliar cases from the raw logs, recording evidence, steps and time; have another member verify the fault setting and cause. Keep this human observation separate from AI-assisted inspection and from the later frozen evaluation.
 
-Local observation can proceed without GitLab execution. Until member observations and verification support the pain point, retain the proposal's pending-validation status.
+GitLab execution is optional for the current observation route; the team can proceed with OBS-002 locally. Until member observations and verification support the pain point, retain the proposal's pending-validation status.
 
 ## Member Investigation and Independent Verification
 
-Suggested roles, to be confirmed by the team: Tai investigates, Jason independently verifies, and Ian can observe the process and record actions. Use the actual names if roles change. Only a person who performs the work should sign it.
+Tai Chen performed the manual log investigations. Jason Huang personally checked evidence, inspected source and ran the verification commands; the calculations and final verification decisions are his. Tai reported their work in chat. Assistance covered procedural prompts, documentation and evidence archiving; see the [assistance record](ai-use.md). The cases were familiar and untimed, so these records are not a blind or unassisted evaluation baseline. Archive-integrity checks in metadata are supplementary and do not substitute for member verification.
 
 ### Investigator: start with three cases
 
@@ -117,6 +117,109 @@ Suggested roles, to be confirmed by the team: Tai investigates, Jason independen
 3. Compare the relevant errors and exit statuses with the snapshot. Timestamps, elapsed test times and temporary paths can differ; matching hashes are not expected for a fresh run.
 4. Inspect the actual fault settings in `scripts/run_case.sh` and `scenario/cases.json`. Confirm that missing input affects a temporary CSV copy; for assertion failure, calculate the normal total and check the changed test expectation. Check that the original CSV/source still exists and the final normal application output is correct.
 5. Compare your independent answer with the investigator's. Record agreement, partial agreement or disagreement, the evidence, any correction, and whether the conclusion is supported. Passing an automatic check alone is not a member's semantic verification.
+
+### Tai's healthy-case observation — manual investigation completed
+
+- Date and investigator: 16 October 2026; Tai Chen. Source: Tai's report of his manual investigation in chat.
+- Prior knowledge: Tai already knew this was the normal control case.
+- Evidence file: [OBS-002 healthy reading copy](evidence/obs-002/readable/healthy.txt).
+- Method: Tai manually investigated the log, with procedural prompts; not timed. This is not an unassisted or blind evaluation baseline.
+- Initial interpretation: Success.
+- First evidence Tai reported noticing: L23, `Job succeeded`, corroborated by L18, `OK`.
+- Tai's explanation: This suggested that the whole task workflow had completed successfully without an interrupting error; the test suite's `OK` supported the success judgement.
+- Search reported by Tai: `ERROR`; one match, L11: `INFO: ERROR is a searchable word; this line does not indicate a failure.`
+- Interpretation of the match: Tai identified it as an informational message whose text explicitly states that it does not indicate a failure, rather than evidence of an actual error.
+- Judgement after the search: Still success. Tai cited the message itself, L18 `OK` and L23 `Job succeeded`; this match did not change the initial judgement.
+- Executed test command identified by Tai: L12, `$ python -m unittest discover -s tests -v`.
+- Test count identified by Tai: One test, L16, `Ran 1 test in 0.000s`.
+- Final judgement: Success, supported by L13 `ok`, L18 `OK` and L23 `Job succeeded`.
+- Difficulty and uncertainty reported by Tai: No noticeable difficulty observed; no current uncertainty.
+- Status: Tai's manual investigation and Jason's member verification are complete; Jason's fresh execution and decision are recorded below. This case did not demonstrate investigation difficulty or an actual keyword-induced misclassification for Tai.
+
+### Tai's missing-input observation — manual investigation completed
+
+- Date and investigator: 16 October 2026; Tai Chen. Source: Tai's report of his manual investigation in chat.
+- Prior knowledge: The filename suggested missing input.
+- Evidence file: [OBS-002 missing-input reading copy](evidence/obs-002/readable/missing_input.txt).
+- Method: Tai manually investigated the log, with procedural prompts; not timed. This is not an unassisted or blind evaluation baseline.
+- Initial interpretation: Failure.
+- First evidence Tai reported noticing: L38, `ERROR: Job failed: exit code 1`.
+- Further evidence cited: L28, `FileNotFoundError`, identifying the unavailable `data/items.csv` path.
+- Current conclusion reported by Tai: The input file was missing at runtime, but the log alone does not establish why it was missing.
+- Executed command identified by Tai: L12, `python -m unittest discover -s tests -v`.
+- Failure stage identified by Tai: `test`, bounded by the section markers at L10 and L34.
+- Failing operation identified by Tai: Log L22–23 points to source line 19 of `report.py`, where `input_path.open(...)` attempts to open the input file.
+- Reading sequence reported by Tai: Read the final failure status, then the `FileNotFoundError` and traceback, then checked the execution command and `test` section. Tai did not specify whether text search was used; no search count is claimed.
+- Proposed follow-up checks, not yet performed: Inspect the input path in `config.json`, check whether the file exists, and inspect whether preparation scripts omitted copying or deleted the file.
+- Final log-based conclusion: Opening the input file failed during the `test` stage; the reason for its absence requires additional evidence.
+- Difficulty and uncertainty reported by Tai: No noticeable difficulty locating the exception; why the file was missing remains uncertain.
+- Status: Tai's manual log investigation and Jason's source-level cause check and member verification are complete; Jason's checks and decision are recorded below. This observation does not demonstrate lengthy investigation or measured tool benefit.
+
+### Tai's assertion-failure observation — manual investigation completed
+
+- Date and investigator: 16 October 2026; Tai Chen. Source: Tai's report of his manual investigation in chat.
+- Prior knowledge: The filename suggested a test failure.
+- Evidence file: [OBS-002 assertion-failure reading copy](evidence/obs-002/readable/test_failure.txt).
+- Method: Tai manually investigated the log, with procedural prompts; not timed. This is not an unassisted or blind evaluation baseline.
+- Initial interpretation: Failure.
+- First evidence Tai reported noticing: L37, `ERROR: Job failed: exit code 1`.
+- Further evidence cited: L21, `AssertionError`, showing actual total `13.00` versus expected total `99.00`.
+- Current conclusion reported by Tai: The assertion values differ, but the log alone does not establish whether the program's calculation or the test expectation is wrong.
+- Executed command identified by Tai: L12, `python -m unittest discover -s tests -v`.
+- Failure stage identified by Tai: `test`, bounded by L10–33.
+- Failing assertion identified by Tai: Log L19–20 points to source line 12 of `tests/test_report.py`, `self.assertEqual(...)`, with expected `total` set to `99.00`.
+- Result summary identified by Tai: L32, `FAILED (failures=1)`.
+- Reading sequence reported by Tai: Read the final failure status, then the `AssertionError`, assertion differences and traceback, then checked the test command and `test` stage. Tai did not specify whether text search was used; no search count is claimed.
+- Proposed follow-up checks, not yet performed: Inspect the CSV data, calculate the correct total manually, and inspect the test expectation and whether the preparation script changed it.
+- Final log-based conclusion: An assertion failed during `test`, with actual total `13.00` and expected total `99.00`; deciding which value is correct requires additional evidence.
+- Difficulty and uncertainty reported by Tai: No noticeable difficulty locating the assertion; which value is correct remains uncertain.
+- Status: Tai's manual log investigation and Jason's member verification are complete. Jason's source checks, reproduction and final decision are recorded below.
+
+### Summary of Tai's three initial observations
+
+Tai reported no noticeable difficulty in the healthy case or locating the exception/assertion in the two failing cases. The informational `ERROR` in the healthy log did not cause a misclassification. In both failures, Tai consulted specific diagnostic evidence and execution context beyond the generic final status, and identified follow-up checks needed to establish the source-level cause.
+
+These observations inform candidate requirements for evidence references, execution context and justified next checks. They do not demonstrate a long/noisy-log burden, measured manual effort, or a tool improvement. The manual investigations used familiar or filename-cued cases, with procedural prompts and no timing. Jason has verified all three observed cases; a team assessment of the actual workflow need is still required.
+
+### Jason's presence during the session — reported by Tai
+
+- Report date: 16 October 2026. Source: Tai's actual chat response, not a separately recorded statement from Jason.
+- Tai reported that Jason was beside him, watched the whole process and did not offer a different interpretation.
+- Prior exposure: Jason has seen Tai's process and conclusions; do not describe a subsequent reading of these cases as blind.
+- Current evidence: Reported observation of the session and no differing view expressed. Jason's subsequent checks, fresh executions and final decisions for all three observed cases are recorded below.
+- Verification method: Jason personally performed checks after seeing Tai's investigation. Agreement is a valid outcome; a different conclusion is not required for independent member verification. This remains a guided, non-blind exercise.
+
+### Jason's assertion-case verification — completed
+
+- Verifier and source: Jason Huang; 16 October 2026. Tai reported Jason's manual checks and command results. Jason had seen Tai's investigation; this was not blind or timed.
+- Manual calculation: CSV line totals `7.00`, `3.60` and `2.40` sum to `13.00`, supporting the actual output rather than the expected `99.00`.
+- Source inspection: The original test expects `13.00`. Jason identified `scripts/run_case.sh` L41 replacing it with `99.00` in `case_work`, citing L16 (temporary-directory creation) and L18 (project copy) as isolation evidence.
+- Jason's normal execution before reproduction: Python `3.12.14`; output `{"items": 6, "rows": 3, "total": "13.00"}`; exit `0`.
+- Jason's fresh reproduction: Actual total `13.00` versus expected `99.00`, `FAILED (failures=1)`, exit `1`. The saved log has 37 LF lines: mismatch L21, summary L32 and final status L37.
+- Jason's post-run checks: Normal output remained `{"items": 6, "rows": 3, "total": "13.00"}`, exit `0`; `original-test-after.txt` shows source L12 still expects `13.00`.
+- Final decision: Jason agreed with Tai's log judgement. Source inspection and reproduction confirmed that the preparation script's change to the temporary test expectation caused the assertion failure; the original application output and test expectation were unaffected.
+- Evidence: [OBS-002-JASON-01 metadata](evidence/obs-002-jason-01/verification-metadata.json), eight original files under `raw/`, [numbered assertion log](evidence/obs-002-jason-01/readable/test_failure.txt), and [checksums](evidence/obs-002-jason-01/SHA256SUMS.txt). Working evidence was saved under `artifacts/jason-review-jyvh02u4/`; the archived raw files are byte-for-byte copies.
+- Status: Manual member verification is complete. The archived metadata retains its collection-time state, before Jason's final decision was reported. This record covers the assertion case only.
+
+### Jason's missing-input verification — completed
+
+- Verifier and source: Jason Huang; 16 October 2026. Tai reported Jason's manual checks and command results. Jason had seen Tai's investigation; this was not blind or timed.
+- Source inspection: `config.json` specifies `data/items.csv`. Jason confirmed that `scripts/run_case.sh` L35 deletes it from `case_work`; L16 and L18 establish the temporary-directory creation and project copy. `report.py` L15 constructs the path and L19 opens the file, corresponding to the traceback.
+- Jason's normal execution before reproduction: Python `3.12.14`; output `{"items": 6, "rows": 3, "total": "13.00"}`; exit `0`. He saved the original CSV and configuration hashes before reproducing the fault.
+- Jason's fresh reproduction: `FileNotFoundError` identifies the temporary copy's `case.ASzOuG/data/items.csv`, with `FAILED (errors=1)` and exit `1`. The saved log has 38 LF lines: exception L28, summary L33 and final status L38.
+- Jason's post-run checks: Both original files passed `shasum -a 256 -c`, showing `OK` with check exit `0`. Normal output remained `{"items": 6, "rows": 3, "total": "13.00"}`, exit `0`.
+- Final decision: Jason confirmed that these results support the missing input being confined to the temporary copy, with the original CSV and configuration unaffected. He confirmed the source of the missing file through source inspection and reproduction.
+- Evidence: [OBS-002-JASON-02 metadata](evidence/obs-002-jason-02/verification-metadata.json), ten original files under `raw/`, [numbered missing-input log](evidence/obs-002-jason-02/readable/missing_input.txt), and [checksums](evidence/obs-002-jason-02/SHA256SUMS.txt). Working evidence was saved under `artifacts/jason-missing-input-KR8S0bju/`; the archived raw files are byte-for-byte copies.
+- Status: Manual member verification is complete. The deletion was an injected fault, not an accidental development incident.
+
+### Jason's healthy-case verification — completed
+
+- Verifier and source: Jason Huang; 16 October 2026. Tai reported Jason's execution and judgement. Jason had seen Tai's investigation; this was not blind or timed.
+- Jason's fresh execution: Python `3.12.14`; command `python -m unittest discover -s tests -v`; one test passed, result `OK`, final script status `Job succeeded`, captured exit `0`.
+- Evidence in the 23-LF-line log: Command L12, passing test L13, count L16, `OK` L18 and final success L23. Section markers and final job-status text are simulated by the local scenario script.
+- Interpretation and final decision: Jason treated L11, `INFO: ERROR is a searchable word; this line does not indicate a failure.`, as informational. The passing test and exit `0` supported success. He agreed with Tai; the keyword did not cause an observed misclassification.
+- Evidence: [OBS-002-JASON-03 metadata](evidence/obs-002-jason-03/verification-metadata.json), the raw log and exit file, [numbered healthy log](evidence/obs-002-jason-03/readable/healthy.txt), and [checksums](evidence/obs-002-jason-03/SHA256SUMS.txt). Working evidence was saved under `artifacts/jason-healthy-LQ9aGDMo/`; the archived raw files are byte-for-byte copies.
+- Status: Manual member verification is complete for all three cases investigated by Tai. This does not establish analyser accuracy, time savings or the severity of a developer pain point.
 
 ### Human observation form — copy for each case
 

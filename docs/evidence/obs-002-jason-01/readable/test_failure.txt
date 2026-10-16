@@ -1,0 +1,37 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1792130806:prepareprepare
+0004	Preparing CSV report project
+0005	Python 3.12.14
+0006	section_end:1792130806:prepare
+0007	section_start:1792130806:installinstall
+0008	No external application dependencies are required.
+0009	section_end:1792130806:install
+0010	section_start:1792130806:testtest
+0011	INFO: ERROR is a searchable word; this line does not indicate a failure.
+0012	$ python -m unittest discover -s tests -v
+0013	test_totals (test_report.ReportTests.test_totals) ... FAIL
+0014	
+0015	======================================================================
+0016	FAIL: test_totals (test_report.ReportTests.test_totals)
+0017	----------------------------------------------------------------------
+0018	Traceback (most recent call last):
+0019	  File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.HVILgF/tests/test_report.py", line 12, in test_totals
+0020	    self.assertEqual(result, {"rows": 3, "items": 6, "total": "99.00"})
+0021	AssertionError: {'rows': 3, 'items': 6, 'total': '13.00'} != {'rows': 3, 'items': 6, 'total': '99.00'}
+0022	- {'items': 6, 'rows': 3, 'total': '13.00'}
+0023	?                                   ^^
+0024	
+0025	+ {'items': 6, 'rows': 3, 'total': '99.00'}
+0026	?                                   ^^
+0027	
+0028	
+0029	----------------------------------------------------------------------
+0030	Ran 1 test in 0.001s
+0031	
+0032	FAILED (failures=1)
+0033	section_end:1792130807:test
+0034	section_start:1792130807:cleanupcleanup
+0035	Temporary workspace cleanup follows.
+0036	section_end:1792130807:cleanup
+0037	ERROR: Job failed: exit code 1

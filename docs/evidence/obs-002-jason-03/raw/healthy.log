@@ -1,0 +1,23 @@
+LOG_ORIGIN=local_reproduction
+Section markers are simulated; command output and exit status are captured from local execution.
+[0Ksection_start:1792132084:prepare[0Kprepare
+Preparing CSV report project
+Python 3.12.14
+[0Ksection_end:1792132084:prepare[0K
+[0Ksection_start:1792132084:install[0Kinstall
+No external application dependencies are required.
+[0Ksection_end:1792132084:install[0K
+[0Ksection_start:1792132084:test[0Ktest
+INFO: ERROR is a searchable word; this line does not indicate a failure.
+$ python -m unittest discover -s tests -v
+test_totals (test_report.ReportTests.test_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+[0Ksection_end:1792132084:test[0K
+[0Ksection_start:1792132084:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1792132084:cleanup[0K
+Job succeeded

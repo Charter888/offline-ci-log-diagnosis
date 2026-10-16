@@ -1,0 +1,62 @@
+{
+  "record_id": "OBS-002-JASON-01",
+  "scope": "assertion-failure case only",
+  "collected_at": "2026-10-16T14:10:46+08:00",
+  "time_zone": "Asia/Kuala_Lumpur (UTC+08:00)",
+  "reported_executor": "Jason Huang, as reported by Tai Chen in chat",
+  "collection_and_automated_checks": "ChatGPT",
+  "method": "guided member verification, with prior exposure to Tai's conclusions; not blind and not a timed baseline",
+  "origin": "actual local commands; injected test expectation in a temporary copy; simulated GitLab markers",
+  "source_directory": "artifacts/jason-review-jyvh02u4",
+  "commit": "68fc86b6cb59daa8e7881c8e4f92f232a6bcc7f0",
+  "branch": "TaiChen_1.0",
+  "python_version": "3.12.14",
+  "reported_manual_line_totals": [
+    "7.00",
+    "3.60",
+    "2.40"
+  ],
+  "reported_manual_total": "13.00",
+  "checks": {
+    "normal_before_output": {
+      "items": 6,
+      "rows": 3,
+      "total": "13.00"
+    },
+    "normal_before_exit": 0,
+    "assertion_case_exit": 1,
+    "assertion_summary": "FAILED (failures=1)",
+    "assertion_actual_total": "13.00",
+    "assertion_expected_total": "99.00",
+    "normal_after_output": {
+      "items": 6,
+      "rows": 3,
+      "total": "13.00"
+    },
+    "normal_after_exit": 0,
+    "original_test_expected_total_after": "13.00",
+    "automated_original_application_and_execution_sources_match_obs002": true,
+    "automated_temporary_directory_absent": "artifacts/work/case.HVILgF"
+  },
+  "raw_trace_lf_line_count": 37,
+  "raw_trace_sha256": "de97eb5543f2820d7c4a40b2d708193eeb8f763c04a053d8c5255e52d92d0f47",
+  "line_number_convention": "LF-delimited physical raw lines; embedded CR does not create an extra line",
+  "source_sha256_checked_by_ChatGPT": {
+    "scenario/csv-report/config.json": "25e74a507a6294865e2a810ef739110413ecf13fff57ef89802a167dce99f075",
+    "scenario/csv-report/data/items.csv": "2155bb38985b7046d3a98e030012f4e9909cff8e810c965df1885ad2d62ae67a",
+    "scenario/csv-report/report.py": "669c944a00ccbd3463f322bdd22f377a10ffb551ec21908b37090c48af532d93",
+    "scenario/csv-report/report_format.py": "e8826ca1b5519c40d14a50de837466e3d0743b2ab09d3ceeb2d93a9ec8254f35",
+    "scenario/csv-report/tests/test_report.py": "df28c1cb674630523786a25713a22f1c58ff8318d786e57e338e9fe7dad8b166",
+    "requirements.txt": "20f490695012b1a5511f7af7ed1ee66ea89b3bcc7b95e39ab2f954e206ad3a1e",
+    "scenario/cases.json": "62037996a6353338afa723d3bb7e8f74db92fe3d93ca1b873cc0712856023f0c",
+    "scripts/common.sh": "d3ea275b85c83d10bfa044fd72515dce5036d4c4ff3718f61c027cec8c3b58dc",
+    "scripts/demo.sh": "aef2ab56feb9faef1766267d791f6eeb67ab4173b70c27e75ae68e595cfd595a",
+    "scripts/run_case.sh": "da5b4afd9e1a484aa82d5c728c0bbe46440f396960df15850a317c79c23297a0",
+    "scripts/setup.sh": "0f06f287ac781b28a2705c6f3c586a850f19f8c751c2b39454b1b5fcb27b708f",
+    "scripts/test.sh": "a69224a1b9d301b6b704d7552ca49ba6bd332e81f545d7794e29b009c3552a4a",
+    "scripts/validate_cases.py": "f7b678f2f081826dfde34cfa582a6108e526fd4f20c60d0e36b0591e386423f7",
+    "tests/test_scenario.py": "ca92e7423698837ed6444d11f8e1a035337bd1ace4f2e9342e828b3d5abff39f"
+  },
+  "final_personal_verification_decision_at_collection": "not yet explicitly provided",
+  "other_case_member_verification": "not established by this assertion-case record"
+}
