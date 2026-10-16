@@ -1,0 +1,9 @@
+Command: python -m git_inspector.cli --help
+Exit code: 1
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/charter80/Documents/FIT2109/Assignment/tche0186/A2/git_inspector/cli.py", line 6, in <module>
+    from rich.console import Console
+ModuleNotFoundError: No module named 'rich'

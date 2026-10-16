@@ -1,0 +1,2 @@
+31e3f3c24d21d6c4a4a2eeaf45775f47429c241be7366b872457d9c7edb9b865  pytest-baseline.png
+d2637c9dcbf8fa464e7f2ce9aafc7d20737230d3362ed2433bbe5a59f8b7c4ae  rich-import-failure.log
