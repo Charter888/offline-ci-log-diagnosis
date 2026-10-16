@@ -98,6 +98,58 @@ This was an AI-assisted browser inspection, not a measured human baseline. No ma
 
 GitLab execution is optional for the current observation route; the team can proceed with OBS-002 locally. Until member observations and verification support the pain point, retain the proposal's pending-validation status.
 
+## Proposal assessment after the three member-verified cases
+
+### Decision and rubric basis
+
+The scenario and three member checks are reproducible and documented. They provide direct support for a narrow information requirement: relate a command's outcome to diagnostic evidence, and distinguish a log-level diagnosis from a source-level explanation. Tai's subsequent feedback identifies concrete automation needs, providing preliminary user support for this narrower scope. These records do not yet provide convincing validation of the broader proposed burden of difficult, lengthy or error-prone log investigation. Completing member verification does not automatically satisfy the HD scenario requirement.
+
+The C1 HD descriptor requires a real problem found and validated by the team, alongside the cumulative lower-band requirements. The D descriptor requires evidence for a well-scoped, achievable tool. The specification permits believable, safe and documented simulated scenarios; a naturally occurring GitLab failure, a particular participant count and a minimum investigation time are not prescribed requirements. However, deliberately reproducing an exception does not itself establish that the workflow problem is meaningful to the team. The proposal is marked as submitted, so later implementation cannot retrospectively supply missing proposal evidence. Sources: `FIT2109_GroupProject_Rubric.pdf` p1 and `FIT2109_GroupProject_Specs.pdf`, "Choosing your problem and scenario".
+
+| Proposed claim | Current support | Permissible conclusion |
+| --- | --- | --- |
+| Final exit status identifies the cause | Both verified failure cases exit with `1`, with different diagnostic evidence | Exit status alone is insufficient; the command and exception/assertion context are needed. |
+| A log establishes the underlying source cause | Tai correctly identified missing input and an assertion mismatch, but additional checks were needed to explain them | Report the observed failure separately from source-dependent explanations. Jason verified both injected causes. |
+| An `ERROR` search misleads developers | The healthy log deliberately contains informational `ERROR`; Tai and Jason both interpreted it correctly | A controlled keyword false-positive test is justified; actual human misclassification was not observed. |
+| Long/noisy logs impose substantial effort | The logs are short, the exercise was guided and untimed, and Tai reported no noticeable difficulty locating evidence | No claim of a long-log burden, substantial time cost or measured time saving is supported. |
+| The tool improves the workflow | The analyser has not been implemented or evaluated | Improvement remains a proposed evaluation question. |
+
+### Recommended scope and remaining validation
+
+Keep the CSV project and offline log-diagnosis direction, but describe the candidate pain point as manual assembly of an evidence-backed triage record for Python checks: command, stage, failure category, original evidence lines and a justified next check. The tool must not infer why an input disappeared or decide whether the program or test is wrong solely from these logs. Do not make source-level root-cause automation a promised feature on the strength of these observations.
+
+The remaining gap is practical value and problem discovery, rather than another demonstration that `FileNotFoundError` occurs. Tai has identified desired automation tasks below; the reasons they matter in ordinary work and their practical effect have not yet been established by an unassisted task observation. If feasible before submission, observe a member doing a normal project-checking or hand-off task with unfamiliar cases or their own inputs, without coaching during the investigation. Record actual actions, uncertainties, source checks and any repeated work; record timing prospectively only if it will be used. Retain disagreement or a finding of little benefit. Disclose controlled faults and prior exposure. This is a suggested stronger check, not a rubric-mandated experiment or a promise of HD.
+
+If that observation reveals no meaningful need, narrow the tool to a useful report-generation task or reconsider the problem; do not manufacture confusion, lengthen logs to create difficulty, or relabel injected failures as accidental incidents. Genuine integration failures encountered during ordinary development may also supply evidence if they occur. GitLab runner access is not a prerequisite.
+
+### User feedback and implementation boundaries
+
+On 16 October 2026, in response to a question about useful automation, Tai identified four tasks. This is recorded as Tai's feedback; it is not a separately collected statement from Jason or a measured result.
+
+1. Normalise logs: add original line numbers, extract section display names around CR characters, then clean control characters. Retain LF-based raw line numbers; parsing CR must not shift evidence locations. Keep the original bytes.
+2. Locate the failing section and later sections that did not run. The existing section markers contain no per-section exit status. Associate diagnostic evidence or explicit status with a section only where supported. An absent section in an incomplete log is not proof it never ran; report uncertainty.
+3. Extract and deduplicate evidence: retain each traceback as a block and link repeated summaries to its original error. Link only supported duplicates in context; preserve distinct errors and original line references.
+4. Classify using context: four supported failure categories plus "cannot determine". Also retain successful execution as an outcome. Categories describe observed failures; they do not establish source-level root causes.
+
+These requests strengthen the rationale for a traceable triage report. They do not show that a tool already performs these tasks correctly or that the current manual workflow is slow or error-prone. Team acceptance and evaluation remain separate.
+
+### Proposed replacement for proposal Section 1 — draft, not team-approved
+
+Our scenario models a small student team checking its Python CSV-reporting project after changes. The target user is the developer preparing an evidence-backed diagnosis for a teammate. Our own CSV application provides a verifiable normal result and reproducible failures. Commands run locally with Python 3.12; GitLab section markers and final job-status text are simulated. The scenario does not reuse the teacher's sample application.
+
+The candidate pain point is manually assembling a traceable triage record from command output. Tai identified four desired automation tasks: normalising logs while preserving original line references, locating supported failure context, grouping and linking diagnostic evidence, and classifying failures using context. Exit status alone cannot provide this information; a diagnosis from the log must remain distinct from an explanation requiring source or data inspection.
+
+On 16 October 2026, Tai investigated three controlled cases and Jason independently checked them through fresh execution, with source inspection for both failures. Both failures exited with code 1. The missing-input traceback identified the unavailable CSV, while source inspection confirmed its deliberate deletion from a temporary copy. For the assertion failure, manual calculation and reproduction confirmed the correct total of 13.00 and the injected expectation of 99.00. Original-file and normal-run checks supported isolation of the faults. The healthy case passed one test with exit code 0; both members correctly treated its informational ERROR line as non-failing. Evidence is retained in docs/real-observation.md and the three member-verification archives.
+
+These manual, untimed checks used procedural prompts and support the diagnostic information requirements, but do not demonstrate substantial investigation difficulty, keyword-induced mistakes or time savings. We therefore propose an offline tool that assembles a traceable triage report and leaves source-dependent conclusions to the developer. Practical workflow value remains to be validated, and any improvement over manual investigation will be evaluated separately.
+
+### Related proposal edits
+
+- Replace Appendix C's statement that all member observations remain uncollected with the completed three-case investigation and verification, naming Tai and Jason and the evidence locations. Keep practical-value validation and tool evaluation explicitly pending.
+- In Sections 2–3, use the same limited scope and distinguish diagnosis from verified source cause. Describe GitLab as a possible input source rather than an execution environment already validated by this evidence.
+- In Section 5, keep these familiar, assisted cases as development observations. Do not reuse them as an unbiased timed baseline or held-out evidence. State a manual baseline and proposed measures, without reporting uncollected results.
+- Before submission, incorporate actual team feedback and any further observation into this draft. Section 1 alone does not address C1's other HD requirements, including existing-workflow analysis, achievable scope and the AI delegation plan.
+
 ## Member Investigation and Independent Verification
 
 Tai Chen performed the manual log investigations. Jason Huang personally checked evidence, inspected source and ran the verification commands; the calculations and final verification decisions are his. Tai reported their work in chat. Assistance covered procedural prompts, documentation and evidence archiving; see the [assistance record](ai-use.md). The cases were familiar and untimed, so these records are not a blind or unassisted evaluation baseline. Archive-integrity checks in metadata are supplementary and do not substitute for member verification.
