@@ -1,7 +1,5 @@
 # AI Assistance Record
 
-[Chinese version](ai-use_cn.md) · [README](../README.md)
-
 ## Build: Scenario and Test Framework
 
 - Tool: ChatGPT.

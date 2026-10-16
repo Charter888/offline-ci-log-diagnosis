@@ -1,7 +1,5 @@
 # Team Workflow Observation Record
 
-[Chinese version](real-observation_cn.md) · [README](../README.md)
-
 Each record represents an actual observation. Retain project, commit, and job provenance, and clearly identify injected faults.
 OBS-002 records completed local command execution; OBS-001 records the earlier GitLab scheduling failure. Tai has completed manual, untimed log investigation of three cases. Jason has completed verification and final decisions for all three: healthy, missing input and assertion failure. His checks include fresh execution of each case, source inspection of both failures, calculation for the assertion case and original-file preservation checks for missing input. Actual execution alone does not establish a developer pain point or improvement from the future analyser.
 

@@ -8,8 +8,6 @@ bash scripts/test.sh
 bash scripts/demo.sh
 ```
 
-[Chinese version](README_cn.md)
-
 Expected result: the tests pass, and the demonstration prints six `PASS` results followed by `Scenario checks: 6/6 passed`.
 Nonzero exit codes from the fault cases are expected; the demonstration checks the exit codes and actual error output against the case definitions.
 These six checks verify fault reproduction, not the accuracy of a diagnosis tool.
