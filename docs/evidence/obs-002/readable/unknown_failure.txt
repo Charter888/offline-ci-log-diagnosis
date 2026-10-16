@@ -1,0 +1,16 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1792128666:prepareprepare
+0004	Preparing CSV report project
+0005	Python 3.12.14
+0006	section_end:1792128666:prepare
+0007	section_start:1792128666:installinstall
+0008	No external application dependencies are required.
+0009	section_end:1792128666:install
+0010	section_start:1792128666:testtest
+0011	Command exited with status 7 without diagnostic details.
+0012	section_end:1792128666:test
+0013	section_start:1792128666:cleanupcleanup
+0014	Temporary workspace cleanup follows.
+0015	section_end:1792128666:cleanup
+0016	ERROR: Job failed: exit code 7

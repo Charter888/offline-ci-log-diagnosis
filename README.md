@@ -93,8 +93,8 @@ Save actual job traces separately with their project, commit, and job links.
 
 ## Complete Team Observations
 
-Follow the [observation instructions](docs/real-observation.md): run the normal application, reproduce the missing input, read the actual error, and have another member verify the result.
-Once the team confirms that the scenario represents a development workflow worth improving, run a successful job in the group GitLab repository.
+Follow the [observation instructions](docs/real-observation.md): inspect the saved local execution logs, record actual member investigation, and have another member independently reproduce and verify the result.
+OBS-002 preserves execution evidence for six controlled local cases. Member investigation, independent verification and the team assessment of the workflow need must be documented separately; no analyser benefit has been measured. A GitLab runner is optional for this observation route. Final clean-extraction verification on the unit server is still required.
 For failures encountered during development, record the original command, log, verified cause, and investigation process.
 Keep injected faults labelled as injected; do not describe them as incidents the team previously encountered.
 Record observations in [the observation record](docs/real-observation.md) and have another member check them.
@@ -109,6 +109,7 @@ tests/                    Automated tests
 src/                      Future analyser implementation
 docs/scenario.md          Scenario description
 docs/real-observation.md  Actual team observation record
+docs/evidence/obs-002/    Preserved local logs, exit statuses and execution provenance
 docs/ai-use.md            AI assistance and human verification status
 artifacts/                Generated logs and temporary files, excluded from Git
 ```

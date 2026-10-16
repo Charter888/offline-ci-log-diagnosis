@@ -1,0 +1,14 @@
+test_application_output (test_scenario.ScenarioTests.test_application_output) ... ok
+test_failed_install_skips_test_stage (test_scenario.ScenarioTests.test_failed_install_skips_test_stage) ... ok
+test_failure_injection_preserves_source_files (test_scenario.ScenarioTests.test_failure_injection_preserves_source_files) ... ok
+test_healthy_log_has_misleading_keyword (test_scenario.ScenarioTests.test_healthy_log_has_misleading_keyword) ... ok
+test_invalid_case_is_rejected (test_scenario.ScenarioTests.test_invalid_case_is_rejected) ... ok
+test_repository_path_with_spaces (test_scenario.ScenarioTests.test_repository_path_with_spaces) ... ok
+test_reproductions_match_expected_failures (test_scenario.ScenarioTests.test_reproductions_match_expected_failures) ... ok
+test_unknown_failure_preserves_exit_status (test_scenario.ScenarioTests.test_unknown_failure_preserves_exit_status) ... ok
+test_validator_detects_incorrect_expectation (test_scenario.ScenarioTests.test_validator_detects_incorrect_expectation) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 1.207s
+
+OK

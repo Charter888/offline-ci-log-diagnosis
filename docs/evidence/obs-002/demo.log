@@ -1,0 +1,7 @@
+PASS healthy: exit=0, evidence=True
+PASS dependency_failure: exit=1, evidence=True
+PASS missing_module: exit=1, evidence=True
+PASS missing_input: exit=1, evidence=True
+PASS test_failure: exit=1, evidence=True
+PASS unknown_failure: exit=7, evidence=True
+Scenario checks: 6/6 passed. These are reproduction checks, not analyser accuracy results.
