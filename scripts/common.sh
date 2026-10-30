@@ -10,6 +10,8 @@ triage_select_python() {
         TRIAGE_PYTHON_BIN=$TRIAGE_PYTHON
     elif [ -x "$TRIAGE_ROOT/.venv/bin/python" ]; then
         TRIAGE_PYTHON_BIN="$TRIAGE_ROOT/.venv/bin/python"
+    elif [ -x "$TRIAGE_ROOT/.venv/Scripts/python.exe" ]; then
+        TRIAGE_PYTHON_BIN="$TRIAGE_ROOT/.venv/Scripts/python.exe"
     elif command -v python3.12 >/dev/null 2>&1; then
         TRIAGE_PYTHON_BIN=$(command -v python3.12)
     elif command -v python3 >/dev/null 2>&1; then
