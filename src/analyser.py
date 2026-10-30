@@ -47,6 +47,7 @@ class _Failure:
     category: str
     context: _Context
     evidence: list[LogLine]
+    incomplete: bool = False
 
 
 # unittest assertion diffs contain '+ ...' lines. Only the supported shell
@@ -134,6 +135,32 @@ def _contexts(lines: list[LogLine]) -> tuple[list[_Context], list[str]]:
     return contexts, limitations
 
 
+def _has_shell_control(command: str) -> bool:
+    """Keep quoted/escaped argument punctuation distinct from shell operators."""
+    quote = None
+    escaped = False
+    for character in command:
+        if escaped:
+            escaped = False
+            continue
+        if quote == "'":
+            if character == "'":
+                quote = None
+            continue
+        if character == "\\":
+            escaped = True
+            continue
+        if quote == '"':
+            if character == '"':
+                quote = None
+            continue
+        if character in "'\"":
+            quote = character
+        elif character in ";&|\n":
+            return True
+    return False
+
+
 def _command_type(command: str | None) -> str | None:
     """Recognise a direct invocation, not a tool name inside echoed text."""
     if not command:
@@ -142,7 +169,7 @@ def _command_type(command: str | None) -> str | None:
         arguments = shlex.split(command)
     except ValueError:
         return None
-    if not arguments or any(token in {";", "&&", "||", "|"} for token in arguments):
+    if not arguments or _has_shell_control(command):
         return None
     executable = arguments[0].replace("\\", "/").rsplit("/", 1)[-1].lower()
     if re.fullmatch(r"python(?:\d+(?:\.\d+)*)?(?:\.exe)?", executable):
@@ -194,10 +221,15 @@ def _failures(contexts: list[_Context]) -> list[_Failure]:
         terminal = None
         cursor = index
         chained = False
+        incomplete = False
         indentation = context.line.text[:len(context.line.text) - len(context.line.text.lstrip())] if _is_pip(context) else ""
         while cursor < len(contexts):
             current = contexts[cursor]
             text = current.line.text.strip()
+            exception_text = current.line.text
+            if indentation and exception_text.startswith(indentation):
+                exception_text = exception_text[len(indentation):]
+            match = _EXCEPTION.match(exception_text)
             if cursor > index:
                 if current.operation != context.operation or current.line.kind != "line":
                     break
@@ -206,13 +238,17 @@ def _failures(contexts: list[_Context]) -> list[_Failure]:
                 if text == "Traceback (most recent call last):":
                     if not chained:
                         break
+                    # Each chained segment must provide its own final exception.
+                    incomplete = incomplete or terminal is None
+                    terminal = None
                     chained = False
-                if text.startswith(("During handling of the above exception", "The above exception was the direct cause")):
+                elif text.startswith(("During handling of the above exception", "The above exception was the direct cause")):
+                    incomplete = incomplete or terminal is None
                     chained = True
-            exception_text = current.line.text
-            if indentation and exception_text.startswith(indentation):
-                exception_text = exception_text[len(indentation):]
-            match = _EXCEPTION.match(exception_text)
+                elif _ERROR_SIGNAL.match(exception_text) or _PIP_ERROR.match(exception_text) or (terminal is not None and match):
+                    # Leave subsequent signals for the independent-error pass.
+                    # pip summaries can still be associated with this block there.
+                    break
             if match:
                 terminal = match.group("name")
             block.append(current.line)
@@ -226,7 +262,9 @@ def _failures(contexts: list[_Context]) -> list[_Failure]:
             header_index -= 1
         if context.command_line:
             block.append(context.command_line)
-        failures.append(_Failure(_category(terminal, context, context.operation in test_operations) if terminal else "unknown", context, _unique(block)))
+        incomplete = incomplete or terminal is None or chained
+        category = "unknown" if incomplete else _category(terminal, context, context.operation in test_operations)
+        failures.append(_Failure(category, context, _unique(block), incomplete))
 
     pip_groups: dict[int, _Failure] = {}
     standalone: dict[tuple[int, str], _Failure] = {}
@@ -257,7 +295,7 @@ def _failures(contexts: list[_Context]) -> list[_Failure]:
             # pip commonly prints multiple messages for one failed installation.
             group = pip_groups.get(context.operation)
             if group is None:
-                matching_tracebacks = [f for f in failures if f.context.operation == context.operation and f.category == category]
+                matching_tracebacks = [f for f in failures if f.context.operation == context.operation and (f.category == category or f.incomplete)]
                 if len(matching_tracebacks) == 1:
                     group = matching_tracebacks[0]
                 else:
@@ -282,6 +320,10 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
     """Diagnose one completed job conservatively, retaining original evidence."""
     contexts, limitations = _contexts(lines)
     failures = _failures(contexts)
+    limitations.extend(
+        f"Incomplete traceback or exception chain at L{failure.context.line.number}; obtain the missing final exception."
+        for failure in failures if failure.incomplete
+    )
     success_lines = [c.line for c in contexts if c.line.kind == "line" and c.line.text.strip() == "Job succeeded"]
     failure_lines = [c.line for c in contexts if c.line.kind == "line" and _FAILED_JOB.fullmatch(c.line.text.strip())]
     test_summaries = [c for c in contexts if c.line.kind == "line" and _FAILED_TESTS.fullmatch(c.line.text.strip())]
@@ -301,8 +343,12 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
     if not success_lines and not failure_lines:
         limitations.append("No final job status was found; completion cannot be established from section markers or partial output.")
     substantive = [c.line for c in contexts if c.line.text.strip()]
-    if (success_lines or failure_lines) and substantive and substantive[-1] not in success_lines + failure_lines:
+    final_status_known = bool(substantive and substantive[-1] in success_lines + failure_lines)
+    if (success_lines or failure_lines) and not final_status_known:
         limitations.append("Output continues after the reported job status; the final job outcome is not established.")
+        last_status = max(line.number for line in success_lines + failure_lines)
+        evidence.extend(c.line for c in contexts if c.line.number > last_status and _COMMAND.match(c.line.text))
+        evidence.append(substantive[-1])
     if success_lines and (failure_lines or failures or test_summaries):
         limitations.append("Success status conflicts with failure evidence; a single job outcome cannot be established.")
     if len(failures) > 1:
@@ -314,7 +360,7 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
     if failures and any(c.operation not in {f.context.operation for f in failures} for c in test_summaries):
         limitations.append("A failed-test summary has no matching diagnostic evidence in its operation.")
 
-    status = "failure" if failure_lines and not success_lines else "unknown"
+    status = "failure" if final_status_known and failure_lines and not success_lines else "unknown"
     category = "unknown"
     section = command = None
     if not limitations and success_lines:

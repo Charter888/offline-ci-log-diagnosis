@@ -1,0 +1,225 @@
+"""Development regressions for the four findings in the MR !4 review."""
+
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.analyser import LogLine, analyse, format_triage_report
+
+
+def log_lines(*texts):
+    return [LogLine(number, text) for number, text in enumerate(texts, 1)]
+
+
+def traceback(exception):
+    return [
+        "Traceback (most recent call last):",
+        '  File "report.py", line 19, in run',
+        "    run_operation()",
+        exception,
+    ]
+
+
+def failed_log(command, *output):
+    return log_lines(f"$ {command}", *output, "ERROR: Job failed: exit code 1")
+
+
+class ReviewRegressionTests(unittest.TestCase):
+    def test_attached_shell_operators_do_not_establish_pip_failure(self):
+        for installer in ["pip install package", "python -m pip install package"]:
+            for operator in [";", "&&", "||", "|", "&"]:
+                with self.subTest(installer=installer, operator=operator):
+                    command = f"{installer}{operator} python -m unittest discover -s tests -v"
+                    diagnosis = analyse(failed_log(
+                        command,
+                        *traceback("FileNotFoundError: missing.csv"),
+                    ))
+                    self.assertEqual(diagnosis.category, "file_or_configuration")
+                    self.assertEqual(diagnosis.command, command)
+
+    def test_quoted_shell_characters_remain_pip_arguments(self):
+        for requirement in [
+            "'package[extra]; python_version<\"3.13\"'",
+            "\"package; python_version<'3.13'\"",
+            "'package&literal'",
+        ]:
+            with self.subTest(requirement=requirement):
+                diagnosis = analyse(failed_log(
+                    f"python -m pip install {requirement}",
+                    *traceback("ModuleNotFoundError: No module named 'build_backend'"),
+                ))
+                self.assertEqual(diagnosis.category, "dependency_installation")
+
+    def test_independent_error_after_traceback_remains_a_conflicting_signal(self):
+        for error in [
+            "ERROR: database connection failed",
+            "ConnectionError: database connection failed",
+            "FileNotFoundError: second.csv",
+        ]:
+            for separator in [[], [""]]:
+                with self.subTest(error=error, separator=separator):
+                    diagnosis = analyse(failed_log(
+                        "python -m unittest discover -s tests -v",
+                        *traceback("FileNotFoundError: missing.csv"),
+                        *separator,
+                        error,
+                    ))
+                    self.assertEqual(diagnosis.category, "unknown")
+                    evidence = [line.text for line in diagnosis.evidence]
+                    self.assertIn("FileNotFoundError: missing.csv", evidence)
+                    self.assertIn(error, evidence)
+                    self.assertTrue(diagnosis.limitations)
+
+    def test_incomplete_second_chained_traceback_is_unknown(self):
+        for command in ["python -m unittest discover -s tests -v", "python -m pip install package"]:
+            for chain in [
+                "During handling of the above exception, another exception occurred:",
+                "The above exception was the direct cause of the following exception:",
+            ]:
+                with self.subTest(command=command, chain=chain):
+                    diagnosis = analyse(failed_log(
+                        command,
+                        *traceback("FileNotFoundError: missing.csv"),
+                        "",
+                        chain,
+                        "",
+                        "Traceback (most recent call last):",
+                        '  File "wrapper.py", line 8, in main',
+                        "    run_operation()",
+                    ))
+                    self.assertEqual(diagnosis.category, "unknown")
+                    self.assertRegex(" ".join(diagnosis.limitations).lower(), r"incomplete|truncat")
+                    self.assertIn(chain, [line.text for line in diagnosis.evidence])
+
+    def test_unfinished_exception_chain_link_is_unknown(self):
+        diagnosis = analyse(failed_log(
+            "python -m unittest discover -s tests -v",
+            *traceback("FileNotFoundError: missing.csv"),
+            "",
+            "During handling of the above exception, another exception occurred:",
+        ))
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertRegex(" ".join(diagnosis.limitations).lower(), r"incomplete|truncat")
+
+    def test_earlier_failure_does_not_establish_unfinished_later_outcome(self):
+        diagnosis = analyse(log_lines(
+            "$ python -m unittest discover -s tests -v",
+            *traceback("FileNotFoundError: missing.csv"),
+            "ERROR: Job failed: exit code 1",
+            "$ python next_check.py",
+            "INFO: next check started",
+        ))
+        self.assertEqual(diagnosis.status, "unknown")
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertIn("Outcome: unknown\n", format_triage_report(diagnosis, "neutral.log"))
+
+    def test_failure_at_end_still_establishes_failed_outcome(self):
+        diagnosis = analyse(failed_log(
+            "python -m unittest discover -s tests -v",
+            *traceback("FileNotFoundError: missing.csv"),
+        ))
+        self.assertEqual(diagnosis.status, "failure")
+        self.assertEqual(diagnosis.category, "file_or_configuration")
+        self.assertIn("Outcome: failed\n", format_triage_report(diagnosis, "neutral.log"))
+
+
+def bash_executable():
+    if os.name == "nt":
+        git_bash = Path("C:/Program Files/Git/bin/bash.exe")
+        if git_bash.is_file():
+            return str(git_bash)
+    return shutil.which("bash")
+
+
+BASH = bash_executable()
+
+
+@unittest.skipUnless(BASH and sys.version_info[:2] == (3, 12), "The public Bash entry points require Python 3.12")
+class ReviewCliRegressionTests(unittest.TestCase):
+    def test_review_findings_through_both_public_entry_points(self):
+        cases = [
+            (
+                "compound command",
+                failed_log(
+                    "pip install package; python -m unittest discover -s tests -v",
+                    *traceback("FileNotFoundError: missing.csv"),
+                ),
+                "file_or_configuration",
+                "failed",
+            ),
+            (
+                "independent error",
+                failed_log(
+                    "python -m unittest discover -s tests -v",
+                    *traceback("FileNotFoundError: missing.csv"),
+                    "ERROR: database connection failed",
+                ),
+                "unknown",
+                "failed",
+            ),
+            (
+                "incomplete chain",
+                failed_log(
+                    "python -m unittest discover -s tests -v",
+                    *traceback("FileNotFoundError: missing.csv"),
+                    "",
+                    "The above exception was the direct cause of the following exception:",
+                    "",
+                    "Traceback (most recent call last):",
+                    '  File "wrapper.py", line 8, in main',
+                    "    run_operation()",
+                ),
+                "unknown",
+                "failed",
+            ),
+            (
+                "unfinished later operation",
+                log_lines(
+                    "$ python -m unittest discover -s tests -v",
+                    *traceback("FileNotFoundError: missing.csv"),
+                    "ERROR: Job failed: exit code 1",
+                    "$ python next_check.py",
+                    "INFO: next check started",
+                ),
+                "unknown",
+                "unknown",
+            ),
+        ]
+        environment = os.environ.copy()
+        environment["TRIAGE_PYTHON"] = sys.executable
+        with tempfile.TemporaryDirectory(prefix="review regression ") as directory:
+            path = Path(directory) / "neutral input.log"
+            for name, lines, category, outcome in cases:
+                raw = ("\n".join(line.text for line in lines) + "\n").encode("utf-8")
+                path.write_bytes(raw)
+                for entry in ["triage", "analyse"]:
+                    with self.subTest(case=name, entry=entry):
+                        process = subprocess.run(
+                            [BASH, str(ROOT / "scripts" / f"{entry}.sh"), str(path)],
+                            cwd=directory,
+                            env=environment,
+                            capture_output=True,
+                            timeout=30,
+                        )
+                        output = process.stdout.decode("utf-8")
+                        self.assertEqual(process.returncode, 0 if entry == "triage" else 1,
+                                         output + process.stderr.decode("utf-8"))
+                        self.assertIn(f"Category: {category}", output)
+                        if entry == "triage":
+                            self.assertIn(f"Outcome: {outcome}\n", output)
+                        else:
+                            status = "failure" if outcome == "failed" else outcome
+                            self.assertIn(f"Status: {status}\n", output)
+                        self.assertEqual(path.read_bytes(), raw)
+
+
+if __name__ == "__main__":
+    unittest.main()
