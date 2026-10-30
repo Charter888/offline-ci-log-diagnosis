@@ -319,6 +319,23 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
     section = command = None
     if not limitations and success_lines:
         category = status = "success"
+        # Preserve the completed check's context even when cleanup sections
+        # intervene before the final job status. A marker alone is not success.
+        test_operations = {
+            c.operation for c in contexts
+            if re.fullmatch(r"Ran \d+ tests? in .+", c.line.text.strip())
+        }
+        completed_checks = [
+            c for c in contexts
+            if c.line.kind == "line" and re.fullmatch(r"OK(?: \(.*\))?", c.line.text.strip())
+            and (_command_type(c.command) == "unittest" or c.operation in test_operations)
+        ]
+        if completed_checks:
+            completed = completed_checks[-1]
+            section, command = completed.section, completed.command
+            evidence.append(completed.line)
+            if completed.command_line:
+                evidence.append(completed.command_line)
     elif not limitations and failure_lines and len(failures) == 1:
         category = failures[0].category
         section = failures[0].context.section
@@ -337,6 +354,10 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         command = exit_details[-1].command
     if not lines:
         limitations = ["The log contains no records."]
+    if not evidence:
+        # Insufficient-detail reports still cite the observed output that led
+        # to unknown, rather than fabricating diagnostic evidence.
+        evidence = [c.line for c in contexts if c.line.kind == "line" and c.line.text.strip()][-3:]
     return Diagnosis(category, status, section, command, _unique(evidence),
                      list(_NEXT_CHECKS[category]), list(dict.fromkeys(limitations)))
 
@@ -366,6 +387,24 @@ def format_report(diagnosis: Diagnosis, source: str) -> str:
     if diagnosis.limitations:
         output.append("Limitations:")
         output.extend(f"  - {limitation}" for limitation in diagnosis.limitations)
+    return "\n".join(output) + "\n"
+
+
+def format_triage_report(diagnosis: Diagnosis, source: str) -> str:
+    """Render the shared diagnosis using the team's triage.sh contract."""
+    outcomes = {"success": "success", "failure": "failed", "unknown": "unknown"}
+    output = [
+        f"Log: {_display(source)}",
+        f"Outcome: {outcomes[diagnosis.status]}",
+        f"Category: {diagnosis.category}",
+        f"Stage: {_display(diagnosis.section) if diagnosis.section else 'unknown'}",
+        f"Command: {_display(diagnosis.command) if diagnosis.command else 'unknown'}",
+        "Evidence:",
+    ]
+    output.extend(f"L{line.number}: {_display(line.text)}" for line in diagnosis.evidence)
+    output.append(f"Next check: {' '.join(diagnosis.next_checks)}")
+    if diagnosis.limitations:
+        output.append(f"Limitations: {' '.join(diagnosis.limitations)}")
     return "\n".join(output) + "\n"
 
 
@@ -414,6 +453,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--records", required=True, type=Path, help="numbered TSV produced by scripts/normalise_log.sh")
     parser.add_argument("--source", required=True, help="display name only; never opened or used for classification")
+    parser.add_argument("--report-format", choices=("diagnosis", "triage"), default="diagnosis",
+                        help="select the legacy report or the team's triage interface")
     args = parser.parse_args(argv)
     try:
         records = read_records(args.records)
@@ -421,6 +462,9 @@ def main(argv: list[str] | None = None) -> int:
         print(f"Invalid input: {error}", file=sys.stderr)
         return 2
     diagnosis = analyse(records)
+    if args.report_format == "triage":
+        print(format_triage_report(diagnosis, args.source), end="")
+        return 0
     print(format_report(diagnosis, args.source), end="")
     return 0 if diagnosis.category == "success" else 1
 

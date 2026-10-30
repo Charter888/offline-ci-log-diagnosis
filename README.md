@@ -11,7 +11,7 @@ bash scripts/demo.sh
 Expected result: the tests pass, and the demonstration prints six `PASS` results followed by `Scenario checks: 6/6 passed`.
 Nonzero exit codes from the fault cases are expected; the demonstration checks the exit codes and actual error output against the case definitions.
 These six checks verify fault reproduction, not the accuracy of a diagnosis tool.
-To inspect one generated log after the demonstration, run `bash scripts/analyse.sh artifacts/logs/missing_input.log`; its diagnosis exits with code `1` because the job failed.
+To inspect one generated log after the demonstration, run `bash scripts/triage.sh artifacts/logs/missing_input.log`.
 
 If Python 3.12 is not on your search path, select its executable when setting up the environment:
 
@@ -33,24 +33,25 @@ This directory is the development repository for [MY-T05-11](https://git.infotec
 After setup, run:
 
 ```bash
-bash scripts/analyse.sh docs/evidence/obs-002/raw/missing_input.log
+bash scripts/triage.sh docs/evidence/obs-002/raw/missing_input.log
 ```
 
-The terminal report gives the observed outcome, supported failure category, command and section when available, grouped evidence with original line numbers, suggested next checks, and limitations.
+The terminal report uses the [acceptance contract](docs/analyser-acceptance.md): `Outcome`, `Category`, `Stage`, `Command`, `Evidence` and `Next check`. It gives grouped evidence with original line numbers, justified next checks and any limitations.
 Supported categories are dependency installation, module import, test assertion, and missing file/configuration failures, plus success and explicit unknown results.
 An import exception during a pip installation is interpreted in installation context rather than automatically classified as an application import failure.
 
 Bash numbers LF-delimited source lines before removing ANSI formatting, handles carriage-return display text, and extracts section markers. Python groups related evidence and applies context-sensitive rules. The source log is unchanged, and source references continue to identify its original LF-delimited lines. CRLF line endings and a final line without LF are supported.
 The analyser reads the selected log only; it does not consult case labels, manifests, exit-status sidecar files, or filename clues to choose an answer.
 
-| Exit code | Meaning |
-| --- | --- |
-| `0` | Explicit supported success |
-| `1` | Diagnosed failure or an unknown result |
-| `2` | Invalid input or a tool invocation error |
+| Entry point | Valid diagnosis report | Invalid input or invocation |
+| --- | --- | --- |
+| `scripts/triage.sh` | `0`, including failed/unknown jobs; read `Outcome` for the job result | `2` |
+| `scripts/analyse.sh` (compatible earlier interface) | `0` for success; `1` for failure/unknown | `2` |
+
+Both entry points use the same normalisation and diagnosis engine. The earlier `analyse.sh` format retains its `Status`/`Section` fields and exit-code behaviour.
 
 Unknown means the available evidence does not justify one supported diagnosis. Truncated output, unsupported failures, conflicting independent failures, or unreliable execution context can produce this result. Section markers alone do not establish success, an exit status, or skipped stages. The tool reports symptoms and next checks; it cannot establish why a file disappeared or whether the application or test expectation is wrong without further human inspection.
-Inputs must be nonempty readable UTF-8 text files; directories and binary/NUL-containing inputs are rejected. Quote paths containing spaces. For a deliberately failing example, exit code `1` is expected and does not mean the analyser itself crashed.
+Inputs must be nonempty readable UTF-8 text files; directories and binary/NUL-containing inputs are rejected. Quote paths containing spaces.
 
 The six archived logs and new regression cases are development inputs. Their checks do not replace the proposal's independent held-out evaluation or manual-versus-tool study.
 
@@ -112,7 +113,7 @@ The CSV application is the project being diagnosed; its data processing does not
 
 No course GitLab runner is provided. Run setup, tests and the demonstration locally with Bash and Python 3.12 in a virtual environment.
 Scenario logs capture real command output and exit statuses; only GitLab section formatting and final status text are simulated. Section markers follow the [documented GitLab format](https://docs.gitlab.com/ci/jobs/job_logs/#create-custom-collapsible-sections).
-The initial `.gitlab-ci.yml` remains reference scaffolding; GitLab runner execution and compatibility testing are outside the project scope. Final clean-extraction verification on the unit server remains required.
+`.gitlab-ci.yml` permits only UI-triggered pipelines; GitLab runner execution and compatibility testing are outside the project scope. Final clean-extraction verification on the unit server remains required.
 
 ## Complete Team Observations
 
@@ -123,6 +124,11 @@ Keep injected faults labelled as injected; do not describe them as incidents the
 Record observations in [the observation record](docs/real-observation.md) and have another member check them.
 
 ## Repository Structure
+
+See the [first-slice acceptance contract](docs/analyser-acceptance.md) and
+`tests/test_triage_acceptance.py`; named member reviews of the integrated interface remain pending.
+Task lists: [Tai](docs/TaiChen_TODO.md), [Ian](docs/Ian_TODO.md),
+[Jason](docs/Jason_TODO.md).
 
 ```text
 scripts/                  Setup, demonstration, tests, log normalisation and analyser entry point

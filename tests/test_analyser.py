@@ -11,7 +11,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.analyser import LogLine, analyse, format_report
+from src.analyser import LogLine, analyse, format_report, format_triage_report
 
 
 def bash_executable():
@@ -372,8 +372,66 @@ class AnalyserTests(unittest.TestCase):
         self.assertIn(f"L{exception_line}", report)
 
 
+class ReportFormatTests(unittest.TestCase):
+    def test_triage_contract_and_legacy_report_keep_distinct_schemas(self):
+        log = records(
+            "$ python -m unittest discover -s tests -v",
+            *traceback("FileNotFoundError: missing.csv"),
+            "FAILED (errors=1)",
+        )
+        diagnosis = analyse(log)
+        report = format_triage_report(diagnosis, "neutral.log")
+        for field in [
+            "Outcome: failed",
+            "Category: file_or_configuration",
+            "Stage: test",
+            "Command: python -m unittest discover -s tests -v",
+            "Evidence:",
+        ]:
+            self.assertEqual(report.splitlines().count(field), 1)
+        self.assertEqual(sum(line.startswith("Next check: ") for line in report.splitlines()), 1)
+        self.assertNotIn("\r", report)
+        self.assertNotIn("\x1b", report)
+        for line in diagnosis.evidence:
+            self.assertIn(f"L{line.number}: {line.text}", report.splitlines())
+
+        legacy = format_report(diagnosis, "neutral.log")
+        self.assertIn("Status: failure\n", legacy)
+        self.assertIn("Category: file_or_configuration (File or configuration problem)\n", legacy)
+        self.assertIn("Section: test\n", legacy)
+        self.assertIn("Evidence (original LF-delimited log lines):\n", legacy)
+        self.assertIn("Next checks:\n", legacy)
+        self.assertNotIn("Outcome:", legacy)
+        self.assertNotIn("Status:", report)
+
+    def test_triage_distinguishes_failed_unknown_cause_from_unknown_outcome(self):
+        failed = analyse([LogLine(1, "ERROR: Job failed: exit code 7")])
+        report = format_triage_report(failed, "neutral.log")
+        self.assertIn("Outcome: failed\n", report)
+        self.assertIn("Category: unknown\n", report)
+        self.assertIn("Stage: unknown\n", report)
+        self.assertIn("Command: unknown\n", report)
+        self.assertIn("L1: ERROR: Job failed: exit code 7\n", report)
+
+        incomplete = analyse([LogLine(1, "INFO: command output is incomplete")])
+        report = format_triage_report(incomplete, "neutral.log")
+        self.assertIn("Outcome: unknown\n", report)
+        self.assertIn("Category: unknown\n", report)
+
+
 @unittest.skipUnless(BASH, "Bash is required for log normalisation")
 class NormalisationTests(unittest.TestCase):
+    def test_healthy_report_retains_passing_operation_and_evidence(self):
+        path = ROOT / "docs/evidence/obs-002/raw/healthy.log"
+        lines = normalise(path)
+        diagnosis = analyse(lines)
+        self.assertEqual(diagnosis.category, "success")
+        self.assertEqual(diagnosis.section, "test")
+        self.assertEqual(diagnosis.command, "python -m unittest discover -s tests -v")
+        for text in ["OK", "Job succeeded"]:
+            source = next(line for line in lines if line.text == text)
+            self.assertIn(source, diagnosis.evidence)
+
     def test_archived_development_logs_are_diagnosed_from_log_only(self):
         expected = {
             "healthy": "success",
