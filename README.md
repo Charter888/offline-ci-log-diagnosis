@@ -96,6 +96,11 @@ Record observations in [the observation record](docs/real-observation.md) and ha
 
 ## Repository Structure
 
+See the [first-slice acceptance contract](docs/analyser-acceptance.md) and
+`tests/test_triage_acceptance.py`; acceptance is pending implementation.
+Task lists: [Tai](docs/TaiChen_TODO.md), [Ian](docs/Ian_TODO.md),
+[Jason](docs/Jason_TODO.md).
+
 ```text
 scripts/                  Setup, demonstration, tests, and scenario execution
 scenario/csv-report/      Independently written target application and inputs

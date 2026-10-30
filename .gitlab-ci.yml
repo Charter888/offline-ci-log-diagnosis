@@ -1,5 +1,11 @@
-# Requires a runner providing Python 3.12 and the venv module.
-# This configuration has not yet been verified on the group's Monash runner.
+# No course runner is provided; only allow an explicit UI-triggered pipeline.
+# Manual execution still requires a runner with Python 3.12 and venv.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+      when: always
+    - when: never
+
 stages:
   - verify
 
