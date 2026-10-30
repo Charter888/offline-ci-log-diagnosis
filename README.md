@@ -1,4 +1,4 @@
-# MY-T05-11: CI Log Diagnosis Scenario and Test Framework
+# MY-T05-11: Offline CI Log Diagnosis
 
 Run these commands from the repository root with Python 3.12 available:
 
@@ -11,6 +11,7 @@ bash scripts/demo.sh
 Expected result: the tests pass, and the demonstration prints six `PASS` results followed by `Scenario checks: 6/6 passed`.
 Nonzero exit codes from the fault cases are expected; the demonstration checks the exit codes and actual error output against the case definitions.
 These six checks verify fault reproduction, not the accuracy of a diagnosis tool.
+To inspect one generated log after the demonstration, run `bash scripts/triage.sh artifacts/logs/missing_input.log`.
 
 If Python 3.12 is not on your search path, select its executable when setting up the environment:
 
@@ -18,13 +19,41 @@ If Python 3.12 is not on your search path, select its executable when setting up
 TRIAGE_PYTHON=/absolute/path/to/python3.12 bash scripts/setup.sh
 ```
 
-The project aims to turn a saved GitLab Python job log into a diagnosis report supported by evidence.
-The current implementation contains an independently written CSV example application, six reproducible scenarios, and an automated test framework.
-The analyser in `src/` has not yet been implemented.
+On Windows, run these commands in Git Bash. Setup and the scripts recognise the native virtual environment at `.venv/Scripts/python.exe` as well as `.venv/bin/python` on macOS/Linux.
+
+The project turns a saved Python job log in GitLab section format into an offline diagnosis report supported by evidence.
+The implementation contains Bash log normalisation, a deterministic Python analyser, an independently written CSV example application, six reproducible development scenarios, and an automated test framework.
 The current logs capture commands executed locally; the scripts generate simulated GitLab section markers.
 They are not job traces downloaded from Monash GitLab.
 
 This directory is the development repository for [MY-T05-11](https://git.infotech.monash.edu/fit2109/fit2109-s2-2026/group-assignment/MY-T05-11).
+
+## Analyse a Saved Log
+
+After setup, run:
+
+```bash
+bash scripts/triage.sh docs/evidence/obs-002/raw/missing_input.log
+```
+
+The terminal report uses the [acceptance contract](docs/analyser-acceptance.md): `Outcome`, `Category`, `Stage`, `Command`, `Evidence` and `Next check`. It gives grouped evidence with original line numbers, justified next checks and any limitations.
+Supported categories are dependency installation, module import, test assertion, and missing file/configuration failures, plus success and explicit unknown results.
+An import exception during a pip installation is interpreted in installation context rather than automatically classified as an application import failure.
+
+Bash numbers LF-delimited source lines before removing ANSI formatting, handles carriage-return display text, and extracts section markers. Python groups related evidence and applies context-sensitive rules. The source log is unchanged, and source references continue to identify its original LF-delimited lines. CRLF line endings and a final line without LF are supported.
+The analyser reads the selected log only; it does not consult case labels, manifests, exit-status sidecar files, or filename clues to choose an answer.
+
+| Entry point | Valid diagnosis report | Invalid input or invocation |
+| --- | --- | --- |
+| `scripts/triage.sh` | `0`, including failed/unknown jobs; read `Outcome` for the job result | `2` |
+| `scripts/analyse.sh` (compatible earlier interface) | `0` for success; `1` for failure/unknown | `2` |
+
+Both entry points use the same normalisation and diagnosis engine. The earlier `analyse.sh` format retains its `Status`/`Section` fields and exit-code behaviour.
+
+Unknown means the available evidence does not justify one supported diagnosis. Truncated output, unsupported failures, conflicting independent failures, or unreliable execution context can produce this result. Section markers alone do not establish success, an exit status, or skipped stages. The tool reports symptoms and next checks; it cannot establish why a file disappeared or whether the application or test expectation is wrong without further human inspection.
+Inputs must be nonempty readable UTF-8 text files; directories and binary/NUL-containing inputs are rejected. Quote paths containing spaces.
+
+The six archived logs and new regression cases are development inputs. Their checks do not replace the proposal's independent held-out evaluation or manual-versus-tool study.
 
 ## Run the Application Normally
 
@@ -40,7 +69,7 @@ Expected output:
 
 The application reads quantities and unit prices from CSV and reports the row count, total quantity, and total amount.
 The example data was created for this project.
-This application is the target of the future analyser; it uses the Python standard library with no third-party dependencies.
+This application is the target of the analyser; it uses the Python standard library with no third-party dependencies.
 
 ## Run One Scenario
 
@@ -72,8 +101,8 @@ Implementation prioritises techniques taught in the unit, using the Python stand
 | Course content | Role in this project | Current status |
 | --- | --- | --- |
 | Weeks 1–2: Bash, redirection, conditions, loops, exit status, and quoting | Copy isolated scenarios, organise stages, skip later steps after failure, and capture logs and exit codes | Implemented |
-| Week 10: Data Wrangling, including input inspection, extraction, transformation, and summarisation | Convert raw logs into error evidence with original line numbers and structured diagnosis results | Core log processing awaits analyser implementation |
-| Week 8: Automated testing with `unittest` and regression checks | Verify normal and failing scenarios with scripts/test.sh | Local tests implemented; GitLab runner execution out of scope |
+| Week 10: Data Wrangling, including input inspection, extraction, transformation, and summarisation | Bash normalisation and section extraction followed by Python evidence grouping and contextual classification | Implemented; independent evaluation remains pending |
+| Week 8: Automated testing with `unittest` and regression checks | Verify scenarios, analyser rules and Bash-to-Python integration with scripts/test.sh | Development tests implemented; GitLab runner execution out of scope |
 | Week 6: `venv` and reproducible environments | Create a project environment with Python 3.12 and exclude locally generated environment files | Implemented |
 | Weeks 4–5: Git branches, merge requests, and review | Record each member's actual development and independent review | Branch/MR workflow established; member contributions and peer reviews continue |
 
@@ -84,12 +113,12 @@ The CSV application is the project being diagnosed; its data processing does not
 
 No course GitLab runner is provided. Run setup, tests and the demonstration locally with Bash and Python 3.12 in a virtual environment.
 Scenario logs capture real command output and exit statuses; only GitLab section formatting and final status text are simulated. Section markers follow the [documented GitLab format](https://docs.gitlab.com/ci/jobs/job_logs/#create-custom-collapsible-sections).
-The initial `.gitlab-ci.yml` remains reference scaffolding; GitLab runner execution and compatibility testing are outside the project scope. Final clean-extraction verification on the unit server remains required.
+`.gitlab-ci.yml` permits only UI-triggered pipelines; GitLab runner execution and compatibility testing are outside the project scope. Final clean-extraction verification on the unit server remains required.
 
 ## Complete Team Observations
 
 Follow the [observation instructions](docs/real-observation.md): inspect the saved local execution logs, record actual member investigation, and have another member independently reproduce and verify the result.
-OBS-002 preserves six controlled local cases. Tai has completed manual, untimed log investigation of the healthy, missing-input and assertion-failure cases, and Jason has completed member verification of those three cases. The completed checks verified command outcomes, diagnostic evidence, the two controlled failure causes and source preservation. The reporting requirements are design choices informed by these checks and AI-assisted planning. Analyser implementation and comparative evaluation are subsequent work; no analyser benefit has been measured. The observation route uses local execution; GitLab runner execution is outside scope. Final clean-extraction verification on the unit server is still required.
+OBS-002 preserves six controlled local cases. Tai has completed manual, untimed log investigation of the healthy, missing-input and assertion-failure cases, and Jason has completed member verification of those three cases. The completed checks verified command outcomes, diagnostic evidence, the two controlled failure causes and source preservation. The reporting requirements are design choices informed by these checks and AI-assisted planning. The analyser was added after these observations; independent comparative evaluation remains pending and no analyser benefit has been measured. The observation route uses local execution; GitLab runner execution is outside scope. Final clean-extraction verification on the unit server is still required.
 For failures encountered during development, record the original command, log, verified cause, and investigation process.
 Keep injected faults labelled as injected; do not describe them as incidents the team previously encountered.
 Record observations in [the observation record](docs/real-observation.md) and have another member check them.
@@ -97,16 +126,16 @@ Record observations in [the observation record](docs/real-observation.md) and ha
 ## Repository Structure
 
 See the [first-slice acceptance contract](docs/analyser-acceptance.md) and
-`tests/test_triage_acceptance.py`; acceptance is pending implementation.
+`tests/test_triage_acceptance.py`; named member reviews of the integrated interface remain pending.
 Task lists: [Tai](docs/TaiChen_TODO.md), [Ian](docs/Ian_TODO.md),
 [Jason](docs/Jason_TODO.md).
 
 ```text
-scripts/                  Setup, demonstration, tests, and scenario execution
+scripts/                  Setup, demonstration, tests, log normalisation and analyser entry point
 scenario/csv-report/      Independently written target application and inputs
 scenario/cases.json       Fault origins, expected categories, exit codes, and evidence
 tests/                    Automated tests
-src/                      Future analyser implementation
+src/                      Deterministic Python evidence grouping, diagnosis and terminal reporting
 docs/scenario.md          Scenario description
 docs/real-observation.md  Actual team observation record
 docs/evidence/obs-002/    Preserved local logs, exit statuses and execution provenance

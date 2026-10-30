@@ -1,7 +1,8 @@
 # First Analyser Acceptance Slice
 
-Proposed contract for team review. Tai owns expectations/tests, Ian Bash
-processing, and Jason Python classification. The analyser is not implemented.
+Contract for the shared Bash/Python analyser's `triage.sh` entry point. Tai owns
+expectations/tests, Ian Bash processing, and Jason Python classification.
+Named member reviews remain pending.
 
 ## Interface
 
@@ -57,16 +58,15 @@ the recorded job status. Readable nonempty logs with insufficient detail produce
 ## Run and hand over
 
 ```bash
-bash scripts/test.sh
-TRIAGE_REQUIRE_ANALYSER=1 .venv/bin/python -m unittest discover -s tests -p test_triage_acceptance.py -v
+TRIAGE_REQUIRE_ANALYSER=1 bash scripts/test.sh
 ```
 
-Without `scripts/triage.sh`, normal runs skip this acceptance class; required
-mode fails. A skip is not acceptance. Once implemented, all eight tests must
-pass, and Tai must read the reports for useful, evidence-backed next checks.
-Jason reviews expected behaviour; Ian reviews the interface. Their reviews
-are not yet recorded.
+Required mode rejects a missing entry point instead of skipping acceptance.
+All eight checks must pass, and Tai must read the reports for useful,
+evidence-backed next checks. Jason reviews expected behaviour; Ian reviews the
+interface. Their reviews are not yet recorded. The earlier MVP user acceptance
+does not establish review of this integrated interface.
 
-Then add the other failure categories and duplicate/malformed/truncated/conflict
-tests. This slice is not the full MVP. Tai/Ian prepare the separate held-out
-logs and key privately, without AI access.
+The broader MVP regression suite is in `tests/test_analyser.py`; this slice
+checks only the interface behaviours above. Tai/Ian prepare the separate
+held-out logs and key privately, without AI access.

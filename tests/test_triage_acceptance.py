@@ -7,6 +7,7 @@ Missing implementation is explicitly skipped unless TRIAGE_REQUIRE_ANALYSER=1.
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -18,6 +19,11 @@ ENTRYPOINT = ROOT / "scripts/triage.sh"
 DEVELOPMENT_LOGS = ROOT / "docs/evidence/obs-002/raw"
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]")
 FIELDS = ("Outcome", "Category", "Stage", "Command", "Next check")
+BASH = shutil.which("bash") or "bash"
+if os.name == "nt":
+    git_bash = Path("C:/Program Files/Git/bin/bash.exe")
+    if git_bash.is_file():
+        BASH = str(git_bash)
 
 
 class TriageAcceptanceTests(unittest.TestCase):
@@ -39,7 +45,9 @@ class TriageAcceptanceTests(unittest.TestCase):
         environment = os.environ.copy()
         environment["TRIAGE_PYTHON"] = sys.executable
         process = subprocess.run(
-            ["bash", str(ENTRYPOINT), str(path)],
+            # Use an explicit executable so Windows does not choose system32's
+            # WSL launcher ahead of the selected Git Bash.
+            [BASH, str(ENTRYPOINT), str(path)],
             cwd=self.workspace,
             env=environment,
             capture_output=True,

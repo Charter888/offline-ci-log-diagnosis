@@ -17,7 +17,9 @@ def run_case(case_id, root=ROOT):
     environment = os.environ.copy()
     environment["TRIAGE_PYTHON"] = sys.executable
     return subprocess.run(
-        ["bash", str(root / "scripts/run_case.sh"), case_id],
+        # Resolve PATH explicitly: Windows CreateProcess otherwise finds the
+        # system32 WSL launcher before the Git Bash selected by the caller.
+        [shutil.which("bash") or "bash", str(root / "scripts/run_case.sh"), case_id],
         capture_output=True,
         text=True,
         env=environment,

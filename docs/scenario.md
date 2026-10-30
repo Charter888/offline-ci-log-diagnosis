@@ -15,11 +15,11 @@ The team compared CI-log diagnosis with Python environment checking for scope an
 The workflow problem is turning raw pass/fail output into a traceable handover record: command, stage, observed failure category, original evidence lines and a justified next check. The target user is a student developer preparing this record for a teammate.
 Tai manually investigated three locally executed cases and Jason personally reproduced and verified all three, inspecting source for both failures.
 Both failures returned exit code 1 but required different diagnostic evidence and follow-up checks. The final status alone could not supply the handover record; members assembled it from the command, traceback or assertion and context. Tai selected and refined four proposed automation tasks through AI-assisted discussion and the checks: normalisation, supported section context, evidence grouping and contextual classification.
-Completed verification concerns real command outcomes, diagnostic evidence, the controlled failure causes and preservation of the original project. Those findings inform the proposed reporting requirements. The familiar, guided and untimed observations do not measure the future tool's improvement.
+Completed verification concerns real command outcomes, diagnostic evidence, the controlled failure causes and preservation of the original project. Those findings inform the reporting requirements. The familiar, guided and untimed observations do not measure the analyser's improvement.
 The healthy informational `ERROR` line is a regression-test input; neither member misclassified it.
 
 The proposed manual baseline is reading the same raw log, optionally using Week 10 text search methods, and recording the failure stage, category, evidence lines, and next check.
-The future tool will report the same information so classification accuracy, false positives, and the steps or time needed to locate evidence can be compared.
+The analyser reports the same information so classification accuracy, false positives, and the steps or time needed to locate evidence can be compared in the subsequent evaluation.
 Use `missing_input` first to learn the workflow. Its fault is already known, so this exercise must not be counted as a formal timed evaluation.
 
 ## Normal Result
@@ -30,9 +30,9 @@ The healthy job log deliberately includes an informational line containing `ERRO
 
 ## Cases and Expectations
 
-`scenario/cases.json` defines the cases. Labels come from explicit fault settings, not from the future analyser.
+`scenario/cases.json` defines the cases. Labels come from explicit fault settings, not from the analyser.
 
-| Case                 | Fault setting                                                            | Evidence to retain                                          | Expected future diagnosis                                                                |
+| Case                 | Fault setting                                                            | Evidence to retain                                          | Expected diagnosis                                                                       |
 | -------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
 | `healthy`            | Leave the application and data unchanged                                 | Passing test and `Job succeeded`                            | Success                                                                                  |
 | `dependency_failure` | Ask pip to install an intentionally absent package with indexes disabled | `No matching distribution found` in the install stage       | Dependency installation failure; test stage did not run                                  |
@@ -49,16 +49,20 @@ Faults affect only a temporary project copy, which is cleaned up after execution
 
 The normal control and five injected fault cases are local experiments with real command output and simulated GitLab formatting.
 Tai's completed manual triage, Jason's three-case reproduction/source checks and recorded user feedback are documented in the [observation record](real-observation.md).
-These are completed scenario/evidence checks. The reporting functions are proposed design choices; difficult/noisy logs, measured time saving and analyser accuracy are not established by these checks. Analyser implementation and comparative evaluation are planned subsequent work.
+These are completed scenario/evidence checks. The reporting functions are design choices; difficult/noisy logs, measured time saving and analyser accuracy are not established by these checks. The analyser was implemented after these observations; independent comparative evaluation remains subsequent work.
 No course GitLab runner is provided. Scenario logs capture actual local commands and exit statuses with simulated section markers following the [GitLab documented format](https://docs.gitlab.com/ci/jobs/job_logs/#create-custom-collapsible-sections). Runner execution is outside scope; retain each local log’s execution provenance.
 
 ## Evaluation Boundaries
 
-The current automated checks verify only that each scenario produces its expected error and exit code.
-Once the analyser is implemented, evaluate classification accuracy, false positives, evidence location, and manual investigation steps or time separately.
+The original scenario checks verify that each scenario produces its expected error and exit code. Analyser regression and integration tests exercise diagnosis behaviour on development inputs; neither suite is an independent evaluation.
+Evaluate classification accuracy, false positives, evidence location, and manual investigation steps or time separately using the proposal's new held-out inputs.
 Reserve some cases that are not used to adjust the rules, with another member verifying their expected answers.
 Retain original log line numbers so cleaning control characters does not lose evidence locations.
 The analyser must read only the log under diagnosis; it must not use `cases.json`, `manifest.json`, expected categories, or filenames to infer answers.
 Logs retain provenance information but do not include case IDs.
 For formal manual-versus-tool comparisons, a verifier should assign neutral log identifiers and store the answer mapping separately.
 Both the person and the tool must receive the same input.
+
+## Implemented Analysis Workflow
+
+See [Analyse a Saved Log](../README.md#analyse-a-saved-log) for usage, supported diagnoses, evidence handling, limitations and exit codes.
