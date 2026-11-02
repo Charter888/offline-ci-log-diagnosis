@@ -107,6 +107,16 @@ class TriageAcceptanceTests(unittest.TestCase):
     def test_missing_input_groups_traceback_and_keeps_context(self):
         self.assert_missing_input((DEVELOPMENT_LOGS / "missing_input.log").read_bytes())
 
+    def test_followup_output_preserves_missing_input_diagnosis_and_references(self):
+        raw = (DEVELOPMENT_LOGS / "missing_input.log").read_bytes()
+        lines = raw.split(b"\n")
+        exception = next(i for i, line in enumerate(lines) if line.startswith(b"FileNotFoundError:"))
+        lines.insert(exception + 1, b"Report generation skipped.")
+        # This development variant shifts later references by one LF line.
+        # The contract requires correct diagnosis and a complete traceback.
+        # Whether to omit the follow-up from Evidence awaits team review.
+        self.assert_missing_input(b"\n".join(lines))
+
     def test_ansi_and_cr_keep_original_lf_references(self):
         raw = (DEVELOPMENT_LOGS / "missing_input.log").read_bytes()
         # A display update contains a CR but remains one original LF line.
@@ -137,6 +147,25 @@ class TriageAcceptanceTests(unittest.TestCase):
         self.assertEqual(fields["Command"], "unknown")
         text = "ERROR: Job failed: exit code 7"
         self.assertIn((source.index(text) + 1, text), evidence)
+
+    def test_unknown_failure_without_recognised_stage_evidence_stays_conservative(self):
+        raw = (DEVELOPMENT_LOGS / "unknown_failure.log").read_bytes()
+        note = b"Command exited with status 7 without diagnostic details."
+        self.assertEqual(raw.count(note), 1)
+        # Test-authored changes to a familiar log, not new scenario executions.
+        variants = {
+            "note removed": raw.replace(note + b"\n", b"", 1),
+            "note reworded": raw.replace(note, b"script returned 7", 1),
+        }
+        for name, variant in variants.items():
+            with self.subTest(variant=name):
+                fields, evidence, source = self.analyse(variant)
+                self.assertEqual(fields["Outcome"], "failed")
+                self.assertEqual(fields["Category"], "unknown")
+                self.assertEqual(fields["Stage"], "unknown")
+                self.assertEqual(fields["Command"], "unknown")
+                status = "ERROR: Job failed: exit code 7"
+                self.assertIn((source.index(status) + 1, status), evidence)
 
     def assert_input_error(self, path):
         process = self.invoke(path)

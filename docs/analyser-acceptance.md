@@ -62,7 +62,7 @@ TRIAGE_REQUIRE_ANALYSER=1 bash scripts/test.sh
 ```
 
 Required mode rejects a missing entry point instead of skipping acceptance.
-All eight checks must pass, and Tai must read the reports for useful,
+All acceptance checks must pass, and Tai must read the reports for useful,
 evidence-backed next checks. Jason reviews expected behaviour; Ian reviews the
 interface. Their reviews are not yet recorded. The earlier MVP user acceptance
 does not establish review of this integrated interface.

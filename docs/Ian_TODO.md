@@ -5,16 +5,17 @@ Tick tasks after completing them; use the [acceptance contract](analyser-accepta
 
 ## Now
 
-- [ ] Review the proposed CLI/report interface with Tai and Jason; agree the Bash-to-Python handover format.
-- [ ] Implement the Bash entry point: validate input, number original LF lines before ANSI/CR cleanup, extract supported section/command context and pass records to Python.
-- [ ] Keep input bytes unchanged and support quoted paths, offline execution and predictable input-error statuses.
+- [ ] Review the merged CLI/report interface with Tai and Jason, including the Bash-to-Python handover format.
+- [ ] Review the implemented Bash input validation, LF numbering, ANSI/CR cleanup and section/command extraction.
+- [ ] Confirm input preservation, quoted paths, offline execution and input-error statuses through personal checks.
 
 ## Implementation and evaluation
 
-- [ ] Integrate the first slice with Jason; have Tai review Bash changes and run the shared acceptance tests.
+- [ ] Review the merged Bash/Python integration with Jason and have Tai review subsequent Bash changes.
 - [ ] Handle malformed/truncated markers and uncertain context without inventing exit statuses or skipped stages.
 - [ ] Review Jason's classification rules and supporting development evidence.
-- [ ] Review Tai's report findings: unknown-stage attribution depends on a scenario-authored pre-execution note; traceback evidence includes ordinary follow-up output. Check the unknown scenario's actual command/status provenance with Jason before proposing changes.
+- [ ] Reproduce unknown_failure and verify the actual command/exit status with Jason; agree what evidence supports Stage rather than relying on a pre-execution note or section markers alone.
+- [ ] Agree the traceback evidence boundary with Jason, including ordinary follow-up output, multiline exceptions, assertion diffs and chains; review Tai's two added CLI regression checks.
 - [ ] Independently verify Tai's privately prepared 12 held-out logs/key without AI; freeze them before evaluation and keep them from Jason during tuning.
 - [ ] Analyse aggregate results, document limitations and verify official sources for the final comparison. Share only permitted aggregates with AI; have Tai check the interpretation.
 
