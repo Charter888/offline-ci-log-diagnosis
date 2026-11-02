@@ -14,6 +14,7 @@ Tick tasks after completing them; use the [acceptance contract](analyser-accepta
 - [ ] Integrate the first slice with Jason; have Tai review Bash changes and run the shared acceptance tests.
 - [ ] Handle malformed/truncated markers and uncertain context without inventing exit statuses or skipped stages.
 - [ ] Review Jason's classification rules and supporting development evidence.
+- [ ] Review Tai's report findings: unknown-stage attribution depends on a scenario-authored pre-execution note; traceback evidence includes ordinary follow-up output. Check the unknown scenario's actual command/status provenance with Jason before proposing changes.
 - [ ] Independently verify Tai's privately prepared 12 held-out logs/key without AI; freeze them before evaluation and keep them from Jason during tuning.
 - [ ] Analyse aggregate results, document limitations and verify official sources for the final comparison. Share only permitted aggregates with AI; have Tai check the interpretation.
 

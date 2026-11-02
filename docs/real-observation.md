@@ -3,6 +3,16 @@
 Each record represents an actual observation. Retain project, commit, and job provenance, and clearly identify injected faults.
 OBS-002 records completed local command execution; OBS-001 retains a historical runner-availability inspection, excluded from pain-point validation. Tai has completed manual, untimed log investigation of three cases. Jason has completed verification and final decisions for all three: healthy, missing input and assertion failure. His checks include fresh execution of each case, source inspection of both failures, calculation for the assertion case and original-file preservation checks for missing input. Actual execution alone does not establish a developer pain point or improvement from the future analyser.
 
+## Analyser report review — 2 November 2026
+
+- Version: local `1e0f5cb`, containing analyser fix `843cdae`. Tai reported **62 tests passing** and supplied the missing-input, healthy and unknown report outputs.
+- Tai's review: agreed with all three outcomes/categories and checked their cited lines against the source logs. His submitted explanations distinguished observed exceptions/status from source-dependent causes and described concrete next checks. These familiar cases had already been discussed; this is development review, not blind evaluation or measured workflow improvement.
+- Missing input: Tai checked command L12, traceback L18–28, summary L33 and status L38, and the configuration/path/deletion source. The log supports an unavailable file, not who removed it. L29 is an optional blank evidence line: the contract requires retaining nonempty traceback lines but does not prohibit blanks.
+- Healthy: Tai checked L12/L18/L23 and the informational ERROR line. Adding the test count at L16 is a useful presentation suggestion, not an unmet current acceptance requirement.
+- Unknown: Tai checked L11/L16 and the saved exit 7. Source inspection shows `run_case.sh` prints L11 before executing `bash -c 'exit 7'`. He reported that deleting or rewording the note changes only Stage from test to unknown. Outcome failed and category unknown remain supported; stage attribution currently depends on the authored note. A marker alone must not be substituted as proof of a failed stage.
+- Additional feedback: Tai's inserted `Report generation skipped.` line was included after the traceback. Ian/Jason should review the evidence boundary while preserving genuine assertion diffs, multiline exception details and chains. The generic unknown next-check text could more directly request the failing command and its detailed output; it should not imply missing log content or multiple failures without evidence.
+- Follow-up: Ian's review and fresh member reproduction of the unknown scenario remain unrecorded. No analyser changes, formal evaluation result or efficiency judgement is established by this review.
+
 ## OBS-002: Actual local execution of six controlled cases
 
 ### Completed execution and provenance
