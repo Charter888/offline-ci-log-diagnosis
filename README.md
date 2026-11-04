@@ -58,6 +58,7 @@ The analyser reads the selected log only; it does not consult case labels, manif
 Both entry points use the same normalisation and diagnosis engine. The earlier `analyse.sh` format retains its `Status`/`Section` fields and exit-code behaviour.
 
 Unknown means the available evidence does not justify one supported diagnosis. Truncated output, unsupported failures, conflicting independent failures, or unreliable execution context can produce this result. Section markers alone do not establish success, an exit status, or skipped stages. The tool reports symptoms and next checks; it cannot establish why a file disappeared or whether the application or test expectation is wrong without further human inspection.
+A later command with shell control operators remains unconfirmed even if its output says `Command exited with status 0`; punctuation inside quoted arguments does not by itself make a command compound.
 Inputs must be nonempty readable UTF-8 text files; directories and binary/NUL-containing inputs are rejected. Quote paths containing spaces.
 
 The six archived logs and new regression cases are development inputs. Their checks do not replace the proposal's independent held-out evaluation or manual-versus-tool study.

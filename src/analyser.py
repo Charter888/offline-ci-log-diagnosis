@@ -186,6 +186,19 @@ def _is_pip(context: _Context) -> bool:
     return _command_type(context.command) == "pip_install"
 
 
+def _is_echoed_literal(context: _Context) -> bool:
+    """Match output from one quoted echo argument without shell expansion."""
+    match = re.fullmatch(r"""echo\s+(['"])(.*)\1""", (context.command or "").strip())
+    if not match:
+        return False
+    quote, output = match.groups()
+    if quote in output or "\\" in output:
+        return False
+    if quote == '"' and any(character in output for character in "$`"):
+        return False
+    return context.line.text == output
+
+
 def _category(name: str, context: _Context, unittest_output: bool = False) -> str:
     if _is_pip(context):
         return "dependency_installation"
@@ -269,7 +282,7 @@ def _failures(contexts: list[_Context]) -> list[_Failure]:
     pip_groups: dict[int, _Failure] = {}
     standalone: dict[tuple[int, str], _Failure] = {}
     for index, context in enumerate(contexts):
-        if index in consumed or context.line.kind != "line":
+        if index in consumed or context.line.kind != "line" or _is_echoed_literal(context):
             continue
         text = context.line.text.lstrip() if _is_pip(context) else context.line.text
         exception = _EXCEPTION.match(text)
@@ -357,8 +370,43 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         limitations.append("The error is unsupported or has insufficient execution context for a supported classification.")
     if failure_lines and not failures:
         limitations.append("The job failed, but its summary does not identify a supported cause.")
-    if failures and any(c.operation not in {f.context.operation for f in failures} for c in test_summaries):
-        limitations.append("A failed-test summary has no matching diagnostic evidence in its operation.")
+    failure_operations = {failure.context.operation for failure in failures}
+    unmatched_summaries = [
+        context for context in test_summaries + exit_details
+        if context.operation not in failure_operations
+    ] if failures else []
+    if unmatched_summaries:
+        limitations.append("A command failure summary has no matching diagnostic evidence in its operation.")
+        evidence.extend(context.command_line for context in unmatched_summaries if context.command_line)
+
+    # Zero-exit text confirms only a simple command's own operation. A compound
+    # command can echo that text before another component fails.
+    successful_exits = [
+        context for context in contexts
+        if context.line.kind == "line" and context.command_line is not None
+        and re.fullmatch(r"Command exited with status 0\.?", context.line.text)
+        and not _has_shell_control(context.command or "")
+        and not _is_echoed_literal(context)
+    ]
+    successful_operations = {context.operation for context in successful_exits} - (
+        failure_operations | {context.operation for context in test_summaries + exit_details}
+    )
+
+    # A new command can fail without its own traceback or exit-detail line.
+    # Keep an earlier diagnosis only when later commands are confirmed successful.
+    later_commands = [
+        context for context in contexts
+        if context.line.kind == "line" and _COMMAND.match(context.line.text)
+        and context.line.number > failures[0].context.line.number
+    ] if len(failures) == 1 else []
+    later_operations = {context.operation for context in later_commands}
+    unresolved_commands = [
+        context for context in later_commands if context.operation not in successful_operations
+    ]
+    evidence.extend(context.line for context in later_commands)
+    evidence.extend(context.line for context in successful_exits if context.operation in later_operations)
+    if unresolved_commands:
+        limitations.append("A later command has no matching diagnostic evidence; the earlier error does not establish the final cause.")
 
     status = "failure" if final_status_known and failure_lines and not success_lines else "unknown"
     category = "unknown"
@@ -387,9 +435,10 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         section = failures[0].context.section
         command = failures[0].context.command
     elif len(failures) == 1:
-        # Context is still useful on an uncertain diagnosis, unless malformed
-        # markers have made that context unreliable.
-        if not any("context is unreliable" in item for item in limitations):
+        # Retain context only when it belongs to the observed failure and the
+        # section markers have not made it unreliable.
+        if not (unmatched_summaries or unresolved_commands
+                or any("context is unreliable" in item for item in limitations)):
             section = failures[0].context.section
             command = failures[0].context.command
     elif failure_lines and not failures and test_summaries:

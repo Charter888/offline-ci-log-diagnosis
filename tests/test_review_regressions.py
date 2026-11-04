@@ -1,4 +1,4 @@
-"""Development regressions for the four findings in the MR !4 review."""
+"""Development regressions for reviewed diagnosis and report failures."""
 
 import os
 from pathlib import Path
@@ -32,7 +32,44 @@ def failed_log(command, *output):
     return log_lines(f"$ {command}", *output, "ERROR: Job failed: exit code 1")
 
 
+def failure_with_cleanup(*cleanup_output):
+    test_output = [
+        "$ python -m unittest discover -s tests -v",
+        *traceback("FileNotFoundError: missing.csv"),
+        "FAILED (errors=1)",
+    ]
+    entries = [
+        ("section_start:1:test", "section_start", "test"),
+        *((text, "line", "") for text in test_output),
+        ("section_end:2:test", "section_end", "test"),
+        ("section_start:3:cleanup", "section_start", "cleanup"),
+        *((text, "line", "") for text in cleanup_output),
+        ("section_end:4:cleanup", "section_end", "cleanup"),
+        ("ERROR: Job failed: exit code 1", "line", ""),
+    ]
+    return [LogLine(number, text, kind, section)
+            for number, (text, kind, section) in enumerate(entries, 1)]
+
+
 class ReviewRegressionTests(unittest.TestCase):
+    def test_echoed_pip_error_is_not_a_failure(self):
+        diagnosis = analyse(log_lines(
+            '$ echo "ERROR: No matching distribution found for example"',
+            "ERROR: No matching distribution found for example",
+            "Job succeeded",
+        ))
+        self.assertEqual(diagnosis.status, "success")
+        self.assertEqual(diagnosis.category, "success")
+        self.assertEqual(diagnosis.limitations, [])
+
+    def test_compound_echo_command_does_not_hide_a_pip_error(self):
+        diagnosis = analyse(failed_log(
+            'echo "Preparing"; python -m pip install example',
+            "ERROR: No matching distribution found for example",
+        ))
+        self.assertEqual(diagnosis.status, "failure")
+        self.assertEqual(diagnosis.category, "dependency_installation")
+
     def test_attached_shell_operators_do_not_establish_pip_failure(self):
         for installer in ["pip install package", "python -m pip install package"]:
             for operator in [";", "&&", "||", "|", "&"]:
@@ -130,6 +167,114 @@ class ReviewRegressionTests(unittest.TestCase):
         self.assertEqual(diagnosis.category, "file_or_configuration")
         self.assertIn("Outcome: failed\n", format_triage_report(diagnosis, "neutral.log"))
 
+    def test_later_command_failure_does_not_borrow_an_earlier_error(self):
+        lines = log_lines(
+            "$ python optional_check.py || true",
+            *traceback("FileNotFoundError: optional.csv"),
+            "$ python final_check.py",
+            "ERROR: Job failed: exit code 7",
+        )
+        diagnosis = analyse(lines)
+        self.assertEqual(diagnosis.status, "failure")
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertIsNone(diagnosis.command)
+        evidence = [line.text for line in diagnosis.evidence]
+        self.assertIn("$ python optional_check.py || true", evidence)
+        self.assertIn("$ python final_check.py", evidence)
+
+
+    def test_confirmed_successful_cleanup_preserves_failure_context(self):
+        for status in ["Command exited with status 0", "Command exited with status 0."]:
+            with self.subTest(status=status):
+                lines = failure_with_cleanup(
+                    "$ python cleanup.py", "Cleanup completed.", status,
+                )
+                diagnosis = analyse(lines)
+                self.assertEqual(diagnosis.status, "failure")
+                self.assertEqual(diagnosis.category, "file_or_configuration")
+                self.assertEqual(diagnosis.section, "test")
+                self.assertEqual(diagnosis.command, "python -m unittest discover -s tests -v")
+                self.assertEqual(diagnosis.limitations, [])
+                for line in lines:
+                    if line.text in {"$ python cleanup.py", status}:
+                        self.assertIn(line, diagnosis.evidence)
+
+    def test_cleanup_completion_text_does_not_establish_success(self):
+        for output in [
+            ["$ python cleanup.py", "Cleanup completed."],
+            ['$ echo "Command exited with status 0."', "Command exited with status 0."],
+        ]:
+            with self.subTest(output=output):
+                diagnosis = analyse(failure_with_cleanup(*output))
+                self.assertEqual(diagnosis.status, "failure")
+                self.assertEqual(diagnosis.category, "unknown")
+                self.assertIsNone(diagnosis.section)
+                self.assertIsNone(diagnosis.command)
+
+    def test_zero_status_requires_a_simple_cleanup_command(self):
+        cases = [
+            ('echo "Command exited with status 0."; bash -c \'exit 7\'', "unknown"),
+            ('echo "Command exited with status 0." && bash -c \'exit 7\'', "unknown"),
+            ('python cleanup.py --label "ready; done"', "file_or_configuration"),
+        ]
+        for command, category in cases:
+            with self.subTest(command=command):
+                diagnosis = analyse(failure_with_cleanup(
+                    f"$ {command}", "Command exited with status 0.",
+                ))
+                self.assertEqual(diagnosis.status, "failure")
+                self.assertEqual(diagnosis.category, category)
+                self.assertEqual(diagnosis.section, "test" if category != "unknown" else None)
+                self.assertEqual(diagnosis.command,
+                                 "python -m unittest discover -s tests -v" if category != "unknown" else None)
+
+    def test_failed_or_conflicting_cleanup_statuses_remain_unknown(self):
+        for statuses in [
+            ["Command exited with status 7."],
+            ["Command exited with status 0.", "Command exited with status 7."],
+            ["Command exited with status 7.", "Command exited with status 0."],
+        ]:
+            with self.subTest(statuses=statuses):
+                diagnosis = analyse(failure_with_cleanup("$ python cleanup.py", *statuses))
+                self.assertEqual(diagnosis.status, "failure")
+                self.assertEqual(diagnosis.category, "unknown")
+                self.assertIsNone(diagnosis.command)
+
+    def test_success_for_one_later_command_does_not_cover_another(self):
+        for output in [
+            ["$ python cleanup.py", "Command exited with status 0.", "$ python final_check.py"],
+            ["$ python final_check.py", "$ python cleanup.py", "Command exited with status 0."],
+        ]:
+            with self.subTest(output=output):
+                diagnosis = analyse(failure_with_cleanup(*output))
+                self.assertEqual(diagnosis.status, "failure")
+                self.assertEqual(diagnosis.category, "unknown")
+                self.assertIsNone(diagnosis.command)
+
+    def test_status_from_another_section_does_not_confirm_cleanup(self):
+        lines = failure_with_cleanup("$ python cleanup.py", "Cleanup completed.")
+        lines = lines[:-1] + [
+            LogLine(0, "section_start:5:other", "section_start", "other"),
+            LogLine(0, "Command exited with status 0."),
+            LogLine(0, "section_end:6:other", "section_end", "other"),
+            lines[-1],
+        ]
+        lines = [LogLine(number, line.text, line.kind, line.section)
+                 for number, line in enumerate(lines, 1)]
+        diagnosis = analyse(lines)
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertIsNone(diagnosis.command)
+
+    def test_zero_exit_does_not_hide_an_independent_cleanup_error(self):
+        diagnosis = analyse(failure_with_cleanup(
+            "$ python cleanup.py",
+            "ConnectionError: cleanup service unavailable",
+            "Command exited with status 0.",
+        ))
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertIn("ConnectionError: cleanup service unavailable",
+                      [line.text for line in diagnosis.evidence])
+
 
 def bash_executable():
     if os.name == "nt":
@@ -144,8 +289,77 @@ BASH = bash_executable()
 
 @unittest.skipUnless(BASH and sys.version_info[:2] == (3, 12), "The public Bash entry points require Python 3.12")
 class ReviewCliRegressionTests(unittest.TestCase):
+    def test_cleanup_outcomes_through_both_public_entry_points(self):
+        cases = [
+            ("confirmed cleanup", ["$ python cleanup.py", "Cleanup completed.",
+                                   "Command exited with status 0."], "file_or_configuration"),
+            ("compound echoed zero", ['$ echo "Command exited with status 0."; bash -c \'exit 7\'',
+                                      "Command exited with status 0."], "unknown"),
+            ("conditional echoed zero", ['$ echo "Command exited with status 0." && bash -c \'exit 7\'',
+                                         "Command exited with status 0."], "unknown"),
+            ("quoted punctuation", ['$ python cleanup.py --label "ready; done"',
+                                    "Command exited with status 0."], "file_or_configuration"),
+            ("unconfirmed cleanup", ["$ python cleanup.py", "Cleanup completed."], "unknown"),
+            ("failed cleanup", ["$ python cleanup.py", "Command exited with status 7."], "unknown"),
+            ("conflicting cleanup statuses", ["$ python cleanup.py", "Command exited with status 7.",
+                                              "Command exited with status 0."], "unknown"),
+            ("another unresolved command", ["$ python cleanup.py", "Command exited with status 0.",
+                                            "$ python final_check.py"], "unknown"),
+        ]
+        environment = os.environ.copy()
+        environment["TRIAGE_PYTHON"] = sys.executable
+        with tempfile.TemporaryDirectory(prefix="cleanup regression ") as directory:
+            path = Path(directory) / "neutral input.log"
+            for name, output, category in cases:
+                raw = ("\n".join(line.text for line in failure_with_cleanup(*output)) + "\n").encode("utf-8")
+                path.write_bytes(raw)
+                for entry in ["triage", "analyse"]:
+                    with self.subTest(case=name, entry=entry):
+                        process = subprocess.run(
+                            [BASH, str(ROOT / "scripts" / f"{entry}.sh"), str(path)],
+                            cwd=directory, env=environment, capture_output=True, timeout=30,
+                        )
+                        report = process.stdout.decode("utf-8")
+                        self.assertEqual(process.returncode, 0 if entry == "triage" else 1,
+                                         report + process.stderr.decode("utf-8"))
+                        self.assertIn(f"Category: {category}", report)
+                        if entry == "triage":
+                            self.assertIn("Outcome: failed\n", report)
+                            stage_label, unknown = "Stage", "unknown"
+                        else:
+                            self.assertIn("Status: failure\n", report)
+                            stage_label, unknown = "Section", "not established"
+                        expected_stage = "test" if category == "file_or_configuration" else unknown
+                        expected_command = ("python -m unittest discover -s tests -v"
+                                            if category == "file_or_configuration" else unknown)
+                        self.assertIn(f"{stage_label}: {expected_stage}\n", report)
+                        self.assertIn(f"Command: {expected_command}\n", report)
+                        self.assertEqual(path.read_bytes(), raw)
+
     def test_review_findings_through_both_public_entry_points(self):
         cases = [
+            (
+                "echoed pip error",
+                log_lines(
+                    '$ echo "ERROR: No matching distribution found for example"',
+                    "ERROR: No matching distribution found for example",
+                    "Job succeeded",
+                ),
+                "success",
+                "success",
+            ),
+            (
+                "later command failure",
+                log_lines(
+                    "$ python optional_check.py || true",
+                    *traceback("FileNotFoundError: optional.csv"),
+                    "$ python final_check.py",
+                    "Command exited with status 7 without diagnostic details.",
+                    "ERROR: Job failed: exit code 7",
+                ),
+                "unknown",
+                "failed",
+            ),
             (
                 "compound command",
                 failed_log(
@@ -210,7 +424,8 @@ class ReviewCliRegressionTests(unittest.TestCase):
                             timeout=30,
                         )
                         output = process.stdout.decode("utf-8")
-                        self.assertEqual(process.returncode, 0 if entry == "triage" else 1,
+                        expected_exit = 0 if entry == "triage" or outcome == "success" else 1
+                        self.assertEqual(process.returncode, expected_exit,
                                          output + process.stderr.decode("utf-8"))
                         self.assertIn(f"Category: {category}", output)
                         if entry == "triage":
