@@ -1,4 +1,4 @@
-"""Development regressions for the four findings in the MR !4 review."""
+"""Development regressions for reviewed diagnosis and report failures."""
 
 import os
 from pathlib import Path
@@ -130,6 +130,21 @@ class ReviewRegressionTests(unittest.TestCase):
         self.assertEqual(diagnosis.category, "file_or_configuration")
         self.assertIn("Outcome: failed\n", format_triage_report(diagnosis, "neutral.log"))
 
+    def test_later_command_failure_does_not_borrow_an_earlier_error(self):
+        lines = log_lines(
+            "$ python optional_check.py || true",
+            *traceback("FileNotFoundError: optional.csv"),
+            "$ python final_check.py",
+            "ERROR: Job failed: exit code 7",
+        )
+        diagnosis = analyse(lines)
+        self.assertEqual(diagnosis.status, "failure")
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertIsNone(diagnosis.command)
+        evidence = [line.text for line in diagnosis.evidence]
+        self.assertIn("$ python optional_check.py || true", evidence)
+        self.assertIn("$ python final_check.py", evidence)
+
 
 def bash_executable():
     if os.name == "nt":
@@ -146,6 +161,18 @@ BASH = bash_executable()
 class ReviewCliRegressionTests(unittest.TestCase):
     def test_review_findings_through_both_public_entry_points(self):
         cases = [
+            (
+                "later command failure",
+                log_lines(
+                    "$ python optional_check.py || true",
+                    *traceback("FileNotFoundError: optional.csv"),
+                    "$ python final_check.py",
+                    "Command exited with status 7 without diagnostic details.",
+                    "ERROR: Job failed: exit code 7",
+                ),
+                "unknown",
+                "failed",
+            ),
             (
                 "compound command",
                 failed_log(

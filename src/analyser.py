@@ -357,8 +357,26 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         limitations.append("The error is unsupported or has insufficient execution context for a supported classification.")
     if failure_lines and not failures:
         limitations.append("The job failed, but its summary does not identify a supported cause.")
-    if failures and any(c.operation not in {f.context.operation for f in failures} for c in test_summaries):
-        limitations.append("A failed-test summary has no matching diagnostic evidence in its operation.")
+    failure_operations = {failure.context.operation for failure in failures}
+    unmatched_summaries = [
+        context for context in test_summaries + exit_details
+        if context.operation not in failure_operations
+    ] if failures else []
+    if unmatched_summaries:
+        limitations.append("A command failure summary has no matching diagnostic evidence in its operation.")
+        evidence.extend(context.command_line for context in unmatched_summaries if context.command_line)
+
+    # A new command can fail without its own traceback or exit-detail line.
+    # Do not use an earlier command's error to explain that later failure.
+    # Cleanup section markers alone are not commands and do not imply a failure.
+    later_commands = [
+        context for context in contexts
+        if context.line.kind == "line" and _COMMAND.match(context.line.text)
+        and context.line.number > failures[0].context.line.number
+    ] if len(failures) == 1 else []
+    if later_commands:
+        limitations.append("A later command has no matching diagnostic evidence; the earlier error does not establish the final cause.")
+        evidence.extend(context.line for context in later_commands)
 
     status = "failure" if final_status_known and failure_lines and not success_lines else "unknown"
     category = "unknown"
@@ -387,9 +405,10 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         section = failures[0].context.section
         command = failures[0].context.command
     elif len(failures) == 1:
-        # Context is still useful on an uncertain diagnosis, unless malformed
-        # markers have made that context unreliable.
-        if not any("context is unreliable" in item for item in limitations):
+        # Retain context only when it belongs to the observed failure and the
+        # section markers have not made it unreliable.
+        if not (unmatched_summaries or later_commands
+                or any("context is unreliable" in item for item in limitations)):
             section = failures[0].context.section
             command = failures[0].context.command
     elif failure_lines and not failures and test_summaries:
