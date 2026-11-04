@@ -1,0 +1,325 @@
+diff --git a/docs/analyser-acceptance.md b/docs/analyser-acceptance.md
+index d7d48c9..204db7d 100644
+--- a/docs/analyser-acceptance.md
++++ b/docs/analyser-acceptance.md
+@@ -48,6 +48,13 @@ Number original LF lines **before** cleaning ANSI/CR; preserve traceback
+ indentation. Cite each line once, in source order, as `L<number>: <content>`.
+ Keep all nonempty traceback lines from header through exception together.
+ Section markers alone prove neither per-section exit codes nor skipped stages.
++Evidence also retains the enclosing start markers, unittest result/header/count
++lines and pip index/link settings for the selected operation, not unrelated
++commands' output. Marker metadata stays separate from its visible text after a
++CR reset; both retain the same original LF number. The local `LOG_ORIGIN`
++preamble is retained when present. Sparse unknown reports include up to three
++recent non-status output lines as context, without inferring a stage or cause
++from those lines alone.
+ Report missing input without inventing who deleted it or suggesting package
+ installation. Source-dependent causes remain human checks.
+ 
+diff --git a/scripts/normalise_log.sh b/scripts/normalise_log.sh
+index 8358b0e..4c7df23 100644
+--- a/scripts/normalise_log.sh
++++ b/scripts/normalise_log.sh
+@@ -44,7 +44,7 @@ strip_terminal_formatting() {
+ }
+ 
+ decode_records() {
+-    local numbered line_number clean kind section text prefix display
++    local numbered line_number clean kind section text
+     local marker_pattern='^section_(start|end):[0-9]+:([A-Za-z0-9_.-]+)(\[[^][]*\])?('
+     marker_pattern+=$'\r'
+     marker_pattern+='.*)?$'
+@@ -58,14 +58,9 @@ decode_records() {
+         if [[ $clean =~ $marker_pattern ]]; then
+             kind=section_${BASH_REMATCH[1]}
+             section=${BASH_REMATCH[2]}
+-            prefix=${clean%%$'\r'*}
+-            text=$prefix
+-            if [[ $clean == *$'\r'* ]]; then
+-                display=${clean##*$'\r'}
+-                if [ -n "$display" ]; then
+-                    text+=" $display"
+-                fi
+-            fi
++            # Keep marker metadata separately from the terminal's visible text.
++            # The display reset does not create another original LF line.
++            text=${clean##*$'\r'}
+         else
+             if [[ $clean =~ ^section_(start|end)(:|$) ]]; then
+                 kind=malformed_marker
+diff --git a/src/analyser.py b/src/analyser.py
+index 3c6cad0..2961747 100644
+--- a/src/analyser.py
++++ b/src/analyser.py
+@@ -70,6 +70,10 @@ _PIP_SPECIFIC = re.compile(
+ )
+ _ERROR_SIGNAL = re.compile(r"^(?:ERROR|FATAL)(?::|\s)")
+ _TEST_HEADER = re.compile(r"^(?:ERROR|FAIL): \S+ \(.+\)$")
++_TEST_RESULT = re.compile(
++    r"^\S+ \(.+\) \.\.\. (?:ok|FAIL|ERROR|skipped(?: .*)?|expected failure|unexpected success)$"
++)
++_TEST_COUNT = re.compile(r"^Ran \d+ tests? in .+$")
+ _SEPARATOR = re.compile(r"^[=\-]{5,}$")
+ _NEXT_CHECKS = {
+     "dependency_installation": [
+@@ -218,6 +222,70 @@ def _unique(lines: list[LogLine]) -> list[LogLine]:
+     return sorted({line.number: line for line in lines}.values(), key=lambda line: line.number)
+ 
+ 
++def _supporting_evidence(contexts: list[_Context], evidence: list[LogLine],
++                         sparse_unknown: bool) -> list[LogLine]:
++    """Explain the selected diagnosis without changing its classification/context."""
++    evidence = list(evidence)
++    # The documented local-log preamble describes provenance, not a failure.
++    if contexts and contexts[0].line.text.startswith("LOG_ORIGIN="):
++        for context in contexts[:3]:
++            line = context.line
++            if line.kind != "line" or _COMMAND.match(line.text) or not line.text.strip():
++                break
++            evidence.append(line)
++
++    if sparse_unknown:
++        # Without a diagnostic block, retain bounded recent activity. These
++        # lines cannot establish a failing command/stage or a source-level cause.
++        activity = [c.line for c in contexts if c.line.kind == "line"
++                    and c.line.text.strip() and not _FAILED_JOB.fullmatch(c.line.text.strip())
++                    and c.line.text.strip() != "Job succeeded"]
++        evidence.extend(activity[-3:])
++
++    selected = {line.number for line in evidence}
++    operations = {c.operation for c in contexts if c.line.number in selected
++                  and c.line.kind == "line"
++                  and not _FAILED_JOB.fullmatch(c.line.text.strip())
++                  and c.line.text.strip() != "Job succeeded"}
++    counts = {c.operation for c in contexts if _TEST_COUNT.fullmatch(c.line.text.strip())
++              and not _is_echoed_literal(c)}
++    summaries = {c.operation for c in contexts
++                 if (_FAILED_TESTS.fullmatch(c.line.text.strip())
++                     or re.fullmatch(r"OK(?: \(.*\))?", c.line.text.strip()))
++                 and not _is_echoed_literal(c)}
++    test_operations = counts & summaries
++    for context in contexts:
++        if context.line.kind != "line" or context.operation not in operations or _is_echoed_literal(context):
++            continue
++        text = context.line.text.strip()
++        unittest_output = (_command_type(context.command) == "unittest"
++                           or context.operation in test_operations)
++        if unittest_output and (_TEST_HEADER.fullmatch(text) or _TEST_RESULT.fullmatch(text)
++                                or _TEST_COUNT.fullmatch(text)):
++            evidence.append(context.line)
++        elif _is_pip(context) and re.match(r"^Looking in (?:indexes|links):\s*\S", text):
++            evidence.append(context.line)
++
++    # Select actual enclosing marker instances, including nested sections;
++    # later sections with the same name are separate scopes.
++    selected = {line.number for line in evidence}
++    sections: list[LogLine] = []
++    for context in contexts:
++        line = context.line
++        if line.kind == "section_start":
++            sections.append(line)
++        elif line.kind == "section_end":
++            if sections and sections[-1].section == line.section:
++                sections.pop()
++            else:
++                sections.clear()
++        elif line.kind == "malformed_marker":
++            sections.clear()
++        elif line.number in selected:
++            evidence.extend(marker for marker in sections if marker.text.strip())
++    return _unique(evidence)
++
++
+ def _failures(contexts: list[_Context]) -> list[_Failure]:
+     """Collect complete traceback blocks; summaries are supporting evidence only."""
+     failures: list[_Failure] = []
+@@ -453,7 +521,8 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
+         # Insufficient-detail reports still cite the observed output that led
+         # to unknown, rather than fabricating diagnostic evidence.
+         evidence = [c.line for c in contexts if c.line.kind == "line" and c.line.text.strip()][-3:]
+-    return Diagnosis(category, status, section, command, _unique(evidence),
++    evidence = _supporting_evidence(contexts, evidence, category == "unknown" and not failures)
++    return Diagnosis(category, status, section, command, evidence,
+                      list(_NEXT_CHECKS[category]), list(dict.fromkeys(limitations)))
+ 
+ 
+diff --git a/tests/test_analyser.py b/tests/test_analyser.py
+index a06a6c3..aeac433 100644
+--- a/tests/test_analyser.py
++++ b/tests/test_analyser.py
+@@ -474,11 +474,13 @@ class NormalisationTests(unittest.TestCase):
+         self.assertEqual([line.number for line in lines], list(range(1, 8)))
+         self.assertEqual(lines[0].kind, "section_start")
+         self.assertEqual(lines[0].section, "test")
++        self.assertEqual(lines[0].text, "Test stage")
+         self.assertEqual(lines[1].text, "")
+         self.assertEqual(lines[2].text, "$ python -m unittest")
+         self.assertEqual(lines[3].text, "progress 2")
+         self.assertEqual(lines[4].text, "AssertionError: bad\tvalue")
+         self.assertEqual(lines[5].kind, "section_end")
++        self.assertEqual(lines[5].text, "section_end:2:test")
+         self.assertEqual(lines[6].text, "ERROR: Job failed: exit code 1")
+ 
+     def test_malformed_section_marker_is_flagged(self):
+diff --git a/tests/test_review_regressions.py b/tests/test_review_regressions.py
+index 8648236..d377d9d 100644
+--- a/tests/test_review_regressions.py
++++ b/tests/test_review_regressions.py
+@@ -52,6 +52,121 @@ def failure_with_cleanup(*cleanup_output):
+ 
+ 
+ class ReviewRegressionTests(unittest.TestCase):
++    def test_failure_evidence_includes_unittest_header_and_count(self):
++        diagnosis = analyse(failed_log(
++            "python -m unittest discover -v",
++            "FAIL: test_balance (tests.test_account.AccountTests)",
++            *traceback("AssertionError: 42 != 43"),
++            "Ran 3 tests in 0.014s",
++            "FAILED (failures=1)",
++        ))
++        evidence = [line.text for line in diagnosis.evidence]
++        self.assertIn("FAIL: test_balance (tests.test_account.AccountTests)", evidence)
++        self.assertIn("Ran 3 tests in 0.014s", evidence)
++        self.assertEqual(diagnosis.category, "test_assertion")
++
++    def test_success_evidence_covers_tests_without_copying_progress_noise(self):
++        diagnosis = analyse(log_lines(
++            "$ python -m unittest discover -v",
++            "INFO: warmup completed",
++            "test_fee (tests.test_account.AccountTests) ... ok",
++            "test_credit (tests.test_account.AccountTests) ... ok",
++            "Ran 2 tests in 0.003s",
++            "OK",
++            "Job succeeded",
++        ))
++        evidence = [line.text for line in diagnosis.evidence]
++        for text in ["test_fee (tests.test_account.AccountTests) ... ok",
++                     "test_credit (tests.test_account.AccountTests) ... ok",
++                     "Ran 2 tests in 0.003s"]:
++            self.assertIn(text, evidence)
++        self.assertNotIn("INFO: warmup completed", evidence)
++        self.assertEqual(diagnosis.category, "success")
++
++    def test_pip_source_evidence_stays_in_failing_command(self):
++        diagnosis = analyse(log_lines(
++            "$ python -m pip install initial",
++            "Looking in links: ./unrelated-cache",
++            "$ python -m pip install final",
++            "Looking in indexes: https://packages.example.invalid/simple",
++            "Looking in links: ./offline-cache",
++            "ERROR: No matching distribution found for final",
++            "ERROR: Job failed: exit code 1",
++        ))
++        evidence = [line.text for line in diagnosis.evidence]
++        self.assertIn("Looking in indexes: https://packages.example.invalid/simple", evidence)
++        self.assertIn("Looking in links: ./offline-cache", evidence)
++        self.assertNotIn("Looking in links: ./unrelated-cache", evidence)
++        self.assertEqual(diagnosis.category, "dependency_installation")
++
++    def test_echoed_test_or_pip_metadata_is_not_supporting_evidence(self):
++        diagnosis = analyse(log_lines(
++            '$ echo "Ran 99 tests in 0.001s"',
++            "Ran 99 tests in 0.001s",
++            '$ echo "Looking in links: ./irrelevant"',
++            "Looking in links: ./irrelevant",
++            "Job succeeded",
++        ))
++        evidence = [line.text for line in diagnosis.evidence]
++        self.assertNotIn("Ran 99 tests in 0.001s", evidence)
++        self.assertNotIn("Looking in links: ./irrelevant", evidence)
++
++    def test_sparse_unknown_retains_provenance_and_recent_activity_without_guessing_stage(self):
++        entries = [
++            ("LOG_ORIGIN=local_reproduction", "line", ""),
++            ("Section markers are simulated; process status is captured locally.", "line", ""),
++            ("section_start:1:verify", "section_start", "verify"),
++            ("Starting archive checksum scan", "line", ""),
++            ("section_end:2:verify", "section_end", "verify"),
++            ("section_start:3:cleanup", "section_start", "cleanup"),
++            ("Workspace removed", "line", ""),
++            ("section_end:4:cleanup", "section_end", "cleanup"),
++            ("ERROR: Job failed: exit code 137", "line", ""),
++        ]
++        log = [LogLine(i, text, kind, section)
++               for i, (text, kind, section) in enumerate(entries, 1)]
++        diagnosis = analyse(log)
++        for index in [0, 1, 2, 3]:
++            self.assertIn(log[index], diagnosis.evidence)
++        self.assertEqual(diagnosis.category, "unknown")
++        self.assertIsNone(diagnosis.section)
++        self.assertIsNone(diagnosis.command)
++        numbers = [line.number for line in diagnosis.evidence]
++        self.assertEqual(numbers, sorted(set(numbers)))
++
++    def test_failure_stage_evidence_does_not_include_unrelated_cleanup(self):
++        log = failure_with_cleanup("Workspace removed")
++        diagnosis = analyse(log)
++        self.assertIn(log[0], diagnosis.evidence)
++        self.assertNotIn(next(line for line in log if line.section == "cleanup"
++                              and line.kind == "section_start"), diagnosis.evidence)
++
++    def test_same_named_sections_do_not_share_test_evidence(self):
++        entries = [
++            ("section_start:1:verify", "section_start", "verify"),
++            ("$ python -m unittest discover -v", "line", ""),
++            ("test_old (tests.test_old.OldTests) ... ok", "line", ""),
++            ("Ran 1 test in 0.001s", "line", ""),
++            ("OK", "line", ""),
++            ("section_end:2:verify", "section_end", "verify"),
++            ("section_start:3:verify", "section_start", "verify"),
++            ("$ python -m unittest discover -v", "line", ""),
++            *((text, "line", "") for text in traceback("AssertionError: 3 != 4")),
++            ("Ran 1 test in 0.002s", "line", ""),
++            ("FAILED (failures=1)", "line", ""),
++            ("section_end:4:verify", "section_end", "verify"),
++            ("ERROR: Job failed: exit code 1", "line", ""),
++        ]
++        log = [LogLine(i, text, kind, section)
++               for i, (text, kind, section) in enumerate(entries, 1)]
++        diagnosis = analyse(log)
++        self.assertNotIn(log[0], diagnosis.evidence)
++        self.assertNotIn(log[2], diagnosis.evidence)
++        self.assertIn(log[6], diagnosis.evidence)
++        self.assertIn(next(line for line in log if line.text == "Ran 1 test in 0.002s"),
++                      diagnosis.evidence)
++        self.assertEqual(diagnosis.category, "test_assertion")
++
+     def test_echoed_pip_error_is_not_a_failure(self):
+         diagnosis = analyse(log_lines(
+             '$ echo "ERROR: No matching distribution found for example"',
+diff --git a/tests/test_triage_acceptance.py b/tests/test_triage_acceptance.py
+index ffcf206..6d59fbc 100644
+--- a/tests/test_triage_acceptance.py
++++ b/tests/test_triage_acceptance.py
+@@ -83,7 +83,8 @@ class TriageAcceptanceTests(unittest.TestCase):
+         numbers = [number for number, _ in evidence]
+         self.assertEqual(numbers, sorted(set(numbers)), "Evidence must be ordered and unique")
+         # Do not use splitlines(): it counts CR display boundaries as new lines.
+-        source = [ANSI.sub("", line.decode("utf-8")).replace("\r", "") for line in raw.split(b"\n")]
++        source = [ANSI.sub("", line.decode("utf-8")).removesuffix("\r").rsplit("\r", 1)[-1]
++                  for line in raw.split(b"\n")]
+         for number, content in evidence:
+             self.assertLessEqual(number, len(source))
+             self.assertEqual(content, source[number - 1], f"Invalid original reference L{number}")
+@@ -100,7 +101,7 @@ class TriageAcceptanceTests(unittest.TestCase):
+         traceback = [(i + 1, source[i]) for i in range(start, end + 1) if source[i]]
+         position = evidence.index(traceback[0])
+         self.assertEqual(evidence[position:position + len(traceback)], traceback)
+-        for text in ["$ python -m unittest discover -s tests -v", "ERROR: Job failed: exit code 1"]:
++        for text in ["test", "$ python -m unittest discover -s tests -v", "ERROR: Job failed: exit code 1"]:
+             self.assertIn((source.index(text) + 1, text), evidence)
+         return fields, evidence
+ 
+@@ -136,8 +137,11 @@ class TriageAcceptanceTests(unittest.TestCase):
+         self.assertEqual(fields["Category"], "success")
+         self.assertEqual(fields["Stage"], "test")
+         self.assertEqual(fields["Command"], "python -m unittest discover -s tests -v")
+-        for text in ["OK", "Job succeeded"]:
++        for text in ["test", "OK", "Job succeeded"]:
+             self.assertIn((source.index(text) + 1, text), evidence)
++        for index, text in enumerate(source, 1):
++            if text.startswith("Ran ") or text.startswith("test_"):
++                self.assertIn((index, text), evidence)
+ 
+     def test_generic_failure_keeps_cause_unknown(self):
+         fields, evidence, source = self.analyse((DEVELOPMENT_LOGS / "unknown_failure.log").read_bytes())

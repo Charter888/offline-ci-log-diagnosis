@@ -1,0 +1,183 @@
+{
+  "kind": "Post-fix development retest on disclosed first-run inputs; not a new held-out evaluation",
+  "started_utc": "2026-11-04T13:55:18.875808+00:00",
+  "finished_utc": "2026-11-04T13:55:19.449999+00:00",
+  "base_commit": "f007a483006fa463abd358324dcb2528857780f3",
+  "worktree": "uncommitted evidence extraction fix",
+  "python": "Python 3.12.14",
+  "command": "bash scripts/triage.sh -- LOG_PATH",
+  "timeout_seconds": 60,
+  "rules_sha256": {
+    "src/analyser.py": "07ed8718e3b707ceac29613e25595096529c7ec9a03adcbdf0c8894dbf9fb971",
+    "scripts/normalise_log.sh": "37368fb9e566efc9205f78c650b03f589fab4452e4359aa4ec4bdfa4c1e5b009",
+    "scripts/common.sh": "a438ecd658e59b19e10adf5f8571aa336707dbb050d3a5d141efab8147f1b7b4",
+    "scripts/triage.sh": "b59c3bf6ec95551e8f0f6639b42ddf23de62bfa9b3db34d1de58c876cefc7c9d"
+  },
+  "implementation_patch_sha256": "d981b3b4a200c865030e039fcfd47806fc39e5cd97814e9b36b3d5c5f7c6b2b7",
+  "development_checks": {
+    "tests_passed": 85,
+    "scenario_checks": "6/6",
+    "diagnosis_checks": "6/6"
+  },
+  "protected_sources_sha256": {
+    "/Users/charter80/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_3082qse6dpiu22_806e/msg/file/2026-11/answer_key_reviewed.csv": "eefd581f59662935fbe44740f33eb4ca3bbaf71a73c504e1178c0ea345306b54",
+    "/Users/charter80/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_3082qse6dpiu22_806e/msg/file/2026-11/run-1.rar": "a4447903692bda94fde1c255cdcd1b7e1d575367b510c1e64f6a0bbe52c6ebe4",
+    "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/run1_scoring.xlsx": "3c1900119c7820ae718806399e60eba4d2e44ac9c7b51059001801608167c5f6"
+  },
+  "metrics": {
+    "valid_reports": 12,
+    "complete_evidence_cases": 12,
+    "required_lines_covered": 77,
+    "required_lines_total": 77,
+    "accurate_reference_lines": 181,
+    "reference_lines_total": 181,
+    "unchanged_fields_cases": 12
+  },
+  "notes": "Run-1 outputs, reviewed key and scoring workbook unchanged. Next-check content was not modified or regraded. This script scores reports only; the analyser receives no key or metadata.",
+  "cases": [
+    {
+      "case": "case01",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 7,
+      "covered": 7,
+      "missing_lines": [],
+      "cited_count": 22,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "ce35c938e99a97d1490d5604e9eb5181e212f805f93a002f904b5053f2364a64"
+    },
+    {
+      "case": "case02",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 8,
+      "covered": 8,
+      "missing_lines": [],
+      "cited_count": 26,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "75a25d92104c595350ac161101a9d208ee633c186b2d1f571427dc26a2f0c155"
+    },
+    {
+      "case": "case03",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 5,
+      "covered": 5,
+      "missing_lines": [],
+      "cited_count": 7,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "d9a7ca4786ea5239debd9f2574a41c538549632b1eabdab949e5dce8906d7c59"
+    },
+    {
+      "case": "case04",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 7,
+      "covered": 7,
+      "missing_lines": [],
+      "cited_count": 9,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "4626c0ce9d9e31c6218ab66942100ce8fe4ce3bfdacf179e933d96428f6860f4"
+    },
+    {
+      "case": "case05",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 6,
+      "covered": 6,
+      "missing_lines": [],
+      "cited_count": 22,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "91cadac9ace271d073170e92ef1d0695ba909378a55c727861adb9e9cd39d36d"
+    },
+    {
+      "case": "case06",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 6,
+      "covered": 6,
+      "missing_lines": [],
+      "cited_count": 11,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "fa5240c0cea8b275709a12c40385e9c447af248f1b2f67de1a557a43f20ee784"
+    },
+    {
+      "case": "case07",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 8,
+      "covered": 8,
+      "missing_lines": [],
+      "cited_count": 18,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "6498147f9b3f8dad158321b289b2f25dfb60f4eeb7e550e9da2b08597c2792e0"
+    },
+    {
+      "case": "case08",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 6,
+      "covered": 6,
+      "missing_lines": [],
+      "cited_count": 8,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "5a1febb75274cb0460c9608c17e761bd8a2d285976cb08941163b66e7e276df1"
+    },
+    {
+      "case": "case09",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 7,
+      "covered": 7,
+      "missing_lines": [],
+      "cited_count": 9,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "d827d1afe85e1d9319488cb73d1b02ef63cb0392f2adf0ac241e4da25b844df7"
+    },
+    {
+      "case": "case10",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 7,
+      "covered": 7,
+      "missing_lines": [],
+      "cited_count": 20,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "3e4809250aeda311ade79a29f5719b703877c981d92c7e674e4251edd7ce6593"
+    },
+    {
+      "case": "case11",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 6,
+      "covered": 6,
+      "missing_lines": [],
+      "cited_count": 20,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "677f88f282ffbe809eef85325958b2e5326d79f6ca6fc500192c754238c6554d"
+    },
+    {
+      "case": "case12",
+      "triage_exit": 0,
+      "fields_unchanged_from_run1": true,
+      "required": 4,
+      "covered": 4,
+      "missing_lines": [],
+      "cited_count": 9,
+      "wrong_references": [],
+      "ordered_unique": true,
+      "input_sha256": "2d4cdacc2db6d321c008d47493443a23092c250148a9c48d1dc1cbc43179505b"
+    }
+  ]
+}

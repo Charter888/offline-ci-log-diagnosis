@@ -1,0 +1,16 @@
+Log: /private/tmp/fit2109-private-holdout/logs/case04.log
+Outcome: success
+Category: success
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L11: $ python -m unittest discover -s tests -v
+L12: test_empty_params (test_query_builder.QueryBuilderTests) ... ok
+L13: test_sorted_keys (test_query_builder.QueryBuilderTests) ... ok
+L16: Ran 2 tests in 0.000s
+L18: OK
+L23: Job succeeded
+Next check: No supported failure was observed in this completed job log.

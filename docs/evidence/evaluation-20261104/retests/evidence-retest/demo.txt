@@ -1,0 +1,152 @@
+
+=== healthy ===
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/healthy.log
+Outcome: success
+Category: success
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_totals (test_report.ReportTests.test_totals) ... ok
+L16: Ran 1 test in 0.000s
+L18: OK
+L23: Job succeeded
+Next check: No supported failure was observed in this completed job log.
+
+=== dependency_failure ===
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/dependency_failure.log
+Outcome: failed
+Category: dependency_installation
+Stage: install
+Command: python -m pip install --no-index fit2109-intentionally-missing-demo-package==0.0.0
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L7: install
+L8: $ python -m pip install --no-index fit2109-intentionally-missing-demo-package==0.0.0
+L9: ERROR: Could not find a version that satisfies the requirement fit2109-intentionally-missing-demo-package==0.0.0 (from versions: none)
+L10: ERROR: No matching distribution found for fit2109-intentionally-missing-demo-package==0.0.0
+L15: ERROR: Job failed: exit code 1
+Next check: Check the pip command, requested versions, package availability and index settings. For a build error, inspect the grouped build output and build requirements; the log alone does not establish the source-level cause.
+
+=== missing_module ===
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_module.log
+Outcome: failed
+Category: import_failure
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_report (unittest.loader._FailedTest.test_report) ... ERROR
+L16: ERROR: test_report (unittest.loader._FailedTest.test_report)
+L18: ImportError: Failed to import test module: test_report
+L19: Traceback (most recent call last):
+L20:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+L21:     module = self._get_module_from_name(name)
+L22:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L23:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+L24:     __import__(name)
+L25:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.eYrIi6/tests/test_report.py", line 6, in <module>
+L26:     from report import summarise
+L27:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.eYrIi6/report.py", line 9, in <module>
+L28:     from report_format import format_amount
+L29: ModuleNotFoundError: No module named 'report_format'
+L30: 
+L31: 
+L33: Ran 1 test in 0.000s
+L35: FAILED (errors=1)
+L40: ERROR: Job failed: exit code 1
+Next check: Check the named module, project files, import path and the selected Python environment. Determine whether it is a local module or an external dependency before installing anything.
+
+=== missing_input ===
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_input.log
+Outcome: failed
+Category: file_or_configuration
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_totals (test_report.ReportTests.test_totals) ... ERROR
+L16: ERROR: test_totals (test_report.ReportTests.test_totals)
+L18: Traceback (most recent call last):
+L19:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.vHyCxa/tests/test_report.py", line 11, in test_totals
+L20:     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
+L21:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L22:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.vHyCxa/report.py", line 19, in summarise
+L23:     with input_path.open(encoding="utf-8", newline="") as stream:
+L24:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L25:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+L26:     return io.open(self, mode, buffering, encoding, errors, newline)
+L27:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.vHyCxa/data/items.csv'
+L29: 
+L31: Ran 1 test in 0.000s
+L33: FAILED (errors=1)
+L38: ERROR: Job failed: exit code 1
+Next check: Check the reported path, configuration, working directory and file preparation steps. Verify why the file is unavailable; a missing-file message alone does not explain its absence.
+
+=== test_failure ===
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/test_failure.log
+Outcome: failed
+Category: test_assertion
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_totals (test_report.ReportTests.test_totals) ... FAIL
+L16: FAIL: test_totals (test_report.ReportTests.test_totals)
+L18: Traceback (most recent call last):
+L19:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.LrYx7E/tests/test_report.py", line 12, in test_totals
+L20:     self.assertEqual(result, {"rows": 3, "items": 6, "total": "99.00"})
+L21: AssertionError: {'rows': 3, 'items': 6, 'total': '13.00'} != {'rows': 3, 'items': 6, 'total': '99.00'}
+L22: - {'items': 6, 'rows': 3, 'total': '13.00'}
+L23: ?                                   ^^
+L24: 
+L25: + {'items': 6, 'rows': 3, 'total': '99.00'}
+L26: ?                                   ^^
+L27: 
+L28: 
+L30: Ran 1 test in 0.000s
+L32: FAILED (failures=1)
+L37: ERROR: Job failed: exit code 1
+Next check: Inspect the failing assertion and compare its actual and expected values with the input data and specification. Verify both application behaviour and the test expectation before deciding which needs changing.
+
+=== unknown_failure ===
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/unknown_failure.log
+Outcome: failed
+Category: unknown
+Stage: test
+Command: unknown
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L7: install
+L8: No external application dependencies are required.
+L10: test
+L11: Command exited with status 7 without diagnostic details.
+L13: cleanup
+L14: Temporary workspace cleanup follows.
+L16: ERROR: Job failed: exit code 7
+Next check: Obtain the complete log and inspect the command and surrounding output for each independent failure. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: The job failed, but its summary does not identify a supported cause.
+PASS healthy: exit=0, evidence=True, outcome=success (expected success), category=success (expected success)
+PASS dependency_failure: exit=1, evidence=True, outcome=failed (expected failed), category=dependency_installation (expected dependency_installation)
+PASS missing_module: exit=1, evidence=True, outcome=failed (expected failed), category=import_failure (expected import_failure)
+PASS missing_input: exit=1, evidence=True, outcome=failed (expected failed), category=file_or_configuration (expected file_or_configuration)
+PASS test_failure: exit=1, evidence=True, outcome=failed (expected failed), category=test_assertion (expected test_assertion)
+PASS unknown_failure: exit=7, evidence=True, outcome=failed (expected failed), category=unknown (expected unknown)
+Scenario checks: 6/6 passed.
+Diagnosis checks: 6/6 passed.
+These are development checks, not held-out accuracy or benefit measurements.
