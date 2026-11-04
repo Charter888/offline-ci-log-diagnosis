@@ -70,6 +70,10 @@ _PIP_SPECIFIC = re.compile(
 )
 _ERROR_SIGNAL = re.compile(r"^(?:ERROR|FATAL)(?::|\s)")
 _TEST_HEADER = re.compile(r"^(?:ERROR|FAIL): \S+ \(.+\)$")
+_TEST_RESULT = re.compile(
+    r"^\S+ \(.+\) \.\.\. (?:ok|FAIL|ERROR|skipped(?: .*)?|expected failure|unexpected success)$"
+)
+_TEST_COUNT = re.compile(r"^Ran \d+ tests? in .+$")
 _SEPARATOR = re.compile(r"^[=\-]{5,}$")
 _NEXT_CHECKS = {
     "dependency_installation": [
@@ -89,7 +93,7 @@ _NEXT_CHECKS = {
         "Verify both application behaviour and the test expectation before deciding which needs changing.",
     ],
     "unknown": [
-        "Obtain the complete log and inspect the command and surrounding output for each independent failure.",
+        "Obtain the failing command echo and detailed command output, or rerun with tracing if needed.",
         "Check unsupported errors against source or configuration before assigning a cause.",
     ],
     "success": ["No supported failure was observed in this completed job log."],
@@ -218,6 +222,70 @@ def _unique(lines: list[LogLine]) -> list[LogLine]:
     return sorted({line.number: line for line in lines}.values(), key=lambda line: line.number)
 
 
+def _supporting_evidence(contexts: list[_Context], evidence: list[LogLine],
+                         sparse_unknown: bool) -> list[LogLine]:
+    """Explain the selected diagnosis without changing its classification/context."""
+    evidence = list(evidence)
+    # The documented local-log preamble describes provenance, not a failure.
+    if contexts and contexts[0].line.text.startswith("LOG_ORIGIN="):
+        for context in contexts[:3]:
+            line = context.line
+            if line.kind != "line" or _COMMAND.match(line.text) or not line.text.strip():
+                break
+            evidence.append(line)
+
+    if sparse_unknown:
+        # Without a diagnostic block, retain bounded recent activity. These
+        # lines cannot establish a failing command/stage or a source-level cause.
+        activity = [c.line for c in contexts if c.line.kind == "line"
+                    and c.line.text.strip() and not _FAILED_JOB.fullmatch(c.line.text.strip())
+                    and c.line.text.strip() != "Job succeeded"]
+        evidence.extend(activity[-3:])
+
+    selected = {line.number for line in evidence}
+    operations = {c.operation for c in contexts if c.line.number in selected
+                  and c.line.kind == "line"
+                  and not _FAILED_JOB.fullmatch(c.line.text.strip())
+                  and c.line.text.strip() != "Job succeeded"}
+    counts = {c.operation for c in contexts if _TEST_COUNT.fullmatch(c.line.text.strip())
+              and not _is_echoed_literal(c)}
+    summaries = {c.operation for c in contexts
+                 if (_FAILED_TESTS.fullmatch(c.line.text.strip())
+                     or re.fullmatch(r"OK(?: \(.*\))?", c.line.text.strip()))
+                 and not _is_echoed_literal(c)}
+    test_operations = counts & summaries
+    for context in contexts:
+        if context.line.kind != "line" or context.operation not in operations or _is_echoed_literal(context):
+            continue
+        text = context.line.text.strip()
+        unittest_output = (_command_type(context.command) == "unittest"
+                           or context.operation in test_operations)
+        if unittest_output and (_TEST_HEADER.fullmatch(text) or _TEST_RESULT.fullmatch(text)
+                                or _TEST_COUNT.fullmatch(text)):
+            evidence.append(context.line)
+        elif _is_pip(context) and re.match(r"^Looking in (?:indexes|links):\s*\S", text):
+            evidence.append(context.line)
+
+    # Select actual enclosing marker instances, including nested sections;
+    # later sections with the same name are separate scopes.
+    selected = {line.number for line in evidence}
+    sections: list[LogLine] = []
+    for context in contexts:
+        line = context.line
+        if line.kind == "section_start":
+            sections.append(line)
+        elif line.kind == "section_end":
+            if sections and sections[-1].section == line.section:
+                sections.pop()
+            else:
+                sections.clear()
+        elif line.kind == "malformed_marker":
+            sections.clear()
+        elif line.number in selected:
+            evidence.extend(marker for marker in sections if marker.text.strip())
+    return _unique(evidence)
+
+
 def _failures(contexts: list[_Context]) -> list[_Failure]:
     """Collect complete traceback blocks; summaries are supporting evidence only."""
     failures: list[_Failure] = []
@@ -327,6 +395,38 @@ def _failures(contexts: list[_Context]) -> list[_Failure]:
             group.evidence.append(context.command_line)
         group.evidence = _unique(group.evidence)
     return sorted(failures, key=lambda item: item.context.line.number)
+
+
+def _next_checks(category: str, status: str, failures: list[_Failure],
+                 failure_lines: list[LogLine], context_reliable: bool) -> list[str]:
+    """Refine advice from actual failure signals, without assigning new causes."""
+    checks = list(_NEXT_CHECKS[category])
+    if status != "failure":
+        return checks
+    if context_reliable and len(failures) == 1 and not failures[0].incomplete:
+        exceptions = [(line, _EXCEPTION.match(line.text)) for line in failures[0].evidence]
+        exceptions = [(line, match) for line, match in exceptions if match]
+        if exceptions:
+            line, match = exceptions[-1]
+            name = match.group("name").rsplit(".", 1)[-1]
+            if category == "unknown" and name == "TimeoutError":
+                return [
+                    "Inspect the failing command and traceback call site, timeout settings and the awaited service or worker's responsiveness.",
+                    "Reproduce with detailed timing and command output before deciding whether to change the timeout.",
+                ]
+            if category == "import_failure" and name == "ImportError" and re.search(r": cannot import name\b", line.text):
+                return [
+                    "Compare the name in the failing import statement with the reported module's actual definitions and exports.",
+                    "Check spelling, module location/version and possible circular imports before changing dependencies.",
+                ]
+    if category == "unknown" and not failures and failure_lines and all(
+        re.fullmatch(r"(?:ERROR:\s*)?Job failed:\s*exit code 137", line.text.strip())
+        for line in failure_lines
+    ):
+        checks.append(
+            "Inspect runner/container termination records and resource limits; exit code 137 alone does not prove an out-of-memory kill."
+        )
+    return checks
 
 
 def analyse(lines: list[LogLine]) -> Diagnosis:
@@ -453,8 +553,12 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         # Insufficient-detail reports still cite the observed output that led
         # to unknown, rather than fabricating diagnostic evidence.
         evidence = [c.line for c in contexts if c.line.kind == "line" and c.line.text.strip()][-3:]
-    return Diagnosis(category, status, section, command, _unique(evidence),
-                     list(_NEXT_CHECKS[category]), list(dict.fromkeys(limitations)))
+    evidence = _supporting_evidence(contexts, evidence, category == "unknown" and not failures)
+    context_reliable = not (unmatched_summaries or unresolved_commands
+                            or any("context is unreliable" in item for item in limitations))
+    checks = _next_checks(category, status, failures, failure_lines, context_reliable)
+    return Diagnosis(category, status, section, command, evidence,
+                     checks, list(dict.fromkeys(limitations)))
 
 
 def format_report(diagnosis: Diagnosis, source: str) -> str:

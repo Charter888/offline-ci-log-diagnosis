@@ -474,11 +474,13 @@ class NormalisationTests(unittest.TestCase):
         self.assertEqual([line.number for line in lines], list(range(1, 8)))
         self.assertEqual(lines[0].kind, "section_start")
         self.assertEqual(lines[0].section, "test")
+        self.assertEqual(lines[0].text, "Test stage")
         self.assertEqual(lines[1].text, "")
         self.assertEqual(lines[2].text, "$ python -m unittest")
         self.assertEqual(lines[3].text, "progress 2")
         self.assertEqual(lines[4].text, "AssertionError: bad\tvalue")
         self.assertEqual(lines[5].kind, "section_end")
+        self.assertEqual(lines[5].text, "section_end:2:test")
         self.assertEqual(lines[6].text, "ERROR: Job failed: exit code 1")
 
     def test_malformed_section_marker_is_flagged(self):

@@ -48,6 +48,19 @@ Number original LF lines **before** cleaning ANSI/CR; preserve traceback
 indentation. Cite each line once, in source order, as `L<number>: <content>`.
 Keep all nonempty traceback lines from header through exception together.
 Section markers alone prove neither per-section exit codes nor skipped stages.
+Evidence also retains the enclosing start markers, unittest result/header/count
+lines and pip index/link settings for the selected operation, not unrelated
+commands' output. Marker metadata stays separate from its visible text after a
+CR reset; both retain the same original LF number. The local `LOG_ORIGIN`
+preamble is retained when present. Sparse unknown reports include up to three
+recent non-status output lines as context, without inferring a stage or cause
+from those lines alone.
+Next checks distinguish a missing imported name from a missing module, and
+target a supported timeout symptom without promoting it to a new category.
+Sparse unknown failures request the command echo and detailed output. An exit
+137 summary without diagnostic details prompts termination/resource checks;
+it does not prove an out-of-memory kill. Stale, echoed or conflicting signals
+must not select a specific next check for the final failure.
 Report missing input without inventing who deleted it or suggesting package
 installation. Source-dependent causes remain human checks.
 
