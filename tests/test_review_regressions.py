@@ -52,6 +52,94 @@ def failure_with_cleanup(*cleanup_output):
 
 
 class ReviewRegressionTests(unittest.TestCase):
+    def test_timeout_next_check_targets_call_site_and_response_without_classifying_cause(self):
+        diagnosis = analyse(failed_log(
+            "python scripts/poll_health.py",
+            *traceback("TimeoutError: response was not received within 2 seconds"),
+        ))
+        checks = " ".join(diagnosis.next_checks)
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertEqual(diagnosis.status, "failure")
+        for detail in ["call site", "timeout", "responsiveness"]:
+            self.assertIn(detail, checks)
+
+    def test_import_name_next_check_targets_actual_definitions_and_exports(self):
+        diagnosis = analyse(failed_log(
+            "python -m unittest discover -v",
+            *traceback("ImportError: cannot import name 'calculate_fee' from 'billing' (billing.py)"),
+            "FAILED (errors=1)",
+        ))
+        self.assertEqual(diagnosis.category, "import_failure")
+        checks = " ".join(diagnosis.next_checks)
+        for detail in ["import statement", "definitions", "exports", "circular imports"]:
+            self.assertIn(detail, checks)
+
+    def test_sparse_exit_137_requests_termination_records_without_assuming_oom(self):
+        diagnosis = analyse(log_lines("Starting checksum verification", "ERROR: Job failed: exit code 137"))
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertIsNone(diagnosis.section)
+        self.assertIsNone(diagnosis.command)
+        checks = " ".join(diagnosis.next_checks)
+        for detail in ["termination records", "resource limits", "does not prove", "command echo", "detailed command output"]:
+            self.assertIn(detail, checks)
+
+    def test_unknown_requests_command_details_without_assuming_truncation_or_multiple_causes(self):
+        diagnosis = analyse(log_lines("Command exited with status 19", "ERROR: Job failed: exit code 19"))
+        checks = " ".join(diagnosis.next_checks)
+        self.assertIn("detailed command output", checks)
+        self.assertNotIn("complete log", checks)
+        self.assertNotIn("each independent failure", checks)
+        self.assertNotIn("termination records", checks)
+
+    def test_echoed_messages_do_not_trigger_specific_next_checks(self):
+        for message in ["TimeoutError: response delayed",
+                        "ImportError: cannot import name 'x' from 'y'",
+                        "ERROR: Job failed: exit code 137"]:
+            with self.subTest(message=message):
+                # The echoed job-status text itself can make the existing
+                # classifier conservative; it must not create a 137-specific fix.
+                diagnosis = analyse(log_lines(
+                    f'$ echo "{message}"', message,
+                    "ERROR: Job failed: exit code 19",
+                ))
+                checks = " ".join(diagnosis.next_checks)
+                self.assertNotIn("responsiveness", checks)
+                self.assertNotIn("definitions", checks)
+                self.assertNotIn("termination records", checks)
+
+    def test_stale_or_conflicting_timeout_does_not_drive_next_check(self):
+        for output in [["$ python final_check.py", "Command exited with status 9"],
+                       ["FATAL: independent filesystem fault"]]:
+            with self.subTest(output=output):
+                diagnosis = analyse(failed_log(
+                    "python preliminary_probe.py",
+                    *traceback("TimeoutError: preliminary response delayed"),
+                    *output,
+                ))
+                self.assertEqual(diagnosis.category, "unknown")
+                self.assertNotIn("responsiveness", " ".join(diagnosis.next_checks))
+
+    def test_pip_import_name_error_keeps_installation_next_checks(self):
+        diagnosis = analyse(failed_log(
+            "python -m pip install .",
+            *traceback("ImportError: cannot import name 'builder' from 'backend'"),
+            "error: subprocess-exited-with-error",
+        ))
+        self.assertEqual(diagnosis.category, "dependency_installation")
+        self.assertNotIn("exports", " ".join(diagnosis.next_checks))
+
+    def test_incomplete_exception_chain_does_not_select_an_earlier_timeout(self):
+        diagnosis = analyse(failed_log(
+            "python probe.py",
+            *traceback("TimeoutError: initial response delayed"),
+            "The above exception was the direct cause of the following exception:",
+            "Traceback (most recent call last):",
+            '  File "wrapper.py", line 8, in main',
+            "    check_response()",
+        ))
+        self.assertEqual(diagnosis.category, "unknown")
+        self.assertNotIn("responsiveness", " ".join(diagnosis.next_checks))
+
     def test_failure_evidence_includes_unittest_header_and_count(self):
         diagnosis = analyse(failed_log(
             "python -m unittest discover -v",
@@ -404,6 +492,36 @@ BASH = bash_executable()
 
 @unittest.skipUnless(BASH and sys.version_info[:2] == (3, 12), "The public Bash entry points require Python 3.12")
 class ReviewCliRegressionTests(unittest.TestCase):
+    def test_targeted_next_checks_through_both_public_entry_points(self):
+        cases = [
+            (failed_log("python poll_health.py", *traceback("TimeoutError: response delayed")),
+             "unknown", "responsiveness"),
+            (failed_log("python -m unittest discover -v",
+                        *traceback("ImportError: cannot import name 'calculate_fee' from 'billing'"),
+                        "FAILED (errors=1)"), "import_failure", "exports"),
+            (log_lines("Starting checksum verification", "ERROR: Job failed: exit code 137"),
+             "unknown", "termination records"),
+        ]
+        environment = os.environ.copy()
+        environment["TRIAGE_PYTHON"] = sys.executable
+        with tempfile.TemporaryDirectory(prefix="next check regression ") as directory:
+            path = Path(directory) / "neutral input.log"
+            for lines, category, expected in cases:
+                raw = ("\n".join(line.text for line in lines) + "\n").encode("utf-8")
+                path.write_bytes(raw)
+                for entry in ["triage", "analyse"]:
+                    with self.subTest(category=category, expected=expected, entry=entry):
+                        process = subprocess.run(
+                            [BASH, str(ROOT / "scripts" / f"{entry}.sh"), str(path)],
+                            cwd=directory, env=environment, capture_output=True, timeout=30,
+                        )
+                        report = process.stdout.decode("utf-8")
+                        self.assertEqual(process.returncode, 0 if entry == "triage" else 1,
+                                         report + process.stderr.decode("utf-8"))
+                        self.assertIn(f"Category: {category}", report)
+                        self.assertIn(expected, report)
+                        self.assertEqual(path.read_bytes(), raw)
+
     def test_cleanup_outcomes_through_both_public_entry_points(self):
         cases = [
             ("confirmed cleanup", ["$ python cleanup.py", "Cleanup completed.",

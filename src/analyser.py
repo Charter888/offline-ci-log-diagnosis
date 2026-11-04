@@ -93,7 +93,7 @@ _NEXT_CHECKS = {
         "Verify both application behaviour and the test expectation before deciding which needs changing.",
     ],
     "unknown": [
-        "Obtain the complete log and inspect the command and surrounding output for each independent failure.",
+        "Obtain the failing command echo and detailed command output, or rerun with tracing if needed.",
         "Check unsupported errors against source or configuration before assigning a cause.",
     ],
     "success": ["No supported failure was observed in this completed job log."],
@@ -397,6 +397,38 @@ def _failures(contexts: list[_Context]) -> list[_Failure]:
     return sorted(failures, key=lambda item: item.context.line.number)
 
 
+def _next_checks(category: str, status: str, failures: list[_Failure],
+                 failure_lines: list[LogLine], context_reliable: bool) -> list[str]:
+    """Refine advice from actual failure signals, without assigning new causes."""
+    checks = list(_NEXT_CHECKS[category])
+    if status != "failure":
+        return checks
+    if context_reliable and len(failures) == 1 and not failures[0].incomplete:
+        exceptions = [(line, _EXCEPTION.match(line.text)) for line in failures[0].evidence]
+        exceptions = [(line, match) for line, match in exceptions if match]
+        if exceptions:
+            line, match = exceptions[-1]
+            name = match.group("name").rsplit(".", 1)[-1]
+            if category == "unknown" and name == "TimeoutError":
+                return [
+                    "Inspect the failing command and traceback call site, timeout settings and the awaited service or worker's responsiveness.",
+                    "Reproduce with detailed timing and command output before deciding whether to change the timeout.",
+                ]
+            if category == "import_failure" and name == "ImportError" and re.search(r": cannot import name\b", line.text):
+                return [
+                    "Compare the name in the failing import statement with the reported module's actual definitions and exports.",
+                    "Check spelling, module location/version and possible circular imports before changing dependencies.",
+                ]
+    if category == "unknown" and not failures and failure_lines and all(
+        re.fullmatch(r"(?:ERROR:\s*)?Job failed:\s*exit code 137", line.text.strip())
+        for line in failure_lines
+    ):
+        checks.append(
+            "Inspect runner/container termination records and resource limits; exit code 137 alone does not prove an out-of-memory kill."
+        )
+    return checks
+
+
 def analyse(lines: list[LogLine]) -> Diagnosis:
     """Diagnose one completed job conservatively, retaining original evidence."""
     contexts, limitations = _contexts(lines)
@@ -522,8 +554,11 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         # to unknown, rather than fabricating diagnostic evidence.
         evidence = [c.line for c in contexts if c.line.kind == "line" and c.line.text.strip()][-3:]
     evidence = _supporting_evidence(contexts, evidence, category == "unknown" and not failures)
+    context_reliable = not (unmatched_summaries or unresolved_commands
+                            or any("context is unreliable" in item for item in limitations))
+    checks = _next_checks(category, status, failures, failure_lines, context_reliable)
     return Diagnosis(category, status, section, command, evidence,
-                     list(_NEXT_CHECKS[category]), list(dict.fromkeys(limitations)))
+                     checks, list(dict.fromkeys(limitations)))
 
 
 def format_report(diagnosis: Diagnosis, source: str) -> str:
