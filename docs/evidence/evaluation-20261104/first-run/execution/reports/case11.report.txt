@@ -1,0 +1,21 @@
+Log: C:/Monash/FIT2109/heldout/inputs/case11.log
+Outcome: failed
+Category: file_or_configuration
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L11: $ python -m unittest discover -s tests -v
+L17: Traceback (most recent call last):
+L18:   File "/private/tmp/fit2109_holdout_workspaces/payroll_tax/tests/test_tax_calc.py", line 6, in test_load_brackets
+L19:     data = load_brackets()
+L20:   File "/private/tmp/fit2109_holdout_workspaces/payroll_tax/tax_calc.py", line 6, in load_brackets
+L21:     with cfg.open(encoding='utf-8') as fh:
+L22:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+L23:     return io.open(self, mode, buffering, encoding, errors, newline,
+L24:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+L25:     return self._accessor.open(self, flags, mode)
+L26: FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/fit2109_holdout_workspaces/payroll_tax/config/tax_brackets.json'
+L27: 
+L31: FAILED (errors=1)
+L36: ERROR: Job failed: exit code 1
+Next check: Check the reported path, configuration, working directory and file preparation steps. Verify why the file is unavailable; a missing-file message alone does not explain its absence.

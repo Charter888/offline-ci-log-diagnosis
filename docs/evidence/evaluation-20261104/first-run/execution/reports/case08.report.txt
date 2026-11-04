@@ -1,0 +1,11 @@
+Log: C:/Monash/FIT2109/heldout/inputs/case08.log
+Outcome: failed
+Category: dependency_installation
+Stage: install
+Command: python -m pip install --no-index --find-links ./wheels jsonschema==4.23.0
+Evidence:
+L8: $ python -m pip install --no-index --find-links ./wheels jsonschema==4.23.0
+L10: ERROR: Could not find a version that satisfies the requirement jsonschema==4.23.0 (from versions: none)
+L11: ERROR: No matching distribution found for jsonschema==4.23.0
+L16: ERROR: Job failed: exit code 1
+Next check: Check the pip command, requested versions, package availability and index settings. For a build error, inspect the grouped build output and build requirements; the log alone does not establish the source-level cause.

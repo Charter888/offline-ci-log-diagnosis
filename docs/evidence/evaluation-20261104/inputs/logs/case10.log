@@ -1,0 +1,36 @@
+LOG_ORIGIN=local_reproduction
+Section markers are simulated; command output and exit status are captured from local execution.
+[0Ksection_start:1793811000:prepare[0Kprepare
+Preparing auth token validator
+Python 3.9.6
+[0Ksection_end:1793811000:prepare[0K
+[0Ksection_start:1793811001:install[0Kinstall
+No external application dependencies are required.
+[0Ksection_end:1793811001:install[0K
+[0Ksection_start:1793811002:test[0Ktest
+$ python -m unittest discover -s tests -v
+test_validators (unittest.loader._FailedTest) ... ERROR
+
+======================================================================
+ERROR: test_validators (unittest.loader._FailedTest)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_validators
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+    __import__(name)
+  File "/private/tmp/fit2109_holdout_workspaces/token_validator/tests/test_validators.py", line 2, in <module>
+    from validators import verify_expiry_window
+ImportError: cannot import name 'verify_expiry_window' from 'validators' (/private/tmp/fit2109_holdout_workspaces/token_validator/validators.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+[0Ksection_end:1793811002:test[0K
+[0Ksection_start:1793811003:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1793811003:cleanup[0K
+ERROR: Job failed: exit code 1

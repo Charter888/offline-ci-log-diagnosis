@@ -1,0 +1,16 @@
+LOG_ORIGIN=simulated_holdout
+Section markers and runner termination are simulated; exit status 137 is captured from local subprocess execution.
+[0Ksection_start:1793811200:prepare[0Kprepare
+Preparing batch archive verifier
+Python 3.9.6
+[0Ksection_end:1793811200:prepare[0K
+[0Ksection_start:1793811201:install[0Kinstall
+No external application dependencies are required.
+[0Ksection_end:1793811201:install[0K
+[0Ksection_start:1793811202:test[0Ktest
+Starting batch archive verification runner...
+[0Ksection_end:1793811202:test[0K
+[0Ksection_start:1793811203:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1793811203:cleanup[0K
+ERROR: Job failed: exit code 137

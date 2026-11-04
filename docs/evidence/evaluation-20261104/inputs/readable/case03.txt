@@ -1,0 +1,15 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1793810300:prepareprepare
+0004	Preparing markdown notes linter
+0005	Python 3.9.6
+0006	section_end:1793810300:prepare
+0007	section_start:1793810301:installinstall
+0008	$ python -m pip install --no-index -r requirements.txt
+0009	ERROR: Could not find a version that satisfies the requirement markdown-it-py==3.0.0 (from versions: none)
+0010	ERROR: No matching distribution found for markdown-it-py==3.0.0
+0011	section_end:1793810301:install
+0012	section_start:1793810303:cleanupcleanup
+0013	Temporary workspace cleanup follows.
+0014	section_end:1793810303:cleanup
+0015	ERROR: Job failed: exit code 1

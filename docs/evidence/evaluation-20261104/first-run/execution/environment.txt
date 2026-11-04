@@ -1,0 +1,8 @@
+commit=7dbfafe628ee1dbab803c31959f03be54da88a77
+worktree=clean
+python=Python 3.12.16
+os=MINGW64_NT-10.0-19045 3.5.7-882031da.x86_64 x86_64
+started_utc=2026-11-04T12:56:11Z
+command=bash scripts/triage.sh -- INPUT_DIR/CASE.log
+timeout_seconds=60
+inputs=12

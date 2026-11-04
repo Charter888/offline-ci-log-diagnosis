@@ -1,0 +1,38 @@
+LOG_ORIGIN=local_reproduction
+Section markers are simulated; command output and exit status are captured from local execution.
+[0Ksection_start:1793810500:prepare[0Kprepare
+Preparing invoice template renderer
+Python 3.9.6
+[0Ksection_end:1793810500:prepare[0K
+[0Ksection_start:1793810501:install[0Kinstall
+No external application dependencies are required.
+[0Ksection_end:1793810501:install[0K
+[0Ksection_start:1793810502:test[0Ktest
+$ python -m unittest discover -s tests -v
+test_render_header (test_renderer.RendererTests) ... ERROR
+
+======================================================================
+ERROR: test_render_header (test_renderer.RendererTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fit2109_holdout_workspaces/invoice_renderer/tests/test_renderer.py", line 6, in test_render_header
+    self.assertEqual(render_header('INV-104'), 'INVOICE #INV-104')
+  File "/private/tmp/fit2109_holdout_workspaces/invoice_renderer/renderer.py", line 6, in render_header
+    text = tpl_path.read_text(encoding='utf-8')
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/fit2109_holdout_workspaces/invoice_renderer/templates/header.txt'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+[0Ksection_end:1793810502:test[0K
+[0Ksection_start:1793810503:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1793810503:cleanup[0K
+ERROR: Job failed: exit code 1

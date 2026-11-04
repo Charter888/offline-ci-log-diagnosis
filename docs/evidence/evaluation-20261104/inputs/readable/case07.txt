@@ -1,0 +1,34 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1793810700:prepareprepare
+0004	Preparing slug generator library
+0005	Python 3.9.6
+0006	section_end:1793810700:prepare
+0007	section_start:1793810701:installinstall
+0008	No external application dependencies are required.
+0009	section_end:1793810701:install
+0010	section_start:1793810702:testtest
+0011	$ python -m unittest -v tests/test_slugify.py
+0012	test_collapse_hyphens (tests.test_slugify.SlugifyTests) ... FAIL
+0013	
+0014	======================================================================
+0015	FAIL: test_collapse_hyphens (tests.test_slugify.SlugifyTests)
+0016	----------------------------------------------------------------------
+0017	Traceback (most recent call last):
+0018	  File "/private/tmp/fit2109_holdout_workspaces/slug_generator/tests/test_slugify.py", line 6, in test_collapse_hyphens
+0019	    self.assertEqual(make_slug('Release  2026  RC1'), 'release-2026-rc1')
+0020	AssertionError: 'release--2026--rc1' != 'release-2026-rc1'
+0021	- release--2026--rc1
+0022	?         -     -
+0023	+ release-2026-rc1
+0024	
+0025	
+0026	----------------------------------------------------------------------
+0027	Ran 1 test in 0.000s
+0028	
+0029	FAILED (failures=1)
+0030	section_end:1793810702:test
+0031	section_start:1793810703:cleanupcleanup
+0032	Temporary workspace cleanup follows.
+0033	section_end:1793810703:cleanup
+0034	ERROR: Job failed: exit code 1
