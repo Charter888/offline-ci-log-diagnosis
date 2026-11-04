@@ -83,7 +83,8 @@ class TriageAcceptanceTests(unittest.TestCase):
         numbers = [number for number, _ in evidence]
         self.assertEqual(numbers, sorted(set(numbers)), "Evidence must be ordered and unique")
         # Do not use splitlines(): it counts CR display boundaries as new lines.
-        source = [ANSI.sub("", line.decode("utf-8")).replace("\r", "") for line in raw.split(b"\n")]
+        source = [ANSI.sub("", line.decode("utf-8")).removesuffix("\r").rsplit("\r", 1)[-1]
+                  for line in raw.split(b"\n")]
         for number, content in evidence:
             self.assertLessEqual(number, len(source))
             self.assertEqual(content, source[number - 1], f"Invalid original reference L{number}")
@@ -100,7 +101,7 @@ class TriageAcceptanceTests(unittest.TestCase):
         traceback = [(i + 1, source[i]) for i in range(start, end + 1) if source[i]]
         position = evidence.index(traceback[0])
         self.assertEqual(evidence[position:position + len(traceback)], traceback)
-        for text in ["$ python -m unittest discover -s tests -v", "ERROR: Job failed: exit code 1"]:
+        for text in ["test", "$ python -m unittest discover -s tests -v", "ERROR: Job failed: exit code 1"]:
             self.assertIn((source.index(text) + 1, text), evidence)
         return fields, evidence
 
@@ -136,8 +137,11 @@ class TriageAcceptanceTests(unittest.TestCase):
         self.assertEqual(fields["Category"], "success")
         self.assertEqual(fields["Stage"], "test")
         self.assertEqual(fields["Command"], "python -m unittest discover -s tests -v")
-        for text in ["OK", "Job succeeded"]:
+        for text in ["test", "OK", "Job succeeded"]:
             self.assertIn((source.index(text) + 1, text), evidence)
+        for index, text in enumerate(source, 1):
+            if text.startswith("Ran ") or text.startswith("test_"):
+                self.assertIn((index, text), evidence)
 
     def test_generic_failure_keeps_cause_unknown(self):
         fields, evidence, source = self.analyse((DEVELOPMENT_LOGS / "unknown_failure.log").read_bytes())

@@ -44,7 +44,7 @@ strip_terminal_formatting() {
 }
 
 decode_records() {
-    local numbered line_number clean kind section text prefix display
+    local numbered line_number clean kind section text
     local marker_pattern='^section_(start|end):[0-9]+:([A-Za-z0-9_.-]+)(\[[^][]*\])?('
     marker_pattern+=$'\r'
     marker_pattern+='.*)?$'
@@ -58,14 +58,9 @@ decode_records() {
         if [[ $clean =~ $marker_pattern ]]; then
             kind=section_${BASH_REMATCH[1]}
             section=${BASH_REMATCH[2]}
-            prefix=${clean%%$'\r'*}
-            text=$prefix
-            if [[ $clean == *$'\r'* ]]; then
-                display=${clean##*$'\r'}
-                if [ -n "$display" ]; then
-                    text+=" $display"
-                fi
-            fi
+            # Keep marker metadata separately from the terminal's visible text.
+            # The display reset does not create another original LF line.
+            text=${clean##*$'\r'}
         else
             if [[ $clean =~ ^section_(start|end)(:|$) ]]; then
                 kind=malformed_marker

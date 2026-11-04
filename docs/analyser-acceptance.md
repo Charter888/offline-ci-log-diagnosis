@@ -48,6 +48,13 @@ Number original LF lines **before** cleaning ANSI/CR; preserve traceback
 indentation. Cite each line once, in source order, as `L<number>: <content>`.
 Keep all nonempty traceback lines from header through exception together.
 Section markers alone prove neither per-section exit codes nor skipped stages.
+Evidence also retains the enclosing start markers, unittest result/header/count
+lines and pip index/link settings for the selected operation, not unrelated
+commands' output. Marker metadata stays separate from its visible text after a
+CR reset; both retain the same original LF number. The local `LOG_ORIGIN`
+preamble is retained when present. Sparse unknown reports include up to three
+recent non-status output lines as context, without inferring a stage or cause
+from those lines alone.
 Report missing input without inventing who deleted it or suggesting package
 installation. Source-dependent causes remain human checks.
 
