@@ -105,5 +105,70 @@ class ScenarioTests(unittest.TestCase):
         self.assertTrue(result["evidence_matches"])
 
 
+class DemoTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name) / "demo project with spaces"
+        for name in ("scripts", "scenario", "src"):
+            shutil.copytree(ROOT / name, self.root / name,
+                            ignore=shutil.ignore_patterns("__pycache__"))
+
+    def run_demo(self):
+        environment = os.environ.copy()
+        environment["TRIAGE_PYTHON"] = sys.executable
+        return subprocess.run(
+            [shutil.which("bash") or "bash", str(self.root / "scripts/demo.sh")],
+            cwd=self.root.parent, capture_output=True, text=True,
+            env=environment, timeout=60,
+        )
+
+    def test_demo_runs_real_diagnoses_from_outside_project_with_spaces(self):
+        process = self.run_demo()
+        self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+        self.assertIn("Scenario checks: 6/6 passed", process.stdout)
+        self.assertIn("Diagnosis checks: 6/6 passed", process.stdout)
+        log_dir = self.root / "artifacts/logs"
+        cases = json.loads((self.root / "scenario/cases.json").read_text(encoding="utf-8"))
+        manifest = json.loads((log_dir / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(len(manifest), len(cases))
+        for case, result in zip(cases, manifest):
+            with self.subTest(case=case["id"]):
+                report = (log_dir / f"{case['id']}.report.txt").read_text(encoding="utf-8")
+                self.assertIn(report, process.stdout)
+                self.assertIn(f"Category: {case['expected_category']}", report.splitlines())
+                outcome = "success" if case["expected_exit"] == 0 else "failed"
+                self.assertIn(f"Outcome: {outcome}", report.splitlines())
+                self.assertEqual(result["actual_category"], case["expected_category"])
+                self.assertEqual(result["actual_outcome"], outcome)
+                self.assertTrue(result["passed"])
+
+    def test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero(self):
+        (self.root / "scripts/triage.sh").write_text(
+            "#!/usr/bin/env bash\nprintf 'Outcome: success\\nCategory: success\\n'\n",
+            encoding="utf-8",
+        )
+        process = self.run_demo()
+        self.assertEqual(process.returncode, 1, process.stdout + process.stderr)
+        self.assertIn("Scenario checks: 6/6 passed", process.stdout)
+        self.assertIn("Diagnosis checks: 1/6 passed", process.stdout)
+        results = json.loads((self.root / "artifacts/logs/manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(sum(result["passed"] for result in results), 1)
+
+    def test_demo_propagates_analyser_execution_failure(self):
+        manifest = self.root / "artifacts/logs/manifest.json"
+        manifest.parent.mkdir(parents=True)
+        manifest.write_text('[{"passed": true}]\n', encoding="utf-8")
+        (self.root / "scripts/triage.sh").write_text(
+            "#!/usr/bin/env bash\nprintf 'An analyser error\\n' >&2\nexit 2\n",
+            encoding="utf-8",
+        )
+        process = self.run_demo()
+        self.assertEqual(process.returncode, 2, process.stdout + process.stderr)
+        self.assertIn("An analyser error", process.stderr)
+        self.assertNotIn("Diagnosis checks: 6/6 passed", process.stdout)
+        self.assertFalse(manifest.exists(), "An aborted demo must not retain an earlier success manifest")
+
+
 if __name__ == "__main__":
     unittest.main()
