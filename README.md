@@ -63,6 +63,18 @@ Inputs must be nonempty readable UTF-8 text files; directories and binary/NUL-co
 
 The six archived logs and new regression cases are development inputs. Their checks do not replace the proposal's independent held-out evaluation or manual-versus-tool study.
 
+## Run the Held-Out Evaluation
+
+After the rules and answer key are frozen, run the committed analyser once over the held-out logs:
+
+```bash
+bash scripts/evaluate.sh /path/to/held-out-logs /path/to/new-results-dir
+```
+
+The runner refuses uncommitted changes and an existing output directory. It runs `triage.sh` on each `*.log` with a 60-second limit and saves every report, stderr and exit status, including invalid inputs and timeouts. Report content is not printed. `environment.txt` records the commit, Python version, OS and start time; `rules.sha256`, `inputs.sha256` and `SHA256SUMS.txt` let scorers confirm that rules, inputs and results did not change afterwards.
+Exit status: `0` every log produced a report; `1` at least one did not (all results are still saved); `2` invalid arguments or uncommitted changes.
+The runner does not score. Scorers compare the saved reports with the frozen answer key separately. A later run after rule changes is a retest and must use a new output directory.
+
 ## Run the Application Normally
 
 ```bash
