@@ -1,0 +1,40 @@
+LOG_ORIGIN=local_reproduction
+Section markers are simulated; command output and exit status are captured from local execution.
+[0Ksection_start:1793761390:prepare[0Kprepare
+Preparing CSV report project
+Python 3.12.14
+[0Ksection_end:1793761390:prepare[0K
+[0Ksection_start:1793761390:install[0Kinstall
+No external application dependencies are required.
+[0Ksection_end:1793761390:install[0K
+[0Ksection_start:1793761390:test[0Ktest
+INFO: ERROR is a searchable word; this line does not indicate a failure.
+$ python -m unittest discover -s tests -v
+test_report (unittest.loader._FailedTest.test_report) ... ERROR
+
+======================================================================
+ERROR: test_report (unittest.loader._FailedTest.test_report)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_report
+Traceback (most recent call last):
+  File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.mvjDfq/tests/test_report.py", line 6, in <module>
+    from report import summarise
+  File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.mvjDfq/report.py", line 9, in <module>
+    from report_format import format_amount
+ModuleNotFoundError: No module named 'report_format'
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+[0Ksection_end:1793761390:test[0K
+[0Ksection_start:1793761390:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1793761390:cleanup[0K
+ERROR: Job failed: exit code 1
