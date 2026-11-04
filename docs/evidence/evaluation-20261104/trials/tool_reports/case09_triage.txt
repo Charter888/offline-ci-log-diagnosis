@@ -1,0 +1,16 @@
+Log: logs/case09.log
+Outcome: success
+Category: success
+Stage: test
+Command: python -m unittest -v tests/test_duration.py
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L11: $ python -m unittest -v tests/test_duration.py
+L12: test_minutes_and_seconds (tests.test_duration.DurationTests) ... ok
+L13: test_seconds_only (tests.test_duration.DurationTests) ... ok
+L16: Ran 2 tests in 0.000s
+L18: OK
+L23: Job succeeded
+Next check: No supported failure was observed in this completed job log.
