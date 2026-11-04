@@ -33,6 +33,24 @@ def failed_log(command, *output):
 
 
 class ReviewRegressionTests(unittest.TestCase):
+    def test_echoed_pip_error_is_not_a_failure(self):
+        diagnosis = analyse(log_lines(
+            '$ echo "ERROR: No matching distribution found for example"',
+            "ERROR: No matching distribution found for example",
+            "Job succeeded",
+        ))
+        self.assertEqual(diagnosis.status, "success")
+        self.assertEqual(diagnosis.category, "success")
+        self.assertEqual(diagnosis.limitations, [])
+
+    def test_compound_echo_command_does_not_hide_a_pip_error(self):
+        diagnosis = analyse(failed_log(
+            'echo "Preparing"; python -m pip install example',
+            "ERROR: No matching distribution found for example",
+        ))
+        self.assertEqual(diagnosis.status, "failure")
+        self.assertEqual(diagnosis.category, "dependency_installation")
+
     def test_attached_shell_operators_do_not_establish_pip_failure(self):
         for installer in ["pip install package", "python -m pip install package"]:
             for operator in [";", "&&", "||", "|", "&"]:
@@ -162,6 +180,16 @@ class ReviewCliRegressionTests(unittest.TestCase):
     def test_review_findings_through_both_public_entry_points(self):
         cases = [
             (
+                "echoed pip error",
+                log_lines(
+                    '$ echo "ERROR: No matching distribution found for example"',
+                    "ERROR: No matching distribution found for example",
+                    "Job succeeded",
+                ),
+                "success",
+                "success",
+            ),
+            (
                 "later command failure",
                 log_lines(
                     "$ python optional_check.py || true",
@@ -237,7 +265,8 @@ class ReviewCliRegressionTests(unittest.TestCase):
                             timeout=30,
                         )
                         output = process.stdout.decode("utf-8")
-                        self.assertEqual(process.returncode, 0 if entry == "triage" else 1,
+                        expected_exit = 0 if entry == "triage" or outcome == "success" else 1
+                        self.assertEqual(process.returncode, expected_exit,
                                          output + process.stderr.decode("utf-8"))
                         self.assertIn(f"Category: {category}", output)
                         if entry == "triage":
