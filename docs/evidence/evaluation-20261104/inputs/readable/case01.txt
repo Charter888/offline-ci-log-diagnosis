@@ -1,0 +1,38 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1793810100:prepareprepare
+0004	Preparing weather normaliser service
+0005	Python 3.9.6
+0006	section_end:1793810100:prepare
+0007	section_start:1793810101:installinstall
+0008	No external application dependencies are required.
+0009	section_end:1793810101:install
+0010	section_start:1793810102:testtest
+0011	$ python -m unittest discover -s tests -v
+0012	test_normaliser (unittest.loader._FailedTest) ... ERROR
+0013	
+0014	======================================================================
+0015	ERROR: test_normaliser (unittest.loader._FailedTest)
+0016	----------------------------------------------------------------------
+0017	ImportError: Failed to import test module: test_normaliser
+0018	Traceback (most recent call last):
+0019	  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+0020	    module = self._get_module_from_name(name)
+0021	  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+0022	    __import__(name)
+0023	  File "/private/tmp/fit2109_holdout_workspaces/weather_normaliser/tests/test_normaliser.py", line 2, in <module>
+0024	    from normaliser import normalise_temp
+0025	  File "/private/tmp/fit2109_holdout_workspaces/weather_normaliser/normaliser.py", line 1, in <module>
+0026	    import zoneinfo_ext
+0027	ModuleNotFoundError: No module named 'zoneinfo_ext'
+0028	
+0029	
+0030	----------------------------------------------------------------------
+0031	Ran 1 test in 0.000s
+0032	
+0033	FAILED (errors=1)
+0034	section_end:1793810102:test
+0035	section_start:1793810103:cleanupcleanup
+0036	Temporary workspace cleanup follows.
+0037	section_end:1793810103:cleanup
+0038	ERROR: Job failed: exit code 1

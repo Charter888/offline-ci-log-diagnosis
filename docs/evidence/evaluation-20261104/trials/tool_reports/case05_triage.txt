@@ -1,0 +1,29 @@
+Log: logs/case05.log
+Outcome: failed
+Category: file_or_configuration
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L11: $ python -m unittest discover -s tests -v
+L12: test_render_header (test_renderer.RendererTests) ... ERROR
+L15: ERROR: test_render_header (test_renderer.RendererTests)
+L17: Traceback (most recent call last):
+L18:   File "/private/tmp/fit2109_holdout_workspaces/invoice_renderer/tests/test_renderer.py", line 6, in test_render_header
+L19:     self.assertEqual(render_header('INV-104'), 'INVOICE #INV-104')
+L20:   File "/private/tmp/fit2109_holdout_workspaces/invoice_renderer/renderer.py", line 6, in render_header
+L21:     text = tpl_path.read_text(encoding='utf-8')
+L22:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+L23:     with self.open(mode='r', encoding=encoding, errors=errors) as f:
+L24:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+L25:     return io.open(self, mode, buffering, encoding, errors, newline,
+L26:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+L27:     return self._accessor.open(self, flags, mode)
+L28: FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/fit2109_holdout_workspaces/invoice_renderer/templates/header.txt'
+L29: 
+L31: Ran 1 test in 0.001s
+L33: FAILED (errors=1)
+L38: ERROR: Job failed: exit code 1
+Next check: Check the reported path, configuration, working directory and file preparation steps. Verify why the file is unavailable; a missing-file message alone does not explain its absence.

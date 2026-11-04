@@ -1,0 +1,38 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1793810500:prepareprepare
+0004	Preparing invoice template renderer
+0005	Python 3.9.6
+0006	section_end:1793810500:prepare
+0007	section_start:1793810501:installinstall
+0008	No external application dependencies are required.
+0009	section_end:1793810501:install
+0010	section_start:1793810502:testtest
+0011	$ python -m unittest discover -s tests -v
+0012	test_render_header (test_renderer.RendererTests) ... ERROR
+0013	
+0014	======================================================================
+0015	ERROR: test_render_header (test_renderer.RendererTests)
+0016	----------------------------------------------------------------------
+0017	Traceback (most recent call last):
+0018	  File "/private/tmp/fit2109_holdout_workspaces/invoice_renderer/tests/test_renderer.py", line 6, in test_render_header
+0019	    self.assertEqual(render_header('INV-104'), 'INVOICE #INV-104')
+0020	  File "/private/tmp/fit2109_holdout_workspaces/invoice_renderer/renderer.py", line 6, in render_header
+0021	    text = tpl_path.read_text(encoding='utf-8')
+0022	  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+0023	    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+0024	  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+0025	    return io.open(self, mode, buffering, encoding, errors, newline,
+0026	  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+0027	    return self._accessor.open(self, flags, mode)
+0028	FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/fit2109_holdout_workspaces/invoice_renderer/templates/header.txt'
+0029	
+0030	----------------------------------------------------------------------
+0031	Ran 1 test in 0.001s
+0032	
+0033	FAILED (errors=1)
+0034	section_end:1793810502:test
+0035	section_start:1793810503:cleanupcleanup
+0036	Temporary workspace cleanup follows.
+0037	section_end:1793810503:cleanup
+0038	ERROR: Job failed: exit code 1

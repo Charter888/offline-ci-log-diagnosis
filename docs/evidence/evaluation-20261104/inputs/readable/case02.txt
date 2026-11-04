@@ -1,0 +1,42 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1793810200:prepareprepare
+0004	Preparing rolling window statistics utility
+0005	Python 3.9.6
+0006	section_end:1793810200:prepare
+0007	section_start:1793810201:installinstall
+0008	No external application dependencies are required.
+0009	section_end:1793810201:install
+0010	section_start:1793810202:testtest
+0011	$ python -m unittest discover -s tests -v
+0012	test_empty_series (test_stats_window.RollingMeanTests) ... ok
+0013	test_two_point_window (test_stats_window.RollingMeanTests) ... FAIL
+0014	
+0015	======================================================================
+0016	FAIL: test_two_point_window (test_stats_window.RollingMeanTests)
+0017	----------------------------------------------------------------------
+0018	Traceback (most recent call last):
+0019	  File "/private/tmp/fit2109_holdout_workspaces/stats_window/tests/test_stats_window.py", line 9, in test_two_point_window
+0020	    self.assertEqual(rolling_mean([10.0, 20.0, 30.0], 2), [10.0, 15.0, 25.0])
+0021	AssertionError: Lists differ: [5.0, 15.0, 25.0] != [10.0, 15.0, 25.0]
+0022	
+0023	First differing element 0:
+0024	5.0
+0025	10.0
+0026	
+0027	- [5.0, 15.0, 25.0]
+0028	?  ^
+0029	
+0030	+ [10.0, 15.0, 25.0]
+0031	?  ^^
+0032	
+0033	
+0034	----------------------------------------------------------------------
+0035	Ran 2 tests in 0.000s
+0036	
+0037	FAILED (failures=1)
+0038	section_end:1793810202:test
+0039	section_start:1793810203:cleanupcleanup
+0040	Temporary workspace cleanup follows.
+0041	section_end:1793810203:cleanup
+0042	ERROR: Job failed: exit code 1

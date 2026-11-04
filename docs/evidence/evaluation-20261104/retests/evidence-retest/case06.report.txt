@@ -1,0 +1,19 @@
+Log: /private/tmp/fit2109-private-holdout/logs/case06.log
+Outcome: failed
+Category: unknown
+Stage: test
+Command: python scripts/check_latency.py
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L11: $ python scripts/check_latency.py
+L12: Traceback (most recent call last):
+L13:   File "/private/tmp/fit2109_holdout_workspaces/latency_probe/scripts/check_latency.py", line 5, in <module>
+L14:     poll_socket()
+L15:   File "/private/tmp/fit2109_holdout_workspaces/latency_probe/scripts/check_latency.py", line 2, in poll_socket
+L16:     raise TimeoutError('healthcheck probe timed out after 3000ms waiting for worker ack')
+L17: TimeoutError: healthcheck probe timed out after 3000ms waiting for worker ack
+L22: ERROR: Job failed: exit code 1
+Next check: Obtain the complete log and inspect the command and surrounding output for each independent failure. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: The error is unsupported or has insufficient execution context for a supported classification.

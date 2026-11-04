@@ -1,0 +1,26 @@
+Log: C:/Monash/FIT2109/heldout/inputs/case02.log
+Outcome: failed
+Category: test_assertion
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L11: $ python -m unittest discover -s tests -v
+L18: Traceback (most recent call last):
+L19:   File "/private/tmp/fit2109_holdout_workspaces/stats_window/tests/test_stats_window.py", line 9, in test_two_point_window
+L20:     self.assertEqual(rolling_mean([10.0, 20.0, 30.0], 2), [10.0, 15.0, 25.0])
+L21: AssertionError: Lists differ: [5.0, 15.0, 25.0] != [10.0, 15.0, 25.0]
+L22: 
+L23: First differing element 0:
+L24: 5.0
+L25: 10.0
+L26: 
+L27: - [5.0, 15.0, 25.0]
+L28: ?  ^
+L29: 
+L30: + [10.0, 15.0, 25.0]
+L31: ?  ^^
+L32: 
+L33: 
+L37: FAILED (failures=1)
+L42: ERROR: Job failed: exit code 1
+Next check: Inspect the failing assertion and compare its actual and expected values with the input data and specification. Verify both application behaviour and the test expectation before deciding which needs changing.

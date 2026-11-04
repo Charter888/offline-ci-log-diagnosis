@@ -1,0 +1,36 @@
+LOG_ORIGIN=local_reproduction
+Section markers are simulated; command output and exit status are captured from local execution.
+[0Ksection_start:1793811100:prepare[0Kprepare
+Preparing payroll tax calculator
+Python 3.9.6
+[0Ksection_end:1793811100:prepare[0K
+[0Ksection_start:1793811101:install[0Kinstall
+No external application dependencies are required.
+[0Ksection_end:1793811101:install[0K
+[0Ksection_start:1793811102:test[0Ktest
+$ python -m unittest discover -s tests -v
+test_load_brackets (test_tax_calc.TaxCalcTests) ... ERROR
+
+======================================================================
+ERROR: test_load_brackets (test_tax_calc.TaxCalcTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/private/tmp/fit2109_holdout_workspaces/payroll_tax/tests/test_tax_calc.py", line 6, in test_load_brackets
+    data = load_brackets()
+  File "/private/tmp/fit2109_holdout_workspaces/payroll_tax/tax_calc.py", line 6, in load_brackets
+    with cfg.open(encoding='utf-8') as fh:
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/private/tmp/fit2109_holdout_workspaces/payroll_tax/config/tax_brackets.json'
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
+[0Ksection_end:1793811102:test[0K
+[0Ksection_start:1793811103:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1793811103:cleanup[0K
+ERROR: Job failed: exit code 1

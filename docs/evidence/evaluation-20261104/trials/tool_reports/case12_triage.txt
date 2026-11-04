@@ -1,0 +1,17 @@
+Log: logs/case12.log
+Outcome: failed
+Category: unknown
+Stage: unknown
+Command: unknown
+Evidence:
+L1: LOG_ORIGIN=simulated_holdout
+L2: Section markers and runner termination are simulated; exit status 137 is captured from local subprocess execution.
+L7: install
+L8: No external application dependencies are required.
+L10: test
+L11: Starting batch archive verification runner...
+L13: cleanup
+L14: Temporary workspace cleanup follows.
+L16: ERROR: Job failed: exit code 137
+Next check: Obtain the failing command echo and detailed command output, or rerun with tracing if needed. Check unsupported errors against source or configuration before assigning a cause. Inspect runner/container termination records and resource limits; exit code 137 alone does not prove an out-of-memory kill.
+Limitations: The job failed, but its summary does not identify a supported cause.

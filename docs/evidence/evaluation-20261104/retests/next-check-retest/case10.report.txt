@@ -1,0 +1,27 @@
+Log: /private/tmp/fit2109-private-holdout/logs/case10.log
+Outcome: failed
+Category: import_failure
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L11: $ python -m unittest discover -s tests -v
+L12: test_validators (unittest.loader._FailedTest) ... ERROR
+L15: ERROR: test_validators (unittest.loader._FailedTest)
+L17: ImportError: Failed to import test module: test_validators
+L18: Traceback (most recent call last):
+L19:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+L20:     module = self._get_module_from_name(name)
+L21:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+L22:     __import__(name)
+L23:   File "/private/tmp/fit2109_holdout_workspaces/token_validator/tests/test_validators.py", line 2, in <module>
+L24:     from validators import verify_expiry_window
+L25: ImportError: cannot import name 'verify_expiry_window' from 'validators' (/private/tmp/fit2109_holdout_workspaces/token_validator/validators.py)
+L26: 
+L27: 
+L29: Ran 1 test in 0.000s
+L31: FAILED (errors=1)
+L36: ERROR: Job failed: exit code 1
+Next check: Compare the name in the failing import statement with the reported module's actual definitions and exports. Check spelling, module location/version and possible circular imports before changing dependencies.

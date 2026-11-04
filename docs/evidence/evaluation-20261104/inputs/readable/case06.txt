@@ -1,0 +1,22 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1793810600:prepareprepare
+0004	Preparing worker latency probe
+0005	Python 3.9.6
+0006	section_end:1793810600:prepare
+0007	section_start:1793810601:installinstall
+0008	No external application dependencies are required.
+0009	section_end:1793810601:install
+0010	section_start:1793810602:testtest
+0011	$ python scripts/check_latency.py
+0012	Traceback (most recent call last):
+0013	  File "/private/tmp/fit2109_holdout_workspaces/latency_probe/scripts/check_latency.py", line 5, in <module>
+0014	    poll_socket()
+0015	  File "/private/tmp/fit2109_holdout_workspaces/latency_probe/scripts/check_latency.py", line 2, in poll_socket
+0016	    raise TimeoutError('healthcheck probe timed out after 3000ms waiting for worker ack')
+0017	TimeoutError: healthcheck probe timed out after 3000ms waiting for worker ack
+0018	section_end:1793810602:test
+0019	section_start:1793810603:cleanupcleanup
+0020	Temporary workspace cleanup follows.
+0021	section_end:1793810603:cleanup
+0022	ERROR: Job failed: exit code 1

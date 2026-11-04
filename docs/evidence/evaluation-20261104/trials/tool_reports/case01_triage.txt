@@ -1,0 +1,29 @@
+Log: logs/case01.log
+Outcome: failed
+Category: import_failure
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L11: $ python -m unittest discover -s tests -v
+L12: test_normaliser (unittest.loader._FailedTest) ... ERROR
+L15: ERROR: test_normaliser (unittest.loader._FailedTest)
+L17: ImportError: Failed to import test module: test_normaliser
+L18: Traceback (most recent call last):
+L19:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 436, in _find_test_path
+L20:     module = self._get_module_from_name(name)
+L21:   File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/unittest/loader.py", line 377, in _get_module_from_name
+L22:     __import__(name)
+L23:   File "/private/tmp/fit2109_holdout_workspaces/weather_normaliser/tests/test_normaliser.py", line 2, in <module>
+L24:     from normaliser import normalise_temp
+L25:   File "/private/tmp/fit2109_holdout_workspaces/weather_normaliser/normaliser.py", line 1, in <module>
+L26:     import zoneinfo_ext
+L27: ModuleNotFoundError: No module named 'zoneinfo_ext'
+L28: 
+L29: 
+L31: Ran 1 test in 0.000s
+L33: FAILED (errors=1)
+L38: ERROR: Job failed: exit code 1
+Next check: Check the named module, project files, import path and the selected Python environment. Determine whether it is a local module or an external dependency before installing anything.

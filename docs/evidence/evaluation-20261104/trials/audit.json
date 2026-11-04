@@ -1,0 +1,538 @@
+{
+  "raw_csv_differences": [],
+  "core_score_errors": [],
+  "metrics": {
+    "manual": {
+      "outcome_ok": 18,
+      "category_ok": 18,
+      "stage_ok": 17,
+      "command_strict_ok": 17,
+      "command_lenient_ok": 18,
+      "all4_strict_ok": 16,
+      "all4_lenient_ok": 17,
+      "evidence_full_4parts": 8,
+      "line_acc": 18,
+      "next_ok": 18,
+      "n": 18,
+      "time_sum": 1147,
+      "mean_seconds": 63.72222222222222,
+      "median_seconds": 60.5,
+      "min_seconds": 35,
+      "max_seconds": 108,
+      "evidence_parts_mean": 3.3333333333333335,
+      "completed": 18,
+      "full_frozen_lists_by_cited_numbers": 2
+    },
+    "tool": {
+      "outcome_ok": 18,
+      "category_ok": 18,
+      "stage_ok": 18,
+      "command_strict_ok": 18,
+      "command_lenient_ok": 18,
+      "all4_strict_ok": 18,
+      "all4_lenient_ok": 18,
+      "evidence_full_4parts": 17,
+      "line_acc": 18,
+      "next_ok": 18,
+      "n": 18,
+      "time_sum": 865,
+      "mean_seconds": 48.05555555555556,
+      "median_seconds": 44.0,
+      "min_seconds": 31,
+      "max_seconds": 83,
+      "evidence_parts_mean": 3.9444444444444446,
+      "completed": 18,
+      "full_frozen_lists_by_cited_numbers": 16
+    }
+  },
+  "participants": {
+    "P1": {
+      "manual": 66.5,
+      "tool": 47.666666666666664
+    },
+    "P2": {
+      "manual": 59.333333333333336,
+      "tool": 49.666666666666664
+    },
+    "P3": {
+      "manual": 65.33333333333333,
+      "tool": 46.833333333333336
+    }
+  },
+  "p1_p2_balanced_pair_means": {
+    "manual": 62.916666666666664,
+    "tool": 48.666666666666664
+  },
+  "equal_case_weighted_means": {
+    "manual": 62.625,
+    "tool": 48.458333333333336
+  },
+  "reports_match_corrected_version": [
+    {
+      "case": "case01.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case02.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case03.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case04.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case05.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case06.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case07.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case08.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case09.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case10.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case11.log",
+      "matches_corrected_version_except_log_path": true
+    },
+    {
+      "case": "case12.log",
+      "matches_corrected_version_except_log_path": true
+    }
+  ],
+  "readable_line_mapping_verified": [
+    "case01.log",
+    "case02.log",
+    "case03.log",
+    "case04.log",
+    "case05.log",
+    "case06.log",
+    "case07.log",
+    "case08.log",
+    "case09.log",
+    "case10.log",
+    "case11.log",
+    "case12.log"
+  ],
+  "frozen_required_line_coverage": [
+    {
+      "participant": "P1",
+      "method": "manual",
+      "case": "case01.log",
+      "required": 7,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10,
+        17
+      ]
+    },
+    {
+      "participant": "P1",
+      "method": "manual",
+      "case": "case02.log",
+      "required": 8,
+      "covered": 6,
+      "full_frozen_list": false,
+      "missing_lines": [
+        19,
+        37
+      ]
+    },
+    {
+      "participant": "P1",
+      "method": "manual",
+      "case": "case03.log",
+      "required": 5,
+      "covered": 4,
+      "full_frozen_list": false,
+      "missing_lines": [
+        7
+      ]
+    },
+    {
+      "participant": "P1",
+      "method": "manual",
+      "case": "case04.log",
+      "required": 7,
+      "covered": 4,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "participant": "P1",
+      "method": "manual",
+      "case": "case05.log",
+      "required": 6,
+      "covered": 6,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P1",
+      "method": "manual",
+      "case": "case06.log",
+      "required": 6,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        15
+      ]
+    },
+    {
+      "participant": "P1",
+      "method": "tool",
+      "case": "case07.log",
+      "required": 8,
+      "covered": 8,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P1",
+      "method": "tool",
+      "case": "case08.log",
+      "required": 6,
+      "covered": 6,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P1",
+      "method": "tool",
+      "case": "case09.log",
+      "required": 7,
+      "covered": 7,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P1",
+      "method": "tool",
+      "case": "case10.log",
+      "required": 7,
+      "covered": 7,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P1",
+      "method": "tool",
+      "case": "case11.log",
+      "required": 6,
+      "covered": 6,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P1",
+      "method": "tool",
+      "case": "case12.log",
+      "required": 4,
+      "covered": 4,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P2",
+      "method": "tool",
+      "case": "case01.log",
+      "required": 7,
+      "covered": 7,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P2",
+      "method": "tool",
+      "case": "case02.log",
+      "required": 8,
+      "covered": 8,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P2",
+      "method": "tool",
+      "case": "case03.log",
+      "required": 5,
+      "covered": 5,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P2",
+      "method": "tool",
+      "case": "case04.log",
+      "required": 7,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        12,
+        13
+      ]
+    },
+    {
+      "participant": "P2",
+      "method": "tool",
+      "case": "case05.log",
+      "required": 6,
+      "covered": 6,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P2",
+      "method": "tool",
+      "case": "case06.log",
+      "required": 6,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10
+      ]
+    },
+    {
+      "participant": "P2",
+      "method": "manual",
+      "case": "case07.log",
+      "required": 8,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10,
+        15,
+        29
+      ]
+    },
+    {
+      "participant": "P2",
+      "method": "manual",
+      "case": "case08.log",
+      "required": 6,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        9
+      ]
+    },
+    {
+      "participant": "P2",
+      "method": "manual",
+      "case": "case09.log",
+      "required": 7,
+      "covered": 4,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10,
+        12,
+        13
+      ]
+    },
+    {
+      "participant": "P2",
+      "method": "manual",
+      "case": "case10.log",
+      "required": 7,
+      "covered": 6,
+      "full_frozen_list": false,
+      "missing_lines": [
+        17
+      ]
+    },
+    {
+      "participant": "P2",
+      "method": "manual",
+      "case": "case11.log",
+      "required": 6,
+      "covered": 3,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10,
+        21,
+        36
+      ]
+    },
+    {
+      "participant": "P2",
+      "method": "manual",
+      "case": "case12.log",
+      "required": 4,
+      "covered": 2,
+      "full_frozen_list": false,
+      "missing_lines": [
+        1,
+        2
+      ]
+    },
+    {
+      "participant": "P3",
+      "method": "manual",
+      "case": "case01.log",
+      "required": 7,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        25,
+        38
+      ]
+    },
+    {
+      "participant": "P3",
+      "method": "manual",
+      "case": "case02.log",
+      "required": 8,
+      "covered": 3,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10,
+        19,
+        20,
+        37,
+        42
+      ]
+    },
+    {
+      "participant": "P3",
+      "method": "manual",
+      "case": "case03.log",
+      "required": 5,
+      "covered": 5,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P3",
+      "method": "manual",
+      "case": "case04.log",
+      "required": 7,
+      "covered": 5,
+      "full_frozen_list": false,
+      "missing_lines": [
+        12,
+        13
+      ]
+    },
+    {
+      "participant": "P3",
+      "method": "manual",
+      "case": "case05.log",
+      "required": 6,
+      "covered": 4,
+      "full_frozen_list": false,
+      "missing_lines": [
+        10,
+        21
+      ]
+    },
+    {
+      "participant": "P3",
+      "method": "manual",
+      "case": "case06.log",
+      "required": 6,
+      "covered": 4,
+      "full_frozen_list": false,
+      "missing_lines": [
+        15,
+        16
+      ]
+    },
+    {
+      "participant": "P3",
+      "method": "tool",
+      "case": "case07.log",
+      "required": 8,
+      "covered": 8,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P3",
+      "method": "tool",
+      "case": "case08.log",
+      "required": 6,
+      "covered": 6,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P3",
+      "method": "tool",
+      "case": "case09.log",
+      "required": 7,
+      "covered": 7,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P3",
+      "method": "tool",
+      "case": "case10.log",
+      "required": 7,
+      "covered": 7,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P3",
+      "method": "tool",
+      "case": "case11.log",
+      "required": 6,
+      "covered": 6,
+      "full_frozen_list": true,
+      "missing_lines": []
+    },
+    {
+      "participant": "P3",
+      "method": "tool",
+      "case": "case12.log",
+      "required": 4,
+      "covered": 4,
+      "full_frozen_list": true,
+      "missing_lines": []
+    }
+  ],
+  "input_hashes": {
+    "/private/tmp/fit2109-private-holdout/trial_records_raw.md": "0f9df987b7100d450f989add931ad599e405ee7cdd570e826120e63acfc3aabe",
+    "/private/tmp/fit2109-private-holdout/trial_scoring_and_comparison.csv": "182f37a87b54c2ebc07a006bc93454a6aae83488191248d83597a381400a26d9",
+    "/private/tmp/fit2109-private-holdout/trial_scoring_and_comparison.md": "cc3a830cf0b82aebb6f27a74544ae93aefb8c40e073ad2de4032caccd499792f"
+  },
+  "pooled_time_difference_seconds": 15.666666666666664,
+  "pooled_time_reduction_percent": 24.58587619877942,
+  "participant_confirmation": {
+    "reported_by": "Tai Chen",
+    "participants": "Three external classmates, unfamiliar with cases and answers before trials",
+    "timing": "Actual timing; commands run live after timer started",
+    "responses": "Original participant answers retained",
+    "four_part_rubric": "Confirmed defined before trials"
+  },
+  "interpretation": {
+    "method": "Descriptive small user study: three participants, 36 repeated task responses, method orders split 2:1",
+    "tool_version": "0bcd6a48c025b56c599051b8e207643f5ab5142f",
+    "post_fix_tool_results": "Development retest on disclosed first-run inputs, not an independent held-out result",
+    "evidence_metrics": "Predefined four-part coverage and frozen required-line coverage are distinct; original data not modified",
+    "line_accuracy": "CSV flags are per-response grades, not counts of individual accurate cited lines; participant evidence includes paraphrases",
+    "causality": "No statistical significance or general time-saving guarantee inferred"
+  }
+}

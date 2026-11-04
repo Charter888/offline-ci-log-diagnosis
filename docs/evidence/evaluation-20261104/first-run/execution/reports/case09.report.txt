@@ -1,0 +1,10 @@
+Log: C:/Monash/FIT2109/heldout/inputs/case09.log
+Outcome: success
+Category: success
+Stage: test
+Command: python -m unittest -v tests/test_duration.py
+Evidence:
+L11: $ python -m unittest -v tests/test_duration.py
+L18: OK
+L23: Job succeeded
+Next check: No supported failure was observed in this completed job log.

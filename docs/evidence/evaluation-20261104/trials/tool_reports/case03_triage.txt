@@ -1,0 +1,14 @@
+Log: logs/case03.log
+Outcome: failed
+Category: dependency_installation
+Stage: install
+Command: python -m pip install --no-index -r requirements.txt
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L7: install
+L8: $ python -m pip install --no-index -r requirements.txt
+L9: ERROR: Could not find a version that satisfies the requirement markdown-it-py==3.0.0 (from versions: none)
+L10: ERROR: No matching distribution found for markdown-it-py==3.0.0
+L15: ERROR: Job failed: exit code 1
+Next check: Check the pip command, requested versions, package availability and index settings. For a build error, inspect the grouped build output and build requirements; the log alone does not establish the source-level cause.

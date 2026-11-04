@@ -1,0 +1,16 @@
+0001	LOG_ORIGIN=local_reproduction
+0002	Section markers are simulated; command output and exit status are captured from local execution.
+0003	section_start:1793810800:prepareprepare
+0004	Preparing JSON schema payload verifier
+0005	Python 3.9.6
+0006	section_end:1793810800:prepare
+0007	section_start:1793810801:installinstall
+0008	$ python -m pip install --no-index --find-links ./wheels jsonschema==4.23.0
+0009	Looking in links: ./wheels
+0010	ERROR: Could not find a version that satisfies the requirement jsonschema==4.23.0 (from versions: none)
+0011	ERROR: No matching distribution found for jsonschema==4.23.0
+0012	section_end:1793810801:install
+0013	section_start:1793810803:cleanupcleanup
+0014	Temporary workspace cleanup follows.
+0015	section_end:1793810803:cleanup
+0016	ERROR: Job failed: exit code 1
