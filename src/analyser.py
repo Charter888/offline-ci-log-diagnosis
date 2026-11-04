@@ -379,12 +379,13 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         limitations.append("A command failure summary has no matching diagnostic evidence in its operation.")
         evidence.extend(context.command_line for context in unmatched_summaries if context.command_line)
 
-    # Explicit zero exits confirm only their own command operation. Completion
-    # messages and section markers alone do not establish a command's success.
+    # Zero-exit text confirms only a simple command's own operation. A compound
+    # command can echo that text before another component fails.
     successful_exits = [
         context for context in contexts
         if context.line.kind == "line" and context.command_line is not None
         and re.fullmatch(r"Command exited with status 0\.?", context.line.text)
+        and not _has_shell_control(context.command or "")
         and not _is_echoed_literal(context)
     ]
     successful_operations = {context.operation for context in successful_exits} - (

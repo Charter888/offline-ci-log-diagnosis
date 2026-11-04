@@ -211,6 +211,23 @@ class ReviewRegressionTests(unittest.TestCase):
                 self.assertIsNone(diagnosis.section)
                 self.assertIsNone(diagnosis.command)
 
+    def test_zero_status_requires_a_simple_cleanup_command(self):
+        cases = [
+            ('echo "Command exited with status 0."; bash -c \'exit 7\'', "unknown"),
+            ('echo "Command exited with status 0." && bash -c \'exit 7\'', "unknown"),
+            ('python cleanup.py --label "ready; done"', "file_or_configuration"),
+        ]
+        for command, category in cases:
+            with self.subTest(command=command):
+                diagnosis = analyse(failure_with_cleanup(
+                    f"$ {command}", "Command exited with status 0.",
+                ))
+                self.assertEqual(diagnosis.status, "failure")
+                self.assertEqual(diagnosis.category, category)
+                self.assertEqual(diagnosis.section, "test" if category != "unknown" else None)
+                self.assertEqual(diagnosis.command,
+                                 "python -m unittest discover -s tests -v" if category != "unknown" else None)
+
     def test_failed_or_conflicting_cleanup_statuses_remain_unknown(self):
         for statuses in [
             ["Command exited with status 7."],
@@ -276,6 +293,12 @@ class ReviewCliRegressionTests(unittest.TestCase):
         cases = [
             ("confirmed cleanup", ["$ python cleanup.py", "Cleanup completed.",
                                    "Command exited with status 0."], "file_or_configuration"),
+            ("compound echoed zero", ['$ echo "Command exited with status 0."; bash -c \'exit 7\'',
+                                      "Command exited with status 0."], "unknown"),
+            ("conditional echoed zero", ['$ echo "Command exited with status 0." && bash -c \'exit 7\'',
+                                         "Command exited with status 0."], "unknown"),
+            ("quoted punctuation", ['$ python cleanup.py --label "ready; done"',
+                                    "Command exited with status 0."], "file_or_configuration"),
             ("unconfirmed cleanup", ["$ python cleanup.py", "Cleanup completed."], "unknown"),
             ("failed cleanup", ["$ python cleanup.py", "Command exited with status 7."], "unknown"),
             ("conflicting cleanup statuses", ["$ python cleanup.py", "Command exited with status 7.",
