@@ -379,17 +379,33 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
         limitations.append("A command failure summary has no matching diagnostic evidence in its operation.")
         evidence.extend(context.command_line for context in unmatched_summaries if context.command_line)
 
+    # Explicit zero exits confirm only their own command operation. Completion
+    # messages and section markers alone do not establish a command's success.
+    successful_exits = [
+        context for context in contexts
+        if context.line.kind == "line" and context.command_line is not None
+        and re.fullmatch(r"Command exited with status 0\.?", context.line.text)
+        and not _is_echoed_literal(context)
+    ]
+    successful_operations = {context.operation for context in successful_exits} - (
+        failure_operations | {context.operation for context in test_summaries + exit_details}
+    )
+
     # A new command can fail without its own traceback or exit-detail line.
-    # Do not use an earlier command's error to explain that later failure.
-    # Cleanup section markers alone are not commands and do not imply a failure.
+    # Keep an earlier diagnosis only when later commands are confirmed successful.
     later_commands = [
         context for context in contexts
         if context.line.kind == "line" and _COMMAND.match(context.line.text)
         and context.line.number > failures[0].context.line.number
     ] if len(failures) == 1 else []
-    if later_commands:
+    later_operations = {context.operation for context in later_commands}
+    unresolved_commands = [
+        context for context in later_commands if context.operation not in successful_operations
+    ]
+    evidence.extend(context.line for context in later_commands)
+    evidence.extend(context.line for context in successful_exits if context.operation in later_operations)
+    if unresolved_commands:
         limitations.append("A later command has no matching diagnostic evidence; the earlier error does not establish the final cause.")
-        evidence.extend(context.line for context in later_commands)
 
     status = "failure" if final_status_known and failure_lines and not success_lines else "unknown"
     category = "unknown"
@@ -420,7 +436,7 @@ def analyse(lines: list[LogLine]) -> Diagnosis:
     elif len(failures) == 1:
         # Retain context only when it belongs to the observed failure and the
         # section markers have not made it unreliable.
-        if not (unmatched_summaries or later_commands
+        if not (unmatched_summaries or unresolved_commands
                 or any("context is unreliable" in item for item in limitations)):
             section = failures[0].context.section
             command = failures[0].context.command
