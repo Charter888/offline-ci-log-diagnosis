@@ -8,10 +8,17 @@ bash scripts/test.sh
 bash scripts/demo.sh
 ```
 
-Expected result: the tests pass, and the demonstration prints six `PASS` results followed by `Scenario checks: 6/6 passed`.
-Nonzero exit codes from the fault cases are expected; the demonstration checks the exit codes and actual error output against the case definitions.
-These six checks verify fault reproduction, not the accuracy of a diagnosis tool.
-To inspect one generated log after the demonstration, run `bash scripts/triage.sh artifacts/logs/missing_input.log`.
+Expected result: the tests pass, and the demonstration runs all six scenarios and displays each diagnosis, including its evidence and next check. It then prints six `PASS` results and:
+
+```text
+Scenario checks: 6/6 passed.
+Diagnosis checks: 6/6 passed.
+```
+
+Nonzero job exit codes from fault cases are expected. The demo checks actual exits and error output, then compares each analyser report's `Outcome` and `Category` with the development expectations. It exits nonzero if a check fails or the analyser cannot produce a report.
+These are development checks, not independent held-out accuracy or measured benefits.
+Logs, job exit codes, diagnostic reports (`*.report.txt`) and `manifest.json` are saved under `artifacts/logs/`.
+To inspect one generated log again, run `bash scripts/triage.sh artifacts/logs/missing_input.log`.
 
 If Python 3.12 is not on your search path, select its executable when setting up the environment:
 
@@ -79,7 +86,7 @@ bash scripts/run_case.sh missing_input
 
 This command produces a real `FileNotFoundError` and exits with status `1`.
 Each run creates a temporary project copy and injects the fault into that copy, leaving the original application unchanged.
-The demonstration saves logs and exit codes under `artifacts/logs/`; `manifest.json` records expected and actual results.
+The demonstration saves logs, exit codes and analyser reports under `artifacts/logs/`; `manifest.json` records expected and actual reproduction and diagnosis results. Only the separate demo checker reads these expectations; the analyser receives the log path alone.
 
 | Case | Expected result | Origin |
 | --- | --- | --- |
