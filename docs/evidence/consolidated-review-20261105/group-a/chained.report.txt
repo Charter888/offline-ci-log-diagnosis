@@ -1,0 +1,22 @@
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/chained.log
+Outcome: failed
+Category: import_failure
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: section_start:1:test
+L2: $ python -m unittest discover -s tests -v
+L3: Traceback (most recent call last):
+L4:   File "report.py", line 19, in run
+L5:     run_operation()
+L6: ModuleNotFoundError: No module named 'inner_helper'
+L7: 
+L8: During handling of the above exception, another exception occurred:
+L9: 
+L10: Traceback (most recent call last):
+L11:   File "report.py", line 19, in run
+L12:     run_operation()
+L13: ImportError: application module could not be imported
+L14: FAILED (errors=1)
+L16: ERROR: Job failed: exit code 1
+Next check: Check the named module, project files, import path and the selected Python environment. Determine whether it is a local module or an external dependency before installing anything.

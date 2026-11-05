@@ -1,0 +1,15 @@
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/later-command.log
+Outcome: failed
+Category: unknown
+Stage: unknown
+Command: unknown
+Evidence:
+L1: $ python optional_check.py || true
+L2: Traceback (most recent call last):
+L3:   File "report.py", line 19, in run
+L4:     run_operation()
+L5: FileNotFoundError: optional.csv
+L6: $ python final_check.py
+L7: ERROR: Job failed: exit code 7
+Next check: Obtain the failing command echo and detailed command output, or rerun with tracing if needed. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: A later command has no matching diagnostic evidence; the earlier error does not establish the final cause.

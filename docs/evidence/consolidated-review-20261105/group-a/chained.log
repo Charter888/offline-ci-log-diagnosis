@@ -1,0 +1,16 @@
+section_start:1:test
+$ python -m unittest discover -s tests -v
+Traceback (most recent call last):
+  File "report.py", line 19, in run
+    run_operation()
+ModuleNotFoundError: No module named 'inner_helper'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "report.py", line 19, in run
+    run_operation()
+ImportError: application module could not be imported
+FAILED (errors=1)
+section_end:2:test
+ERROR: Job failed: exit code 1

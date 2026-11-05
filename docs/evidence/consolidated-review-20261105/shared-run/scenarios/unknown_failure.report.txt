@@ -1,0 +1,17 @@
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/unknown_failure.log
+Outcome: failed
+Category: unknown
+Stage: test
+Command: unknown
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L7: install
+L8: No external application dependencies are required.
+L10: test
+L11: Command exited with status 7 without diagnostic details.
+L13: cleanup
+L14: Temporary workspace cleanup follows.
+L16: ERROR: Job failed: exit code 7
+Next check: Obtain the failing command echo and detailed command output, or rerun with tracing if needed. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: The job failed, but its summary does not identify a supported cause.

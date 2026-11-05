@@ -1,8 +1,9 @@
-# First Analyser Acceptance Slice
+# Analyser Acceptance and Consolidated Member Review
 
 Contract for the shared Bash/Python analyser's `triage.sh` entry point. Tai owns
 expectations/tests, Ian Bash processing, and Jason Python classification.
-Named member reviews remain pending.
+Tai's six scoped checks and consolidated Group A are recorded in
+`real-observation.md`. B-E remain open for an actual non-owner reviewer.
 
 ## Interface
 
@@ -80,6 +81,108 @@ evidence-backed next checks. Jason reviews expected behaviour; Ian reviews the
 interface. Their reviews are not yet recorded. The earlier MVP user acceptance
 does not establish review of this integrated interface.
 
-The broader MVP regression suite is in `tests/test_analyser.py`; this slice
-checks only the interface behaviours above. Tai/Ian prepare the separate
-held-out logs and key privately, without AI access.
+The broader MVP regression suite is in `tests/test_analyser.py`; the original
+slice checks only the interface behaviours above. The independently prepared
+evaluation has now been archived separately. Replaying its disclosed inputs is
+a development check, not a new held-out run.
+
+## One consolidated review session
+
+Tai has [completed A](real-observation.md#consolidated-review--group-a--5-november-2026).
+One available peer (Ian or Jason) checks B-E. Tai's shared execution is preserved
+in [the evidence bundle](evidence/consolidated-review-20261105/shared-run/);
+the peer may inspect those outputs with the sources instead of repeating the
+run solely for a different name. Record actual inspection, reviewer and date;
+activity owners stay the same. These are post-integration checks.
+
+### Shared execution, once
+
+The recorded shared run is complete. If a rerun is needed, use a fresh output
+folder and follow README setup from the repository root:
+
+```bash
+mkdir -p artifacts/manual-review
+review_out=$(mktemp -d "$PWD/artifacts/manual-review/session.XXXXXX")
+git rev-parse HEAD > "$review_out/version.txt"
+git status --short > "$review_out/worktree.txt"
+bash scripts/setup.sh
+```
+
+Stop and investigate if setup fails. Use the new project environment for tests;
+do not keep forcing a bootstrap interpreter after setup.
+
+```bash
+TRIAGE_REQUIRE_ANALYSER=1 bash scripts/test.sh > "$review_out/tests.txt" 2>&1
+printf 'test_exit=%s\n' "$?" | tee "$review_out/test.exit"
+tail -n 4 "$review_out/tests.txt"
+bash scripts/demo.sh > "$review_out/demo.txt" 2>&1
+printf 'demo_exit=%s\n' "$?" | tee "$review_out/demo.exit"
+tail -n 3 "$review_out/demo.txt"
+```
+
+At application version `d87c3c5`, expect 94 tests with OK, test/demo exit 0,
+and both 6/6 demo summaries. Fresh scenario logs, reports and job exits are in
+`artifacts/logs/`. Expected scenario exits are not analyser execution failures.
+Passing commands alone do not complete the source/output checks below.
+
+### Five groups, no duplicate assignments
+
+| Group and reviewer | Inspect and decide |
+|---|---|
+| **A. Rule boundaries — Tai; owners Jason/Ian** | Compare `_contexts`/`_failures` in `src/analyser.py` with malformed-marker, truncated-log, chained-exception and assertion-diff fixtures in `tests/test_analyser.py`. Check Ian's `923d103`, `83f8900`, `02d86d7` against later-command/echo/cleanup regressions. Missing context must not borrow an earlier cause; complete chains stay one failure. Tai's `f007a48` belongs to D. His six recorded checks need not be repeated. |
+| **B. Scenario provenance — Ian or Jason; owner Tai** | Compare `scripts/run_case.sh` with fresh dependency_failure, missing_module and unknown_failure logs, `.exit` files and reports. Check offline pip, temporary-only module deletion, actual exit 7 versus the preprinted hint, and source-preservation assertions. Jason's earlier three-case verification remains recorded. |
+| **C. Tests/demo — the same peer; owner Tai** | Inspect `tests/test_triage_acceptance.py` and the three `DemoTests` in `tests/test_scenario.py`. An always-success fake returning 0 must fail diagnosis validation; analyser exit 2 must propagate and remove a stale manifest. Read the assertions and confirm test mutations affect temporary copies. |
+| **D. Fixes — the same peer; owner Tai** | Read `git show f007a48`, `git show dee8616`, `git show 0bcd6a4` and their regressions. Compare preserved reports with the reviewed key: LF references/required evidence, case06 timeout, case10 unavailable symbol and case12 sparse exit 137. Advice must not invent a cause, installation need or OOM. |
+| **E. Interpretation — the same peer; owner Tai** | Follow the [evaluation index](evidence/evaluation-20261104/README.md). Recalculate numbers below; inspect first-run errors, case06/10/12 advice, P2 case12, P3 case06 and evidence-completeness grading against original reports/responses. Record inspected rows and distinguish numeric from semantic checks. Compare the [server record](evidence/unit-server-20261105/README.md) with both attempts, wrapper correction and candidate identity. |
+
+For E's numeric check, use the project Python below; on Windows/Git Bash replace
+`.venv/bin/python` with `.venv/Scripts/python.exe`. This recalculates supplied
+CSV numbers, not semantic correctness or the truth of participant timing.
+
+```bash
+.venv/bin/python - <<'PY'
+import csv, statistics
+from pathlib import Path
+root = Path('docs/evidence/evaluation-20261104')
+with (root / 'first-run/scoring.csv').open(encoding='utf-8', newline='') as f:
+    first = list(csv.DictReader(f))
+print('First run: full lists, next checks, covered/required lines:',
+      sum(int(r['evidence_ok']) for r in first), sum(int(r['next_check_ok']) for r in first),
+      sum(int(r['covered_count']) for r in first), sum(int(r['required_count']) for r in first))
+with (root / 'trials/scoring.csv').open(encoding='utf-8', newline='') as f:
+    trials = list(csv.DictReader(f))
+means = {}
+for method in ('manual', 'tool'):
+    group = [r for r in trials if r['method'] == method]
+    means[method] = statistics.mean(float(r['time_sec']) for r in group)
+    print(method, 'n/mean/complete:', len(group), round(means[method], 2),
+          sum(int(r['evidence_full_4parts']) for r in group))
+print('Observed reduction %:', round(100 * (1 - means['tool'] / means['manual']), 2))
+PY
+```
+
+Expect original **0/12** full lists, **9/12** next checks, **54/77** required
+lines; manual/tool **18** responses each, means **63.72s/48.06s**, four-part
+completeness **8/18 / 17/18**, reduction **24.59%**. The later **77/77** retest
+and secondary full-line measure **2/18 / 16/18** remain separate. Three people
+are not 36 independent subjects; original errors stay preserved after fixes.
+
+### Record one result per reviewed group
+
+Send findings together or add them to `real-observation.md`; no new report is
+needed. Use this compact template for A and for each of B-E actually checked:
+
+```text
+Date / code commit / relevant working-copy changes:
+Reviewer / group / activity owner:
+Commands, source sections and case/participant IDs actually inspected:
+Observed results and findings (including any discrepancy):
+Decision: Accepted / Modified / Rejected, with its specific scope:
+Remaining limitations or unchecked outputs:
+Evidence files:
+```
+
+Archive the actual terminal/source evidence when recording the decision. Update
+only the corresponding existing AI activity and member task; unreviewed groups
+remain open. If a check finds a defect, preserve its failing result, make the
+smallest justified fix and label any rerun separately. No review is pre-signed.

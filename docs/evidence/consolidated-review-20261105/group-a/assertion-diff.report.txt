@@ -1,0 +1,17 @@
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/assertion-diff.log
+Outcome: failed
+Category: test_assertion
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: section_start:1:test
+L2: $ python -m unittest discover -s tests -v
+L3: Traceback (most recent call last):
+L4:   File "report.py", line 19, in run
+L5:     run_operation()
+L6: AssertionError: {'total': '13.00'} != {'total': '99.00'}
+L7: - {'total': '13.00'}
+L8: + {'total': '99.00'}
+L9: FAILED (failures=1)
+L11: ERROR: Job failed: exit code 1
+Next check: Inspect the failing assertion and compare its actual and expected values with the input data and specification. Verify both application behaviour and the test expectation before deciding which needs changing.
