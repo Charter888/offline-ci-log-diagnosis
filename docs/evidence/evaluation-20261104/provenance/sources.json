@@ -36,7 +36,7 @@
     },
     {
       "archive_entry": "run1_scoring_owner_reviewed.xlsx",
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/run1_scoring.xlsx",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/run1_scoring.xlsx",
       "sha256": "f72b35181a4a7773667de281e6c64c3013e5757bc0412ce94802a1452811010b"
     },
     {
@@ -47,131 +47,131 @@
   ],
   "source_tree_files": [
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case01.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case01.report.txt",
       "sha256": "dd85112913bc67bf80b2aeed08de0874ea3d1cbce5679374475a5f2bab849007"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case02.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case02.report.txt",
       "sha256": "7b3e0b38244da0affab05a046e9f30d698890d5b3b137e24201e5e92bb91e676"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case03.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case03.report.txt",
       "sha256": "8bafc19341a2c43c7fff9dec7643d40b39e16589aa93dac0cbcc552f20c95423"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case04.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case04.report.txt",
       "sha256": "f5b93b32aeb60cb7bc995ffbe943d549d108548b9b20cc7831453b47cc98da5a"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case05.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case05.report.txt",
       "sha256": "c57d415d6f3960a94fffc66b90707bde574ddbebe62b9f81ee8605e19b5674ae"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case06.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case06.report.txt",
       "sha256": "942054d385c11a94dc0817082f3ef63b95936f6e7249293d31cc1f0b0b51e410"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case07.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case07.report.txt",
       "sha256": "bd53d14352c9d6b5d1f8e82cd695ce4f13b7780d0a373f82122f5b314a44c9eb"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case08.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case08.report.txt",
       "sha256": "14744ccb317c530bf7a1572794e79ea4de4acc49aec6f3168b0c85eb45c87f15"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case09.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case09.report.txt",
       "sha256": "65c59233e18db28b080be61bc6ca9ddc9a5a2fe701818b29cdf1af1b07ce061f"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case10.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case10.report.txt",
       "sha256": "dc39e9c0e5edf18d0948a56b3fd2b5b32b0e7fde23028d6c155a823a8c735abc"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case11.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case11.report.txt",
       "sha256": "c0f27a2c1395c47e84e9283aef20a7906c3de6876f5abd6030547a6f80f2a8fa"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case12.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case12.report.txt",
       "sha256": "782096934121c527514b6ca84ae34474cea725f96f4914ff2f03231561c9cee3"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/demo.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/demo.txt",
       "sha256": "118d4dfc2261608dfa603a0a7049870b1b4de05bc47c04f4c06be7e3e33c0f82"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/development-tests.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/development-tests.txt",
       "sha256": "697d443afcdb77ee7d72b6ea120c0ce6ea6416415a4f28e1e7019ab3fc09c105"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/implementation.patch",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/implementation.patch",
       "sha256": "d981b3b4a200c865030e039fcfd47806fc39e5cd97814e9b36b3d5c5f7c6b2b7"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/summary.json",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/summary.json",
       "sha256": "5d066387e9b0d450e0febcf8e0df380f8bba549dfe238f68e04c11eb8ddf709f"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case01.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case01.report.txt",
       "sha256": "dd85112913bc67bf80b2aeed08de0874ea3d1cbce5679374475a5f2bab849007"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case02.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case02.report.txt",
       "sha256": "7b3e0b38244da0affab05a046e9f30d698890d5b3b137e24201e5e92bb91e676"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case03.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case03.report.txt",
       "sha256": "8bafc19341a2c43c7fff9dec7643d40b39e16589aa93dac0cbcc552f20c95423"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case04.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case04.report.txt",
       "sha256": "f5b93b32aeb60cb7bc995ffbe943d549d108548b9b20cc7831453b47cc98da5a"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case05.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case05.report.txt",
       "sha256": "c57d415d6f3960a94fffc66b90707bde574ddbebe62b9f81ee8605e19b5674ae"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case06.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case06.report.txt",
       "sha256": "bb9afe1d8a30b3c30952fc646d568faa34f83f013ef964391c0109d386dbc9cf"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case07.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case07.report.txt",
       "sha256": "bd53d14352c9d6b5d1f8e82cd695ce4f13b7780d0a373f82122f5b314a44c9eb"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case08.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case08.report.txt",
       "sha256": "14744ccb317c530bf7a1572794e79ea4de4acc49aec6f3168b0c85eb45c87f15"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case09.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case09.report.txt",
       "sha256": "65c59233e18db28b080be61bc6ca9ddc9a5a2fe701818b29cdf1af1b07ce061f"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case10.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case10.report.txt",
       "sha256": "a2a9cfe964dd71845a40abd9c442653666708a5de7a801a97958511bc855fa08"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case11.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case11.report.txt",
       "sha256": "c0f27a2c1395c47e84e9283aef20a7906c3de6876f5abd6030547a6f80f2a8fa"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case12.report.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/case12.report.txt",
       "sha256": "487e35908db219b334b3509847e72d14815462e09666b3e448893b49a8f27e9c"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/demo.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/demo.txt",
       "sha256": "69c6af7582ef53a9732e36f7ae80d055dbe3d33792ab1f077b59bd3dbffffcc7"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/development-tests.txt",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/development-tests.txt",
       "sha256": "f5ed8785d42f72d92ccbea07ad943400658d254e0c71fedd896889b5f6184563"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/implementation.patch",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/implementation.patch",
       "sha256": "f47b9d2a6c66aea7d85270dfcf4338091dfd80f9ce0110a02991321e1c26acd3"
     },
     {
-      "source_path": "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/summary.json",
+      "source_path": "/Users/local-user/Documents/FIT2109 Group/output/evaluation-run1/next-check-retest/summary.json",
       "sha256": "3bf5b19796c6c64fa345f0dcf3191395bb294264697c5fb8d7d4e73be7d8391e"
     },
     {

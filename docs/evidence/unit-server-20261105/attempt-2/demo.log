@@ -1,6 +1,6 @@
 
 === healthy ===
-Log: /srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/healthy.log
+Log: /srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/healthy.log
 Outcome: success
 Category: success
 Stage: test
@@ -17,7 +17,7 @@ L23: Job succeeded
 Next check: No supported failure was observed in this completed job log.
 
 === dependency_failure ===
-Log: /srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/dependency_failure.log
+Log: /srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/dependency_failure.log
 Outcome: failed
 Category: dependency_installation
 Stage: install
@@ -33,7 +33,7 @@ L15: ERROR: Job failed: exit code 1
 Next check: Check the pip command, requested versions, package availability and index settings. For a build error, inspect the grouped build output and build requirements; the log alone does not establish the source-level cause.
 
 === missing_module ===
-Log: /srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/missing_module.log
+Log: /srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/missing_module.log
 Outcome: failed
 Category: import_failure
 Stage: test
@@ -52,9 +52,9 @@ L21:     module = self._get_module_from_name(name)
 L22:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 L23:   File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
 L24:     __import__(name)
-L25:   File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.y7JpQG/tests/test_report.py", line 6, in <module>
+L25:   File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.y7JpQG/tests/test_report.py", line 6, in <module>
 L26:     from report import summarise
-L27:   File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.y7JpQG/report.py", line 9, in <module>
+L27:   File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.y7JpQG/report.py", line 9, in <module>
 L28:     from report_format import format_amount
 L29: ModuleNotFoundError: No module named 'report_format'
 L30: 
@@ -65,7 +65,7 @@ L40: ERROR: Job failed: exit code 1
 Next check: Check the named module, project files, import path and the selected Python environment. Determine whether it is a local module or an external dependency before installing anything.
 
 === missing_input ===
-Log: /srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/missing_input.log
+Log: /srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/missing_input.log
 Outcome: failed
 Category: file_or_configuration
 Stage: test
@@ -78,16 +78,16 @@ L12: $ python -m unittest discover -s tests -v
 L13: test_totals (test_report.ReportTests.test_totals) ... ERROR
 L16: ERROR: test_totals (test_report.ReportTests.test_totals)
 L18: Traceback (most recent call last):
-L19:   File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.kuGdrb/tests/test_report.py", line 11, in test_totals
+L19:   File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.kuGdrb/tests/test_report.py", line 11, in test_totals
 L20:     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
 L21:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L22:   File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.kuGdrb/report.py", line 19, in summarise
+L22:   File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.kuGdrb/report.py", line 19, in summarise
 L23:     with input_path.open(encoding="utf-8", newline="") as stream:
 L24:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 L25:   File "/usr/lib/python3.12/pathlib.py", line 1015, in open
 L26:     return io.open(self, mode, buffering, encoding, errors, newline)
 L27:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L28: FileNotFoundError: [Errno 2] No such file or directory: '/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.kuGdrb/data/items.csv'
+L28: FileNotFoundError: [Errno 2] No such file or directory: '/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.kuGdrb/data/items.csv'
 L29: 
 L31: Ran 1 test in 0.001s
 L33: FAILED (errors=1)
@@ -95,7 +95,7 @@ L38: ERROR: Job failed: exit code 1
 Next check: Check the reported path, configuration, working directory and file preparation steps. Verify why the file is unavailable; a missing-file message alone does not explain its absence.
 
 === test_failure ===
-Log: /srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/test_failure.log
+Log: /srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/test_failure.log
 Outcome: failed
 Category: test_assertion
 Stage: test
@@ -108,7 +108,7 @@ L12: $ python -m unittest discover -s tests -v
 L13: test_totals (test_report.ReportTests.test_totals) ... FAIL
 L16: FAIL: test_totals (test_report.ReportTests.test_totals)
 L18: Traceback (most recent call last):
-L19:   File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.jDa4g6/tests/test_report.py", line 12, in test_totals
+L19:   File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/work/case.jDa4g6/tests/test_report.py", line 12, in test_totals
 L20:     self.assertEqual(result, {"rows": 3, "items": 6, "total": "99.00"})
 L21: AssertionError: {'rows': 3, 'items': 6, 'total': '13.00'} != {'rows': 3, 'items': 6, 'total': '99.00'}
 L22: - {'items': 6, 'rows': 3, 'total': '13.00'}
@@ -124,7 +124,7 @@ L37: ERROR: Job failed: exit code 1
 Next check: Inspect the failing assertion and compare its actual and expected values with the input data and specification. Verify both application behaviour and the test expectation before deciding which needs changing.
 
 === unknown_failure ===
-Log: /srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/unknown_failure.log
+Log: /srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.BvWHyh/project/artifacts/logs/unknown_failure.log
 Outcome: failed
 Category: unknown
 Stage: test

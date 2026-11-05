@@ -1,4 +1,4 @@
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/healthy.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/healthy.log
 Outcome: success
 Category: success
 Stage: test

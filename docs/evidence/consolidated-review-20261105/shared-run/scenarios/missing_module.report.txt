@@ -1,4 +1,4 @@
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_module.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_module.log
 Outcome: failed
 Category: import_failure
 Stage: test
@@ -12,14 +12,14 @@ L13: test_report (unittest.loader._FailedTest.test_report) ... ERROR
 L16: ERROR: test_report (unittest.loader._FailedTest.test_report)
 L18: ImportError: Failed to import test module: test_report
 L19: Traceback (most recent call last):
-L20:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+L20:   File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
 L21:     module = self._get_module_from_name(name)
 L22:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L23:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+L23:   File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
 L24:     __import__(name)
-L25:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/tests/test_report.py", line 6, in <module>
+L25:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/tests/test_report.py", line 6, in <module>
 L26:     from report import summarise
-L27:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/report.py", line 9, in <module>
+L27:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/report.py", line 9, in <module>
 L28:     from report_format import format_amount
 L29: ModuleNotFoundError: No module named 'report_format'
 L30: 

@@ -16,16 +16,16 @@
 0016 ERROR: test_totals (test_report.ReportTests.test_totals)
 0017 ----------------------------------------------------------------------
 0018 Traceback (most recent call last):
-0019   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/tests/test_report.py", line 11, in test_totals
+0019   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/tests/test_report.py", line 11, in test_totals
 0020     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
 0021              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-0022   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/report.py", line 19, in summarise
+0022   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/report.py", line 19, in summarise
 0023     with input_path.open(encoding="utf-8", newline="") as stream:
 0024          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-0025   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+0025   File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
 0026     return io.open(self, mode, buffering, encoding, errors, newline)
 0027            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-0028 FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/data/items.csv'
+0028 FileNotFoundError: [Errno 2] No such file or directory: '/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.ASzOuG/data/items.csv'
 0029 
 0030 ----------------------------------------------------------------------
 0031 Ran 1 test in 0.001s

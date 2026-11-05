@@ -1,4 +1,4 @@
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/dependency_failure.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/dependency_failure.log
 Outcome: failed
 Category: dependency_installation
 Stage: install

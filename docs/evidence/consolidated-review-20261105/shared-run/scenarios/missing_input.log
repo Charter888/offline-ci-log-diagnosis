@@ -16,16 +16,16 @@ test_totals (test_report.ReportTests.test_totals) ... ERROR
 ERROR: test_totals (test_report.ReportTests.test_totals)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/tests/test_report.py", line 11, in test_totals
+  File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/tests/test_report.py", line 11, in test_totals
     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/report.py", line 19, in summarise
+  File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/report.py", line 19, in summarise
     with input_path.open(encoding="utf-8", newline="") as stream:
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+  File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
     return io.open(self, mode, buffering, encoding, errors, newline)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/data/items.csv'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/data/items.csv'
 
 ----------------------------------------------------------------------
 Ran 1 test in 0.000s

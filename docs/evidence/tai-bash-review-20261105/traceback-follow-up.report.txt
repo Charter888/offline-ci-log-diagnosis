@@ -1,4 +1,4 @@
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/traceback follow-up.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/traceback follow-up.log
 Outcome: failed
 Category: file_or_configuration
 Stage: test
@@ -11,16 +11,16 @@ L12: $ python -m unittest discover -s tests -v
 L13: test_totals (test_report.ReportTests.test_totals) ... ERROR
 L16: ERROR: test_totals (test_report.ReportTests.test_totals)
 L18: Traceback (most recent call last):
-L19:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/tests/test_report.py", line 11, in test_totals
+L19:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/tests/test_report.py", line 11, in test_totals
 L20:     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
 L21:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L22:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/report.py", line 19, in summarise
+L22:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/report.py", line 19, in summarise
 L23:     with input_path.open(encoding="utf-8", newline="") as stream:
 L24:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L25:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+L25:   File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
 L26:     return io.open(self, mode, buffering, encoding, errors, newline)
 L27:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
+L28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
 L29: Report generation skipped.
 L30: 
 L32: Ran 1 test in 0.000s

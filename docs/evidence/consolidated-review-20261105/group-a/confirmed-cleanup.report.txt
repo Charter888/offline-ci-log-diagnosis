@@ -1,4 +1,4 @@
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/confirmed-cleanup.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/confirmed-cleanup.log
 Outcome: failed
 Category: file_or_configuration
 Stage: test

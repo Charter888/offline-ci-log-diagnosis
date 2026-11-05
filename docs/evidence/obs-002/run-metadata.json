@@ -18,7 +18,7 @@
         "bash",
         "scripts/setup.sh"
       ],
-      "TRIAGE_PYTHON": "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "TRIAGE_PYTHON": "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
       "output_file": "setup.log",
       "started_at": "2026-10-16T13:31:03+08:00",
       "finished_at": "2026-10-16T13:31:04+08:00",
@@ -30,7 +30,7 @@
         ".venv/bin/python",
         "scenario/csv-report/report.py"
       ],
-      "TRIAGE_PYTHON": "/Users/charter80/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
+      "TRIAGE_PYTHON": "/Users/local-user/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
       "output_file": "normal-before.log",
       "started_at": "2026-10-16T13:31:04+08:00",
       "finished_at": "2026-10-16T13:31:04+08:00",
@@ -42,7 +42,7 @@
         "bash",
         "scripts/test.sh"
       ],
-      "TRIAGE_PYTHON": "/Users/charter80/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
+      "TRIAGE_PYTHON": "/Users/local-user/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
       "output_file": "tests.log",
       "started_at": "2026-10-16T13:31:04+08:00",
       "finished_at": "2026-10-16T13:31:05+08:00",
@@ -54,7 +54,7 @@
         "bash",
         "scripts/demo.sh"
       ],
-      "TRIAGE_PYTHON": "/Users/charter80/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
+      "TRIAGE_PYTHON": "/Users/local-user/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
       "output_file": "demo.log",
       "started_at": "2026-10-16T13:31:05+08:00",
       "finished_at": "2026-10-16T13:31:06+08:00",
@@ -66,7 +66,7 @@
         ".venv/bin/python",
         "scenario/csv-report/report.py"
       ],
-      "TRIAGE_PYTHON": "/Users/charter80/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
+      "TRIAGE_PYTHON": "/Users/local-user/Documents/FIT2109 Group/Assignment code/.venv/bin/python",
       "output_file": "normal-after.log",
       "started_at": "2026-10-16T13:31:06+08:00",
       "finished_at": "2026-10-16T13:31:06+08:00",

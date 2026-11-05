@@ -98,7 +98,7 @@ test_unknown_failure_without_recognised_stage_evidence_stays_conservative (test_
 FAIL: test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero (test_scenario.DemoTests.test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 153, in test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero
+  File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 153, in test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero
     self.assertIn("Scenario checks: 6/6 passed", process.stdout)
 AssertionError: 'Scenario checks: 6/6 passed' not found in '\n=== healthy ===\nOutcome: success\nCategory: success\n\n=== dependency_failure ===\nOutcome: success\nCategory: success\n\n=== missing_module ===\nOutcome: success\nCategory: success\n\n=== missing_input ===\nOutcome: success\nCategory: success\n\n=== test_failure ===\nOutcome: success\nCategory: success\n\n=== unknown_failure ===\nOutcome: success\nCategory: success\nPASS healthy: exit=0, evidence=True, outcome=success (expected success), category=success (expected success)\nFAIL dependency_failure: exit=1, evidence=False, outcome=success (expected failed), category=success (expected dependency_installation)\nFAIL missing_module: exit=1, evidence=True, outcome=success (expected failed), category=success (expected import_failure)\nFAIL missing_input: exit=1, evidence=True, outcome=success (expected failed), category=success (expected file_or_configuration)\nFAIL test_failure: exit=1, evidence=True, outcome=success (expected failed), category=success (expected test_assertion)\nFAIL unknown_failure: exit=7, evidence=True, outcome=success (expected failed), category=success (expected unknown)\nScenario checks: 5/6 passed.\nDiagnosis checks: 1/6 passed.\nThese are development checks, not held-out accuracy or benefit measurements.\n'
 
@@ -106,7 +106,7 @@ AssertionError: 'Scenario checks: 6/6 passed' not found in '\n=== healthy ===\nO
 FAIL: test_demo_runs_real_diagnoses_from_outside_project_with_spaces (test_scenario.DemoTests.test_demo_runs_real_diagnoses_from_outside_project_with_spaces)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 128, in test_demo_runs_real_diagnoses_from_outside_project_with_spaces
+  File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 128, in test_demo_runs_real_diagnoses_from_outside_project_with_spaces
     self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
 AssertionError: 1 != 0 : 
 === healthy ===
@@ -268,7 +268,7 @@ These are development checks, not held-out accuracy or benefit measurements.
 FAIL: test_reproductions_match_expected_failures (test_scenario.ScenarioTests.test_reproductions_match_expected_failures) (case='dependency_failure')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 45, in test_reproductions_match_expected_failures
+  File "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 45, in test_reproductions_match_expected_failures
     self.assertRegex(output, case["evidence_pattern"])
 AssertionError: Regex didn't match: 'No matching distribution found' not found in 'LOG_ORIGIN=local_reproduction\nSection markers are simulated; command output and exit status are captured from local execution.\n\x1b[0Ksection_start:1793839103:prepare\n\x1b[0Kprepare\nPreparing CSV report project\nPython 3.12.3\n\x1b[0Ksection_end:1793839103:prepare\n\x1b[0K\n\x1b[0Ksection_start:1793839103:install\n\x1b[0Kinstall\n$ python -m pip install --no-index fit2109-intentionally-missing-demo-package==0.0.0\n\x1b[0Ksection_end:1793839103:install\n\x1b[0K\n\x1b[0Ksection_start:1793839103:cleanup\n\x1b[0Kcleanup\nTemporary workspace cleanup follows.\n\x1b[0Ksection_end:1793839103:cleanup\n\x1b[0K\nERROR: Job failed: exit code 1\n/usr/bin/python3.12: No module named pip\n'
 

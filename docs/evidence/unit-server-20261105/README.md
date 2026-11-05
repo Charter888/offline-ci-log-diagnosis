@@ -12,9 +12,9 @@ as its sole working-copy overlay. The exact README used is preserved in
 - Attempt 1: setup exited 0; test exited 1 with three failures among 94 tests;
   demo was not run because the wrapper stopped at the failed test step.
 - All 222 packaged source files remained unchanged after the run.
-- The exact downloaded result ZIP is `attempt-1.zip` (SHA-256
-  `4113607b33349edefa43af7c3b1b78fe14f2743317956aafed4d8b4cbbfa50b0`).
-  Its original eight files are also extracted under `attempt-1/` for inspection.
+- The original downloaded result for attempt 1 had SHA-256
+  `4113607b33349edefa43af7c3b1b78fe14f2743317956aafed4d8b4cbbfa50b0`.
+  `attempt-1.zip` and `attempt-1/` preserve its eight files with personal account names in paths replaced.
 
 All three failures trace to `/usr/bin/python3.12: No module named pip` during the
 dependency-failure scenario. Setup had created a project virtual environment
@@ -34,7 +34,7 @@ interpreter paths. The application archive and all 94 tests are unchanged.
 A local macOS Python 3.12.14 virtual environment created with `--without-pip`
 reproduced the same three failures with wrapper v1. Wrapper v2 then passed all
 94 tests and both 6/6 demo checks from a fresh extraction of the same ZIP. The
-raw local regression result archives are in `local-regression/`. These are
+local regression result archives with account names masked are in `local-regression/`. These are
 local checks of the wrapper correction, not unit-server success evidence.
 
 ## Successful fresh-extraction run
@@ -55,10 +55,10 @@ project's `.venv/bin/python`. Captured metadata identifies Linux and Python
 3.12.3. The downloaded wrapper matches the locally corrected v2 file byte for
 byte. No global server package installation or application-code change was made.
 
-The exact successful archive is `attempt-2.zip`, SHA-256
+The original successful result ZIP had SHA-256
 `3f4cd0fdc57db9554ff7719824679d4cc691043087a5f806950a8eaf05030c41`.
-Its original nine files are extracted under `attempt-2/`. Attempt 1 remains
-unchanged. `SHA256SUMS.txt` covers the local evidence collection.
+`attempt-2.zip` and `attempt-2/` preserve its nine files with personal account
+names in paths replaced. `SHA256SUMS.txt` covers the copies distributed here.
 
 ## Scope
 

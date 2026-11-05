@@ -1,4 +1,4 @@
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/test_failure.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/test_failure.log
 Outcome: failed
 Category: test_assertion
 Stage: test
@@ -11,7 +11,7 @@ L12: $ python -m unittest discover -s tests -v
 L13: test_totals (test_report.ReportTests.test_totals) ... FAIL
 L16: FAIL: test_totals (test_report.ReportTests.test_totals)
 L18: Traceback (most recent call last):
-L19:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.EOy9mg/tests/test_report.py", line 12, in test_totals
+L19:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.EOy9mg/tests/test_report.py", line 12, in test_totals
 L20:     self.assertEqual(result, {"rows": 3, "items": 6, "total": "99.00"})
 L21: AssertionError: {'rows': 3, 'items': 6, 'total': '13.00'} != {'rows': 3, 'items': 6, 'total': '99.00'}
 L22: - {'items': 6, 'rows': 3, 'total': '13.00'}

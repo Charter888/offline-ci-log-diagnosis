@@ -1,6 +1,6 @@
 
 === healthy ===
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/healthy.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/healthy.log
 Outcome: success
 Category: success
 Stage: test
@@ -17,7 +17,7 @@ L23: Job succeeded
 Next check: No supported failure was observed in this completed job log.
 
 === dependency_failure ===
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/dependency_failure.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/dependency_failure.log
 Outcome: failed
 Category: dependency_installation
 Stage: install
@@ -33,7 +33,7 @@ L15: ERROR: Job failed: exit code 1
 Next check: Check the pip command, requested versions, package availability and index settings. For a build error, inspect the grouped build output and build requirements; the log alone does not establish the source-level cause.
 
 === missing_module ===
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_module.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_module.log
 Outcome: failed
 Category: import_failure
 Stage: test
@@ -47,14 +47,14 @@ L13: test_report (unittest.loader._FailedTest.test_report) ... ERROR
 L16: ERROR: test_report (unittest.loader._FailedTest.test_report)
 L18: ImportError: Failed to import test module: test_report
 L19: Traceback (most recent call last):
-L20:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+L20:   File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
 L21:     module = self._get_module_from_name(name)
 L22:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L23:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+L23:   File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
 L24:     __import__(name)
-L25:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/tests/test_report.py", line 6, in <module>
+L25:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/tests/test_report.py", line 6, in <module>
 L26:     from report import summarise
-L27:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/report.py", line 9, in <module>
+L27:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.q8pFmk/report.py", line 9, in <module>
 L28:     from report_format import format_amount
 L29: ModuleNotFoundError: No module named 'report_format'
 L30: 
@@ -65,7 +65,7 @@ L40: ERROR: Job failed: exit code 1
 Next check: Check the named module, project files, import path and the selected Python environment. Determine whether it is a local module or an external dependency before installing anything.
 
 === missing_input ===
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_input.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/missing_input.log
 Outcome: failed
 Category: file_or_configuration
 Stage: test
@@ -78,16 +78,16 @@ L12: $ python -m unittest discover -s tests -v
 L13: test_totals (test_report.ReportTests.test_totals) ... ERROR
 L16: ERROR: test_totals (test_report.ReportTests.test_totals)
 L18: Traceback (most recent call last):
-L19:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/tests/test_report.py", line 11, in test_totals
+L19:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/tests/test_report.py", line 11, in test_totals
 L20:     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
 L21:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L22:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/report.py", line 19, in summarise
+L22:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/report.py", line 19, in summarise
 L23:     with input_path.open(encoding="utf-8", newline="") as stream:
 L24:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L25:   File "/Users/charter80/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+L25:   File "/Users/local-user/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
 L26:     return io.open(self, mode, buffering, encoding, errors, newline)
 L27:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-L28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/data/items.csv'
+L28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.MrMupU/data/items.csv'
 L29: 
 L31: Ran 1 test in 0.000s
 L33: FAILED (errors=1)
@@ -95,7 +95,7 @@ L38: ERROR: Job failed: exit code 1
 Next check: Check the reported path, configuration, working directory and file preparation steps. Verify why the file is unavailable; a missing-file message alone does not explain its absence.
 
 === test_failure ===
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/test_failure.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/test_failure.log
 Outcome: failed
 Category: test_assertion
 Stage: test
@@ -108,7 +108,7 @@ L12: $ python -m unittest discover -s tests -v
 L13: test_totals (test_report.ReportTests.test_totals) ... FAIL
 L16: FAIL: test_totals (test_report.ReportTests.test_totals)
 L18: Traceback (most recent call last):
-L19:   File "/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.EOy9mg/tests/test_report.py", line 12, in test_totals
+L19:   File "/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.EOy9mg/tests/test_report.py", line 12, in test_totals
 L20:     self.assertEqual(result, {"rows": 3, "items": 6, "total": "99.00"})
 L21: AssertionError: {'rows': 3, 'items': 6, 'total': '13.00'} != {'rows': 3, 'items': 6, 'total': '99.00'}
 L22: - {'items': 6, 'rows': 3, 'total': '13.00'}
@@ -124,7 +124,7 @@ L37: ERROR: Job failed: exit code 1
 Next check: Inspect the failing assertion and compare its actual and expected values with the input data and specification. Verify both application behaviour and the test expectation before deciding which needs changing.
 
 === unknown_failure ===
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/logs/unknown_failure.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/logs/unknown_failure.log
 Outcome: failed
 Category: unknown
 Stage: test

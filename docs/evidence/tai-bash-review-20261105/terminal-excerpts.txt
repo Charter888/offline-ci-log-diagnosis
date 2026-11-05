@@ -11,11 +11,11 @@ of checks passing. This is a development review, not a new held-out trial.
 Command: nl -ba docs/evidence/obs-002/raw/missing_input.log | sed -n '12p;18p;28p'
 12: $ python -m unittest discover -s tests -v
 18: Traceback (most recent call last):
-28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
+28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
 Command: bash scripts/normalise_log.sh docs/evidence/obs-002/raw/missing_input.log | sed -n '12p;18p;28p'
 12	line		$ python -m unittest discover -s tests -v
 18	line		Traceback (most recent call last):
-28	line		FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
+28	line		FileNotFoundError: [Errno 2] No such file or directory: '/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
 
 2. ANSI, CR and section formatting
 Input: formatting-input.log (AI-provided formatting test text, not job output).
@@ -38,7 +38,7 @@ triage exit: 0
 Full report: missing-input.report.txt
 Original pre-run hash file: original-input.sha256 (retains its original local path).
 shasum -a 256 -c "$review_dir/input.sha256" output:
-/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/missing input.log: OK
+/Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/missing input.log: OK
 The copied input is byte-identical to docs/evidence/obs-002/raw/missing_input.log.
 
 4. Invalid inputs
@@ -61,7 +61,7 @@ Input: unknown-without-hint.log, the existing OBS-002 unknown log with only
 Command: bash scripts/triage.sh "$review_dir/unknown without hint.log"
 The following report is transcribed from Tai's supplied terminal output;
 no separately saved report file was available for this check.
-Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/unknown without hint.log
+Log: /Users/local-user/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/unknown without hint.log
 Outcome: failed
 Category: unknown
 Stage: unknown

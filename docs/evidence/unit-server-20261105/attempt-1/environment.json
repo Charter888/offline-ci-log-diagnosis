@@ -5,7 +5,7 @@
   "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
   "python_executable": "/usr/bin/python3.12",
   "archive_sha256": "f57fe4442e5c847c93548e46d36b28e0903e3c9ac97cbdb6687f7883d1c6859b",
-  "working_directory": "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project",
+  "working_directory": "/srv/home/course-user/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project",
   "clean_extraction": true,
   "source": {
     "base_commit": "be34a7f8d5bc7405d60dab59d93096c1f5e7448e",

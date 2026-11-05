@@ -142,6 +142,14 @@ No course GitLab runner is provided. Run setup, tests and the demonstration loca
 Scenario logs capture real command output and exit statuses; only GitLab section formatting and final status text are simulated. Section markers follow the [documented GitLab format](https://docs.gitlab.com/ci/jobs/job_logs/#create-custom-collapsible-sections).
 `.gitlab-ci.yml` permits only UI-triggered pipelines; GitLab runner execution and compatibility testing are outside the project scope. Candidate clean-extraction verification on the unit server is recorded below.
 
+## Submission Archive
+
+Use `git archive --format=zip -o project.zip HEAD` from the intended submission
+commit. The export excludes `.mailmap`, which remains in GitLab for contributor
+attribution. Archived evidence replaces personal account names in home paths
+with placeholders. Log lines, results and exit statuses retain their original
+ordering and meaning. Evidence checksum lists cover the distributed copies.
+
 ## Clean-Extraction Verification on the Unit Server
 
 Use the non-Docker route: Bash and Python 3.12 in a fresh virtual environment. The project has no third-party Python dependencies; setup uses `requirements.txt` with package indexes disabled. No system packages, fixed ports or files from another checkout are required.
