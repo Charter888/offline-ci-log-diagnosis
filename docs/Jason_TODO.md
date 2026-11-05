@@ -16,11 +16,7 @@ The team's three-classmate comparison is complete, with actual timing and live
 tool execution. Current development verification is 94 tests and both 6/6 demo
 checks, including a [successful unit-server run by Tai](evidence/unit-server-20261105/README.md).
 Tai also verified the final submission ZIP from `6b531c6` on the unit server.
-Jason's own report and delivery checks are listed below.
 
 - [x] Complete [Jason's B–E review](real-observation.md#consolidated-review--groups-b-e--5-november-2026) on 5 November 2026. Accepted the checked scenarios, tests/demo, fixes, evaluation and server evidence within the recorded scope.
 
-## Remaining
-
-- [ ] Personally check the drafted report's implementation rationale and account of Jason's analyser integration, scenario verification and first-run role. Preserve the original run version and the documented replay method; a new batch run is not the original evaluation, and adding another runner is not required solely to complete this checklist.
-- [ ] Check final submission contents with the team, record the personal on-camera contribution for the <=5-minute video, and complete individual FeedbackFruits.
+- [x] Record the on-camera analyser contribution and live diagnosis for the team video.
