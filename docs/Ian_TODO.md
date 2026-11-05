@@ -1,26 +1,23 @@
 # Ian — Tasks
 
-Owner: research, Bash processing and aggregate evaluation analysis.
-Tick tasks after completing them; use the [acceptance contract](analyser-acceptance.md).
+Owner: research, Bash processing and aggregate evaluation analysis. Status
+reconciled on 5 November 2026 against merged `f3003c0` and preserved evidence.
+Use the [acceptance contract](analyser-acceptance.md). Check off personal reviews
+only after recording the actual findings and decision.
 
-## Now
+## Completed
 
-- [ ] Review the updated `scripts/demo.sh` and run the complete demo: expect 6/6 scenario and 6/6 diagnosis checks. Check Bash handling of expected nonzero case exits, analyser failures and stale manifests; record your own findings and review decision.
-- [ ] Review the merged CLI/report interface with Tai and Jason, including the Bash-to-Python handover format.
-- [ ] Review the implemented Bash input validation, LF numbering, ANSI/CR cleanup and section/command extraction.
-- [ ] Confirm input preservation, quoted paths, offline execution and input-error statuses through personal checks.
+- [x] Submit command-attribution and echoed-error fixes with regression coverage in MR !7 (`923d103`, `83f8900`, `02d86d7`), now merged. Tai's compound-command follow-up `f007a48` is a separate contribution.
+- [x] Independently verify all 12 evaluation answers on 4 November 2026. The [reviewed key](evidence/evaluation-20261104/inputs/answer_key_reviewed.csv) records Ian's verification in every row.
 
-## Implementation and evaluation
+The team's first-run evaluation, participant comparison and successful unit-server
+run are complete; see the [evaluation](evidence/evaluation-20261104/README.md)
+and [server](evidence/unit-server-20261105/README.md) records. Tai executed the
+server run; this does not establish a separate run or acceptance by Ian.
 
-- [ ] Review the merged Bash/Python integration with Jason and have Tai review subsequent Bash changes.
-- [ ] Handle malformed/truncated markers and uncertain context without inventing exit statuses or skipped stages.
-- [ ] Review Jason's classification rules and supporting development evidence.
-- [ ] Read [Tai's 4 November reviews](real-observation.md#tai-demo-and-report-reviews--4-november-2026) and the [preserved evidence](evidence/tai-demo-review-20261104/). Independently reproduce unknown_failure and verify the actual command/exit status with Jason; review the fixed note printed before execution and agree reliable Stage evidence. Tai's checks do not complete your review.
-- [ ] Agree the traceback evidence boundary with Jason, including ordinary follow-up output, multiline exceptions, assertion diffs and chains; review Tai's two added CLI regression checks.
-- [ ] Independently verify Tai's privately prepared 12 held-out logs/key without AI; freeze them before evaluation and keep them from Jason during tuning.
-- [ ] Analyse aggregate results, document limitations and verify official sources for the final comparison. Share only permitted aggregates with AI; have Tai check the interpretation.
+## Remaining
 
-## Finish
-
-- [ ] Contribute Bash/research/analysis evidence to the final report and record a personal demo contribution.
-- [ ] Coordinate the documented clean-extraction setup/test/demo check on the unit server with the team.
+- [ ] Complete personal Bash/interface and rule review with Jason: normalisation, original LF references, input preservation, quoted paths, invalid inputs, uncertain markers/statuses, traceback boundaries and unknown-stage provenance. Include the three unreviewed scenario reproductions and [Tai's findings](real-observation.md#tai-demo-and-report-reviews--4-november-2026); record which checks were actually done.
+- [ ] Review the AI-assisted demo/tests and evidence/next-check fixes, including expected nonzero scenario exits, wrong-diagnosis rejection and stale-manifest handling. Record version, evidence, decision and remaining risks in the existing AI activity; passing the suite does not itself complete this review.
+- [ ] Check the supplied first-run scores, semantic evidence/next-check grades and [aggregate interpretation](evidence/evaluation-20261104/trials/comparison.md) against the preserved data. Retain limitations and first-run/retest separation; have Tai check any new interpretation. Complete the report's research/Bash/analysis contribution with verified sources.
+- [ ] Check final delivery and identity details: the report currently omits the initial `i` from `izha0007@student.monash.edu`; two earlier commits still use GitHub noreply attribution, unlike later Monash-address commits. Resolve attribution transparently without inventing contributions or rewriting shared history just for appearance. Check the final package against the server record, record the personal on-camera contribution for the <=5-minute video, and complete individual FeedbackFruits.

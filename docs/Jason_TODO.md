@@ -1,24 +1,26 @@
 # Jason — Tasks
 
-Owner: Python diagnosis and evaluation trial execution.
-Tick tasks after completing them; use the [acceptance contract](analyser-acceptance.md).
+Owner: Python diagnosis and evaluation trial execution. Status reconciled on
+5 November 2026 against merged `f3003c0` and preserved evidence. Use the
+[acceptance contract](analyser-acceptance.md). Team results do not substitute for
+Jason's personal review of another member's work.
 
-## Now
+## Completed
 
-- [ ] Review Tai's expected behaviour against the development logs and agree the interface with Ian.
-- [x] Implement missing-input classification, grouped traceback evidence and the shared Bash/Python report interface; merged in `1e0f5cb`.
-- [ ] Review Tai's two CLI regression checks and three new demo checks in `tests/test_scenario.py`; confirm that wrong diagnoses fail even when the analyser exits zero, and execution failures do not leave a stale success manifest. Agree unknown-stage provenance and traceback evidence boundaries with Ian; record your own findings and decision.
+- [x] Integrate the AI-assisted four-category analyser, success/unknown handling, grouped evidence and shared Bash/Python report interface; MVP merged in `1e0f5cb`, including `843cdae`.
+- [x] Reproduce and verify healthy, missing-input and assertion-failure scenarios, including controlled causes and source preservation, as recorded in the [member observations](real-observation.md).
+- [x] Execute and supply the clean `7dbfafe` first run on 12 evaluation logs under Python 3.12.16; preserve reports, metadata and original failures in the [evaluation archive](evidence/evaluation-20261104/README.md). Metadata identifies the run version, not the time of the team's prior freeze agreement.
+- [x] Correct author attribution for earlier personal-email commits through the merged `.mailmap`; later recorded work uses the Monash author address. Mapping does not rewrite historical commit bytes.
 
-## Implementation and evaluation
+The team's three-classmate comparison is complete, with actual timing and live
+tool execution. Current development verification is 94 tests and both 6/6 demo
+checks, including a [successful unit-server run by Tai](evidence/unit-server-20261105/README.md).
+These replace the old 67-test target and request to recruit participants; they
+do not establish Jason's personal checks or ownership of every trial activity.
 
-- [ ] Read [Tai's 4 November reviews](real-observation.md#tai-demo-and-report-reviews--4-november-2026) and the [preserved evidence](evidence/tai-demo-review-20261104/), then complete your own verification of dependency_failure, missing_module and unknown_failure. Record agreement or corrections; Tai's personal checks do not complete this task.
-- [x] Implement the four failure categories plus success/unknown, evidence grouping and next checks; merged MVP includes fix `843cdae`. Independent evaluation remains separate.
-- [ ] Make agreed follow-up changes after Ian's review, preserving multiline exceptions, assertion diffs and chains; add an exclusion assertion only if omitting ordinary output becomes an agreed requirement. Address the unknown-case findings: use reliable captured-status evidence and target the next check at the failing command/detailed output without assuming incomplete logs or multiple failures.
-- [ ] Confirm all 67 development tests and both 6/6 demo summaries; obtain Ian's rule review. Check the demo validator's outcome/category comparisons; do not use filenames or answer metadata as analyser inputs.
-- [ ] Freeze the rules before receiving held-out inputs; execute the frozen evaluation without tuning on its answers.
-- [ ] Seek 2–3 classmates for counterbalanced manual/tool trials with unseen matched variants; record accuracy, completion and timeouts. Report author-only trials as exploratory if necessary.
+## Remaining
 
-## Finish
-
-- [ ] Contribute implementation/trial evidence to the final report and record a personal demo contribution.
-- [ ] Join clean-extraction verification on the unit server; keep fixes/retests separate from original evaluation results.
+- [ ] Review Tai's acceptance/demo/regression checks and record a non-owner decision: wrong diagnoses must fail even with CLI exit 0; analyser failures must not leave stale success manifests. Agree the integrated interface and unknown-stage/traceback boundaries with Ian.
+- [ ] Personally verify dependency_failure, missing_module and unknown_failure using [Tai's preserved findings](real-observation.md#tai-demo-and-report-reviews--4-november-2026); record agreement or corrections. Distinguish the fixed pre-execution status note from actual captured command output. Make further code changes only for confirmed defects; existing evidence/next-check fixes are already merged.
+- [ ] Contribute implementation rationale and the actual evaluation/trial role to report Sections 2 and 5. The batch driver for the original run is not in master; decide whether to review/merge `feature/jason-heldout-runner` or document the actual replay method. Do not present a rerun as the original evaluation or reconstruct an unrecorded freeze date.
+- [ ] Check final submission contents with the team, record the personal on-camera contribution for the <=5-minute video, and complete individual FeedbackFruits.

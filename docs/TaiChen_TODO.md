@@ -1,23 +1,21 @@
 # Tai Chen — Tasks
 
-Owner: scenarios, tests and evaluation scoring. Tick tasks after completing them.
-Use the [acceptance contract](analyser-acceptance.md) for interface details.
+Owner: scenarios, tests and evaluation scoring. Status reconciled on 5 November
+2026 against merged `f3003c0` and the preserved evidence. Checked items record
+completed work; team execution does not imply another member's personal review.
 
-## Now
+## Completed
 
-- [x] Prepare the first-slice contract and eight development acceptance tests.
-- [x] Read the proposed contract.
-- [ ] Agree the interface with Ian and Jason and review their changes through MRs.
+- [x] Prepare and read the first-slice contract and eight acceptance tests. The implemented interface is documented in the [contract](analyser-acceptance.md); other members' acceptance remains separate.
+- [x] Review the missing-input, healthy and unknown reports, then the dependency/import/unknown development cases; preserve reasoning, source checks and limitations in the [member record](real-observation.md).
+- [x] Prepare 12 new logs and answers without AI; obtain Ian's review. See the [reviewed key](evidence/evaluation-20261104/inputs/answer_key_reviewed.csv).
+- [x] Review and accept first-run scoring and the revised reports/advice; archive original results, separate development retests and the three-classmate comparison in the [evaluation archive](evidence/evaluation-20261104/README.md). AI-assisted analysis and its limits remain disclosed.
+- [x] Draft the report's evaluation section and update README with results and limitations; final team review is still required.
+- [x] Execute fresh-extraction checks on the unit server: setup/test/demo exit 0, 94 tests, both 6/6 demo checks and 222 unchanged source files. Preserve both attempts in the [server record](evidence/unit-server-20261105/README.md).
 
-## Implementation and evaluation
+## Remaining
 
-- [x] Run the implementation checks: on 2 November 2026, Tai reported 62 tests passing and supplied missing-input, healthy and unknown report outputs.
-- [x] Personally review the three report outputs: Tai supplied source-line checks, category reasoning, next checks and limits on 2 November 2026; agreed with all three outcomes/categories and raised unknown-stage provenance and traceback-boundary concerns. See the [review record](real-observation.md#analyser-report-review--2-november-2026). These familiar cases are development checks, not held-out or efficiency results.
-- [ ] Review implemented coverage for all six development cases, duplicate evidence, malformed/truncated/conflicting logs and source preservation; add only missing checks and complete Bash peer review.
-- [ ] Privately author 12 held-out logs and an answer key without AI: eight supported failures, two healthy and two unknown. Have Ian verify them; keep them from Jason until rules are frozen.
-- [ ] Score the frozen run and paired trials against the key; retain original errors, timeouts and separate retest results.
-
-## Finish
-
-- [ ] Contribute scenario/test/evaluation evidence to the final report, peer-review relevant AI-assisted work, and record a personal demo contribution.
-- [ ] Join clean-extraction verification on the unit server and check final submission contents.
+- [ ] Complete and record the outstanding Bash/interface peer review with Ian and Jason, including input preservation, paths, status attribution and traceback boundaries. Automated tests and MR approval alone do not document this personal check.
+- [ ] With the team, finish and check report Sections 2, 4 and 5, contribution details and the evaluation interpretation. Correct the acceptance-test activity's stage to Verify and reconcile significant AI activities with actual non-owner checks and Accepted/Modified/Rejected decisions.
+- [ ] Record the personal on-camera contribution for the <=5-minute team video; complete individual FeedbackFruits.
+- [ ] Check the final committed ZIP and submission contents against the verified source and README; repeat server verification if application/setup behaviour changes. The tested candidate is not the final submission ZIP.
