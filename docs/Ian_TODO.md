@@ -12,12 +12,12 @@ only after recording the actual findings and decision.
 
 The team's first-run evaluation, participant comparison and successful unit-server
 run are complete; see the [evaluation](evidence/evaluation-20261104/README.md)
-and [server](evidence/unit-server-20261105/README.md) records. Tai executed the
-server run; this does not establish a separate run or acceptance by Ian.
+and [candidate server](evidence/unit-server-20261105/README.md) records. Tai also
+verified the final submission ZIP from `6b531c6` on the unit server.
 
 [Jason's B–E review](real-observation.md#consolidated-review--groups-b-e--5-november-2026) completes the shared peer-check task.
 
 ## Remaining
 
 - [ ] Personally check the drafted report's statements about Ian's research, rule fixes and answer-key verification. The cover email is now corrected to `izha0007@student.monash.edu`; review the real contribution and source references rather than rewrite completed sections.
-- [ ] Check final delivery and identity details: two earlier commits retain GitHub noreply attribution, while later work uses the Monash address. Resolve attribution transparently. Check the final package against the server record, record the personal on-camera contribution for the <=5-minute video, and complete individual FeedbackFruits.
+- [ ] Check final delivery and identity details: two earlier commits retain GitHub noreply attribution, while later work uses the Monash address. Resolve attribution transparently. Confirm the submission contents with the team, record the personal on-camera contribution for the <=5-minute video, and complete individual FeedbackFruits.

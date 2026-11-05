@@ -15,8 +15,8 @@ Jason's personal review of another member's work.
 The team's three-classmate comparison is complete, with actual timing and live
 tool execution. Current development verification is 94 tests and both 6/6 demo
 checks, including a [successful unit-server run by Tai](evidence/unit-server-20261105/README.md).
-These replace the old 67-test target and request to recruit participants; they
-do not establish Jason's personal checks or ownership of every trial activity.
+Tai also verified the final submission ZIP from `6b531c6` on the unit server.
+Jason's own report and delivery checks are listed below.
 
 - [x] Complete [Jason's B–E review](real-observation.md#consolidated-review--groups-b-e--5-november-2026) on 5 November 2026. Accepted the checked scenarios, tests/demo, fixes, evaluation and server evidence within the recorded scope.
 

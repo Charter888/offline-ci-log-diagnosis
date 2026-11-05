@@ -17,7 +17,9 @@ completed work; team execution does not imply another member's personal review.
 
 - [x] Obtain and record [Jason's B–E review](real-observation.md#consolidated-review--groups-b-e--5-november-2026) for Tai-owned work. Final team factual review of the report remains open.
 
+- [x] Verify the final submission ZIP from commit `6b531c6` on the unit server after a clean extraction. Setup/test/demo exited 0, 94 tests passed, both demo summaries passed 6/6 and all 301 packaged files were unchanged. The server record's SHA-256 matches the final ZIP.
+
 ## Remaining
 
 - [ ] Record the personal on-camera contribution for the <=5-minute team video; complete individual FeedbackFruits.
-- [ ] Check the final committed ZIP and submission contents against the verified source and README; repeat server verification if application/setup behaviour changes. The tested candidate is not the final submission ZIP.
+- [ ] Confirm the final report PDF, verified project ZIP and completed video are ready for submission with the team.
