@@ -1,0 +1,7 @@
+$ python optional_check.py || true
+Traceback (most recent call last):
+  File "report.py", line 19, in run
+    run_operation()
+FileNotFoundError: optional.csv
+$ python final_check.py
+ERROR: Job failed: exit code 7

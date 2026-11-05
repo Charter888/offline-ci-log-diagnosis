@@ -1,0 +1,11 @@
+section_start:1:test
+$ python -m unittest discover -s tests -v
+Traceback (most recent call last):
+  File "report.py", line 19, in run
+    run_operation()
+AssertionError: {'total': '13.00'} != {'total': '99.00'}
+- {'total': '13.00'}
++ {'total': '99.00'}
+FAILED (failures=1)
+section_end:2:test
+ERROR: Job failed: exit code 1

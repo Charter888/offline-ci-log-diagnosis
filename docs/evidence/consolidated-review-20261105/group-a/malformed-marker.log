@@ -1,0 +1,7 @@
+section_start:invalid:install
+$ python -m unittest discover -s tests -v
+Traceback (most recent call last):
+  File "report.py", line 19, in run
+    run_operation()
+ModuleNotFoundError: No module named 'report_format'
+ERROR: Job failed: exit code 1

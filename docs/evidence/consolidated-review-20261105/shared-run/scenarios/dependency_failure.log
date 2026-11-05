@@ -1,0 +1,15 @@
+LOG_ORIGIN=local_reproduction
+Section markers are simulated; command output and exit status are captured from local execution.
+[0Ksection_start:1793844627:prepare[0Kprepare
+Preparing CSV report project
+Python 3.12.14
+[0Ksection_end:1793844627:prepare[0K
+[0Ksection_start:1793844627:install[0Kinstall
+$ python -m pip install --no-index fit2109-intentionally-missing-demo-package==0.0.0
+ERROR: Could not find a version that satisfies the requirement fit2109-intentionally-missing-demo-package==0.0.0 (from versions: none)
+ERROR: No matching distribution found for fit2109-intentionally-missing-demo-package==0.0.0
+[0Ksection_end:1793844627:install[0K
+[0Ksection_start:1793844627:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1793844627:cleanup[0K
+ERROR: Job failed: exit code 1

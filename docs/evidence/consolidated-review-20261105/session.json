@@ -1,0 +1,114 @@
+{
+  "date": "2026-11-05",
+  "timezone": "Asia/Kuala_Lumpur",
+  "application_commit": "d87c3c5b93b05b43a11dec4f7058dd8b8e322749",
+  "branch": "TaiChen-consolidated-review",
+  "worktree": "Documentation-only changes; scripts/src/tests/scenario/requirements unchanged.",
+  "kind": "Post-integration development review; not held-out evaluation or benefit measurement.",
+  "operator": "Tai Chen",
+  "group_a_reviewer": "Tai Chen",
+  "group_a_decision": "Accepted within eight exercised cases and supplied source inspections; no fix requested.",
+  "groups_b_to_e": "Pending actual non-owner review; these records do not supply their decisions.",
+  "assistance": "ChatGPT supplied commands/harness using existing development fixtures and archived existing files after Tai supplied outputs and judgements. It did not perform the manual checks for Tai.",
+  "shared_run": {
+    "setup_exit": {
+      "value": 0,
+      "source": "Tai terminal output supplied in chat; no setup log captured"
+    },
+    "tests": 94,
+    "test_exit": 0,
+    "demo_exit": 0,
+    "scenario_checks": "6/6",
+    "diagnosis_checks": "6/6",
+    "python": "Python 3.12.14 appears in the captured demo scenario logs"
+  },
+  "additional_regression_result": {
+    "source": "Tai reported in chat; separate invocation/log not supplied",
+    "tests": 35,
+    "passed": 35,
+    "skipped": 0
+  },
+  "group_a_cases": {
+    "malformed-marker": {
+      "outcome": "failed",
+      "category": "unknown",
+      "stage": "unknown",
+      "command": "unknown",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    },
+    "truncated": {
+      "outcome": "unknown",
+      "category": "unknown",
+      "stage": "test",
+      "command": "python -m unittest discover -s tests -v",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    },
+    "chained": {
+      "outcome": "failed",
+      "category": "import_failure",
+      "stage": "test",
+      "command": "python -m unittest discover -s tests -v",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    },
+    "assertion-diff": {
+      "outcome": "failed",
+      "category": "test_assertion",
+      "stage": "test",
+      "command": "python -m unittest discover -s tests -v",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    },
+    "echoed-error": {
+      "outcome": "success",
+      "category": "success",
+      "stage": "unknown",
+      "command": "unknown",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    },
+    "later-command": {
+      "outcome": "failed",
+      "category": "unknown",
+      "stage": "unknown",
+      "command": "unknown",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    },
+    "confirmed-cleanup": {
+      "outcome": "failed",
+      "category": "file_or_configuration",
+      "stage": "test",
+      "command": "python -m unittest discover -s tests -v",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    },
+    "unconfirmed-cleanup": {
+      "outcome": "failed",
+      "category": "unknown",
+      "stage": "unknown",
+      "command": "unknown",
+      "triage_exit": {
+        "value": 0,
+        "source": "Tai terminal output supplied in chat"
+      }
+    }
+  },
+  "boundaries": "B-E including Tai-owned f007a48/evidence/next-check changes, tests and evaluation acceptance remain separate. Full-suite passage is automated evidence, not a complete human source audit."
+}

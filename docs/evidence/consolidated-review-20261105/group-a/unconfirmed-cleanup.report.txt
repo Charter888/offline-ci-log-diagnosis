@@ -1,0 +1,18 @@
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/unconfirmed-cleanup.log
+Outcome: failed
+Category: unknown
+Stage: unknown
+Command: unknown
+Evidence:
+L1: section_start:1:test
+L2: $ python -m unittest discover -s tests -v
+L3: Traceback (most recent call last):
+L4:   File "report.py", line 19, in run
+L5:     run_operation()
+L6: FileNotFoundError: missing.csv
+L7: FAILED (errors=1)
+L9: section_start:3:cleanup
+L10: $ python cleanup.py
+L13: ERROR: Job failed: exit code 1
+Next check: Obtain the failing command echo and detailed command output, or rerun with tracing if needed. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: A later command has no matching diagnostic evidence; the earlier error does not establish the final cause.

@@ -1,0 +1,13 @@
+section_start:1:test
+$ python -m unittest discover -s tests -v
+Traceback (most recent call last):
+  File "report.py", line 19, in run
+    run_operation()
+FileNotFoundError: missing.csv
+FAILED (errors=1)
+section_end:2:test
+section_start:3:cleanup
+$ python cleanup.py
+Cleanup completed.
+section_end:4:cleanup
+ERROR: Job failed: exit code 1

@@ -1,0 +1,18 @@
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/confirmed-cleanup.log
+Outcome: failed
+Category: file_or_configuration
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: section_start:1:test
+L2: $ python -m unittest discover -s tests -v
+L3: Traceback (most recent call last):
+L4:   File "report.py", line 19, in run
+L5:     run_operation()
+L6: FileNotFoundError: missing.csv
+L7: FAILED (errors=1)
+L9: section_start:3:cleanup
+L10: $ python cleanup.py
+L12: Command exited with status 0
+L14: ERROR: Job failed: exit code 1
+Next check: Check the reported path, configuration, working directory and file preparation steps. Verify why the file is unavailable; a missing-file message alone does not explain its absence.

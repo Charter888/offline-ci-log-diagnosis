@@ -1,0 +1,8 @@
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/session.qwadOp/echoed-error.log
+Outcome: success
+Category: success
+Stage: unknown
+Command: unknown
+Evidence:
+L3: Job succeeded
+Next check: No supported failure was observed in this completed job log.
