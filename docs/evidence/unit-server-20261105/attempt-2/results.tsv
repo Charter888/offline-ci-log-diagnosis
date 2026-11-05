@@ -1,0 +1,4 @@
+step	command	exit_status
+setup	bash scripts/setup.sh	0
+test	bash scripts/test.sh	0
+demo	bash scripts/demo.sh	0

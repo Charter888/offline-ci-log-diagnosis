@@ -1,0 +1,278 @@
+test_assertion_diff_plus_line_is_evidence_and_not_a_command (test_analyser.AnalyserTests.test_assertion_diff_plus_line_is_evidence_and_not_a_command) ... ok
+test_assertion_in_test_named_section_requires_unittest_evidence (test_analyser.AnalyserTests.test_assertion_in_test_named_section_requires_unittest_evidence) ... ok
+test_chained_exceptions_form_one_primary_failure (test_analyser.AnalyserTests.test_chained_exceptions_form_one_primary_failure) ... ok
+test_conflicting_independent_failure_signals_are_unknown (test_analyser.AnalyserTests.test_conflicting_independent_failure_signals_are_unknown) ... ok
+test_echoed_pip_text_does_not_establish_install_command (test_analyser.AnalyserTests.test_echoed_pip_text_does_not_establish_install_command) ... ok
+test_four_supported_categories (test_analyser.AnalyserTests.test_four_supported_categories) ... ok
+test_generic_failure_does_not_invent_cause (test_analyser.AnalyserTests.test_generic_failure_does_not_invent_cause) ... ok
+test_import_error_in_pip_build_uses_install_context (test_analyser.AnalyserTests.test_import_error_in_pip_build_uses_install_context) ... ok
+test_indented_pip_subprocess_traceback_uses_install_context (test_analyser.AnalyserTests.test_indented_pip_subprocess_traceback_uses_install_context) ... ok
+test_informational_error_keyword_is_not_failure (test_analyser.AnalyserTests.test_informational_error_keyword_is_not_failure) ... ok
+test_malformed_marker_does_not_supply_invented_section (test_analyser.AnalyserTests.test_malformed_marker_does_not_supply_invented_section) ... ok
+test_markers_alone_do_not_establish_success_or_exit_status (test_analyser.AnalyserTests.test_markers_alone_do_not_establish_success_or_exit_status) ... ok
+test_multiline_traceback_and_repeated_import_wrapper_are_grouped (test_analyser.AnalyserTests.test_multiline_traceback_and_repeated_import_wrapper_are_grouped) ... ok
+test_quoted_python_exe_path_supports_unittest_assertion_context (test_analyser.AnalyserTests.test_quoted_python_exe_path_supports_unittest_assertion_context) ... ok
+test_quoted_python_executable_path_supports_pip_build_context (test_analyser.AnalyserTests.test_quoted_python_executable_path_supports_pip_build_context) ... ok
+test_repeated_failure_summaries_do_not_add_causes (test_analyser.AnalyserTests.test_repeated_failure_summaries_do_not_add_causes) ... ok
+test_report_contains_original_evidence_references (test_analyser.AnalyserTests.test_report_contains_original_evidence_references) ... ok
+test_same_category_independent_tracebacks_need_no_summary_to_be_ambiguous (test_analyser.AnalyserTests.test_same_category_independent_tracebacks_need_no_summary_to_be_ambiguous) ... ok
+test_second_command_summary_does_not_borrow_first_command_cause (test_analyser.AnalyserTests.test_second_command_summary_does_not_borrow_first_command_cause) ... ok
+test_success_before_later_command_output_is_not_final_job_status (test_analyser.AnalyserTests.test_success_before_later_command_output_is_not_final_job_status) ... ok
+test_success_status_conflicting_with_error_evidence_is_unknown (test_analyser.AnalyserTests.test_success_status_conflicting_with_error_evidence_is_unknown) ... ok
+test_truncated_log_does_not_claim_complete_diagnosis (test_analyser.AnalyserTests.test_truncated_log_does_not_claim_complete_diagnosis) ... ok
+test_unittest_failure_evidence_supports_script_invocation (test_analyser.AnalyserTests.test_unittest_failure_evidence_supports_script_invocation) ... ok
+test_unittest_import_wrapper_and_traceback_are_one_failure (test_analyser.AnalyserTests.test_unittest_import_wrapper_and_traceback_are_one_failure) ... ok
+test_unsupported_exception_is_unknown_even_in_test_section (test_analyser.AnalyserTests.test_unsupported_exception_is_unknown_even_in_test_section) ... ok
+test_unsupported_generic_error_prevents_forced_assertion_diagnosis (test_analyser.AnalyserTests.test_unsupported_generic_error_prevents_forced_assertion_diagnosis) ... ok
+test_invalid_log_input_is_not_reported_as_diagnosed_failure (test_analyser.BashCliTests.test_invalid_log_input_is_not_reported_as_diagnosed_failure) ... ok
+test_public_pipeline_ignores_filename_and_preserves_source (test_analyser.BashCliTests.test_public_pipeline_ignores_filename_and_preserves_source) ... ok
+test_ansi_cr_tabs_blank_lines_and_unterminated_line_keep_mapping (test_analyser.NormalisationTests.test_ansi_cr_tabs_blank_lines_and_unterminated_line_keep_mapping) ... ok
+test_archived_development_logs_are_diagnosed_from_log_only (test_analyser.NormalisationTests.test_archived_development_logs_are_diagnosed_from_log_only) ... ok
+test_healthy_report_retains_passing_operation_and_evidence (test_analyser.NormalisationTests.test_healthy_report_retains_passing_operation_and_evidence) ... ok
+test_malformed_section_marker_is_flagged (test_analyser.NormalisationTests.test_malformed_section_marker_is_flagged) ... ok
+test_binary_and_non_utf8_records_are_invalid_input (test_analyser.RecordsCliTests.test_binary_and_non_utf8_records_are_invalid_input) ... ok
+test_exit_codes_distinguish_success_diagnosis_and_invalid_input (test_analyser.RecordsCliTests.test_exit_codes_distinguish_success_diagnosis_and_invalid_input) ... ok
+test_non_file_and_missing_records_are_invalid_input (test_analyser.RecordsCliTests.test_non_file_and_missing_records_are_invalid_input) ... ok
+test_triage_contract_and_legacy_report_keep_distinct_schemas (test_analyser.ReportFormatTests.test_triage_contract_and_legacy_report_keep_distinct_schemas) ... ok
+test_triage_distinguishes_failed_unknown_cause_from_unknown_outcome (test_analyser.ReportFormatTests.test_triage_distinguishes_failed_unknown_cause_from_unknown_outcome) ... ok
+test_cleanup_outcomes_through_both_public_entry_points (test_review_regressions.ReviewCliRegressionTests.test_cleanup_outcomes_through_both_public_entry_points) ... ok
+test_review_findings_through_both_public_entry_points (test_review_regressions.ReviewCliRegressionTests.test_review_findings_through_both_public_entry_points) ... ok
+test_targeted_next_checks_through_both_public_entry_points (test_review_regressions.ReviewCliRegressionTests.test_targeted_next_checks_through_both_public_entry_points) ... ok
+test_attached_shell_operators_do_not_establish_pip_failure (test_review_regressions.ReviewRegressionTests.test_attached_shell_operators_do_not_establish_pip_failure) ... ok
+test_cleanup_completion_text_does_not_establish_success (test_review_regressions.ReviewRegressionTests.test_cleanup_completion_text_does_not_establish_success) ... ok
+test_compound_echo_command_does_not_hide_a_pip_error (test_review_regressions.ReviewRegressionTests.test_compound_echo_command_does_not_hide_a_pip_error) ... ok
+test_confirmed_successful_cleanup_preserves_failure_context (test_review_regressions.ReviewRegressionTests.test_confirmed_successful_cleanup_preserves_failure_context) ... ok
+test_earlier_failure_does_not_establish_unfinished_later_outcome (test_review_regressions.ReviewRegressionTests.test_earlier_failure_does_not_establish_unfinished_later_outcome) ... ok
+test_echoed_messages_do_not_trigger_specific_next_checks (test_review_regressions.ReviewRegressionTests.test_echoed_messages_do_not_trigger_specific_next_checks) ... ok
+test_echoed_pip_error_is_not_a_failure (test_review_regressions.ReviewRegressionTests.test_echoed_pip_error_is_not_a_failure) ... ok
+test_echoed_test_or_pip_metadata_is_not_supporting_evidence (test_review_regressions.ReviewRegressionTests.test_echoed_test_or_pip_metadata_is_not_supporting_evidence) ... ok
+test_failed_or_conflicting_cleanup_statuses_remain_unknown (test_review_regressions.ReviewRegressionTests.test_failed_or_conflicting_cleanup_statuses_remain_unknown) ... ok
+test_failure_at_end_still_establishes_failed_outcome (test_review_regressions.ReviewRegressionTests.test_failure_at_end_still_establishes_failed_outcome) ... ok
+test_failure_evidence_includes_unittest_header_and_count (test_review_regressions.ReviewRegressionTests.test_failure_evidence_includes_unittest_header_and_count) ... ok
+test_failure_stage_evidence_does_not_include_unrelated_cleanup (test_review_regressions.ReviewRegressionTests.test_failure_stage_evidence_does_not_include_unrelated_cleanup) ... ok
+test_import_name_next_check_targets_actual_definitions_and_exports (test_review_regressions.ReviewRegressionTests.test_import_name_next_check_targets_actual_definitions_and_exports) ... ok
+test_incomplete_exception_chain_does_not_select_an_earlier_timeout (test_review_regressions.ReviewRegressionTests.test_incomplete_exception_chain_does_not_select_an_earlier_timeout) ... ok
+test_incomplete_second_chained_traceback_is_unknown (test_review_regressions.ReviewRegressionTests.test_incomplete_second_chained_traceback_is_unknown) ... ok
+test_independent_error_after_traceback_remains_a_conflicting_signal (test_review_regressions.ReviewRegressionTests.test_independent_error_after_traceback_remains_a_conflicting_signal) ... ok
+test_later_command_failure_does_not_borrow_an_earlier_error (test_review_regressions.ReviewRegressionTests.test_later_command_failure_does_not_borrow_an_earlier_error) ... ok
+test_pip_import_name_error_keeps_installation_next_checks (test_review_regressions.ReviewRegressionTests.test_pip_import_name_error_keeps_installation_next_checks) ... ok
+test_pip_source_evidence_stays_in_failing_command (test_review_regressions.ReviewRegressionTests.test_pip_source_evidence_stays_in_failing_command) ... ok
+test_quoted_shell_characters_remain_pip_arguments (test_review_regressions.ReviewRegressionTests.test_quoted_shell_characters_remain_pip_arguments) ... ok
+test_same_named_sections_do_not_share_test_evidence (test_review_regressions.ReviewRegressionTests.test_same_named_sections_do_not_share_test_evidence) ... ok
+test_sparse_exit_137_requests_termination_records_without_assuming_oom (test_review_regressions.ReviewRegressionTests.test_sparse_exit_137_requests_termination_records_without_assuming_oom) ... ok
+test_sparse_unknown_retains_provenance_and_recent_activity_without_guessing_stage (test_review_regressions.ReviewRegressionTests.test_sparse_unknown_retains_provenance_and_recent_activity_without_guessing_stage) ... ok
+test_stale_or_conflicting_timeout_does_not_drive_next_check (test_review_regressions.ReviewRegressionTests.test_stale_or_conflicting_timeout_does_not_drive_next_check) ... ok
+test_status_from_another_section_does_not_confirm_cleanup (test_review_regressions.ReviewRegressionTests.test_status_from_another_section_does_not_confirm_cleanup) ... ok
+test_success_evidence_covers_tests_without_copying_progress_noise (test_review_regressions.ReviewRegressionTests.test_success_evidence_covers_tests_without_copying_progress_noise) ... ok
+test_success_for_one_later_command_does_not_cover_another (test_review_regressions.ReviewRegressionTests.test_success_for_one_later_command_does_not_cover_another) ... ok
+test_timeout_next_check_targets_call_site_and_response_without_classifying_cause (test_review_regressions.ReviewRegressionTests.test_timeout_next_check_targets_call_site_and_response_without_classifying_cause) ... ok
+test_unfinished_exception_chain_link_is_unknown (test_review_regressions.ReviewRegressionTests.test_unfinished_exception_chain_link_is_unknown) ... ok
+test_unknown_requests_command_details_without_assuming_truncation_or_multiple_causes (test_review_regressions.ReviewRegressionTests.test_unknown_requests_command_details_without_assuming_truncation_or_multiple_causes) ... ok
+test_zero_exit_does_not_hide_an_independent_cleanup_error (test_review_regressions.ReviewRegressionTests.test_zero_exit_does_not_hide_an_independent_cleanup_error) ... ok
+test_zero_status_requires_a_simple_cleanup_command (test_review_regressions.ReviewRegressionTests.test_zero_status_requires_a_simple_cleanup_command) ... ok
+test_demo_propagates_analyser_execution_failure (test_scenario.DemoTests.test_demo_propagates_analyser_execution_failure) ... ok
+test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero (test_scenario.DemoTests.test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero) ... FAIL
+test_demo_runs_real_diagnoses_from_outside_project_with_spaces (test_scenario.DemoTests.test_demo_runs_real_diagnoses_from_outside_project_with_spaces) ... FAIL
+test_application_output (test_scenario.ScenarioTests.test_application_output) ... ok
+test_failed_install_skips_test_stage (test_scenario.ScenarioTests.test_failed_install_skips_test_stage) ... ok
+test_failure_injection_preserves_source_files (test_scenario.ScenarioTests.test_failure_injection_preserves_source_files) ... ok
+test_healthy_log_has_misleading_keyword (test_scenario.ScenarioTests.test_healthy_log_has_misleading_keyword) ... ok
+test_invalid_case_is_rejected (test_scenario.ScenarioTests.test_invalid_case_is_rejected) ... ok
+test_repository_path_with_spaces (test_scenario.ScenarioTests.test_repository_path_with_spaces) ... ok
+test_reproductions_match_expected_failures (test_scenario.ScenarioTests.test_reproductions_match_expected_failures) ... 
+  test_reproductions_match_expected_failures (test_scenario.ScenarioTests.test_reproductions_match_expected_failures) (case='dependency_failure') ... FAIL
+test_unknown_failure_preserves_exit_status (test_scenario.ScenarioTests.test_unknown_failure_preserves_exit_status) ... ok
+test_validator_detects_incorrect_expectation (test_scenario.ScenarioTests.test_validator_detects_incorrect_expectation) ... ok
+test_ansi_and_cr_keep_original_lf_references (test_triage_acceptance.TriageAcceptanceTests.test_ansi_and_cr_keep_original_lf_references) ... ok
+test_directory_is_an_input_error (test_triage_acceptance.TriageAcceptanceTests.test_directory_is_an_input_error) ... ok
+test_empty_log_is_an_input_error (test_triage_acceptance.TriageAcceptanceTests.test_empty_log_is_an_input_error) ... ok
+test_filenames_do_not_choose_the_diagnosis (test_triage_acceptance.TriageAcceptanceTests.test_filenames_do_not_choose_the_diagnosis) ... ok
+test_followup_output_preserves_missing_input_diagnosis_and_references (test_triage_acceptance.TriageAcceptanceTests.test_followup_output_preserves_missing_input_diagnosis_and_references) ... ok
+test_generic_failure_keeps_cause_unknown (test_triage_acceptance.TriageAcceptanceTests.test_generic_failure_keeps_cause_unknown) ... ok
+test_healthy_info_error_is_not_a_failure (test_triage_acceptance.TriageAcceptanceTests.test_healthy_info_error_is_not_a_failure) ... ok
+test_missing_input_groups_traceback_and_keeps_context (test_triage_acceptance.TriageAcceptanceTests.test_missing_input_groups_traceback_and_keeps_context) ... ok
+test_missing_log_is_an_input_error (test_triage_acceptance.TriageAcceptanceTests.test_missing_log_is_an_input_error) ... ok
+test_unknown_failure_without_recognised_stage_evidence_stays_conservative (test_triage_acceptance.TriageAcceptanceTests.test_unknown_failure_without_recognised_stage_evidence_stays_conservative) ... ok
+
+======================================================================
+FAIL: test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero (test_scenario.DemoTests.test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 153, in test_demo_rejects_wrong_diagnoses_even_when_cli_exits_zero
+    self.assertIn("Scenario checks: 6/6 passed", process.stdout)
+AssertionError: 'Scenario checks: 6/6 passed' not found in '\n=== healthy ===\nOutcome: success\nCategory: success\n\n=== dependency_failure ===\nOutcome: success\nCategory: success\n\n=== missing_module ===\nOutcome: success\nCategory: success\n\n=== missing_input ===\nOutcome: success\nCategory: success\n\n=== test_failure ===\nOutcome: success\nCategory: success\n\n=== unknown_failure ===\nOutcome: success\nCategory: success\nPASS healthy: exit=0, evidence=True, outcome=success (expected success), category=success (expected success)\nFAIL dependency_failure: exit=1, evidence=False, outcome=success (expected failed), category=success (expected dependency_installation)\nFAIL missing_module: exit=1, evidence=True, outcome=success (expected failed), category=success (expected import_failure)\nFAIL missing_input: exit=1, evidence=True, outcome=success (expected failed), category=success (expected file_or_configuration)\nFAIL test_failure: exit=1, evidence=True, outcome=success (expected failed), category=success (expected test_assertion)\nFAIL unknown_failure: exit=7, evidence=True, outcome=success (expected failed), category=success (expected unknown)\nScenario checks: 5/6 passed.\nDiagnosis checks: 1/6 passed.\nThese are development checks, not held-out accuracy or benefit measurements.\n'
+
+======================================================================
+FAIL: test_demo_runs_real_diagnoses_from_outside_project_with_spaces (test_scenario.DemoTests.test_demo_runs_real_diagnoses_from_outside_project_with_spaces)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 128, in test_demo_runs_real_diagnoses_from_outside_project_with_spaces
+    self.assertEqual(process.returncode, 0, process.stdout + process.stderr)
+AssertionError: 1 != 0 : 
+=== healthy ===
+Log: /tmp/tmpyrv27lof/demo project with spaces/artifacts/logs/healthy.log
+Outcome: success
+Category: success
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_totals (test_report.ReportTests.test_totals) ... ok
+L16: Ran 1 test in 0.001s
+L18: OK
+L23: Job succeeded
+Next check: No supported failure was observed in this completed job log.
+
+=== dependency_failure ===
+Log: /tmp/tmpyrv27lof/demo project with spaces/artifacts/logs/dependency_failure.log
+Outcome: failed
+Category: unknown
+Stage: unknown
+Command: unknown
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L7: install
+L8: $ python -m pip install --no-index fit2109-intentionally-missing-demo-package==0.0.0
+L9: /usr/bin/python3.12: No module named pip
+L11: cleanup
+L12: Temporary workspace cleanup follows.
+L14: ERROR: Job failed: exit code 1
+Next check: Obtain the failing command echo and detailed command output, or rerun with tracing if needed. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: The job failed, but its summary does not identify a supported cause.
+
+=== missing_module ===
+Log: /tmp/tmpyrv27lof/demo project with spaces/artifacts/logs/missing_module.log
+Outcome: failed
+Category: import_failure
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_report (unittest.loader._FailedTest.test_report) ... ERROR
+L16: ERROR: test_report (unittest.loader._FailedTest.test_report)
+L18: ImportError: Failed to import test module: test_report
+L19: Traceback (most recent call last):
+L20:   File "/usr/lib/python3.12/unittest/loader.py", line 394, in _find_test_path
+L21:     module = self._get_module_from_name(name)
+L22:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L23:   File "/usr/lib/python3.12/unittest/loader.py", line 337, in _get_module_from_name
+L24:     __import__(name)
+L25:   File "/tmp/tmpyrv27lof/demo project with spaces/artifacts/work/case.GrYbWQ/tests/test_report.py", line 6, in <module>
+L26:     from report import summarise
+L27:   File "/tmp/tmpyrv27lof/demo project with spaces/artifacts/work/case.GrYbWQ/report.py", line 9, in <module>
+L28:     from report_format import format_amount
+L29: ModuleNotFoundError: No module named 'report_format'
+L30: 
+L31: 
+L33: Ran 1 test in 0.000s
+L35: FAILED (errors=1)
+L40: ERROR: Job failed: exit code 1
+Next check: Check the named module, project files, import path and the selected Python environment. Determine whether it is a local module or an external dependency before installing anything.
+
+=== missing_input ===
+Log: /tmp/tmpyrv27lof/demo project with spaces/artifacts/logs/missing_input.log
+Outcome: failed
+Category: file_or_configuration
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_totals (test_report.ReportTests.test_totals) ... ERROR
+L16: ERROR: test_totals (test_report.ReportTests.test_totals)
+L18: Traceback (most recent call last):
+L19:   File "/tmp/tmpyrv27lof/demo project with spaces/artifacts/work/case.xRncaN/tests/test_report.py", line 11, in test_totals
+L20:     result = summarise(Path(__file__).resolve().parents[1] / "config.json")
+L21:              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L22:   File "/tmp/tmpyrv27lof/demo project with spaces/artifacts/work/case.xRncaN/report.py", line 19, in summarise
+L23:     with input_path.open(encoding="utf-8", newline="") as stream:
+L24:          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L25:   File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+L26:     return io.open(self, mode, buffering, encoding, errors, newline)
+L27:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+L28: FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpyrv27lof/demo project with spaces/artifacts/work/case.xRncaN/data/items.csv'
+L29: 
+L31: Ran 1 test in 0.001s
+L33: FAILED (errors=1)
+L38: ERROR: Job failed: exit code 1
+Next check: Check the reported path, configuration, working directory and file preparation steps. Verify why the file is unavailable; a missing-file message alone does not explain its absence.
+
+=== test_failure ===
+Log: /tmp/tmpyrv27lof/demo project with spaces/artifacts/logs/test_failure.log
+Outcome: failed
+Category: test_assertion
+Stage: test
+Command: python -m unittest discover -s tests -v
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L10: test
+L12: $ python -m unittest discover -s tests -v
+L13: test_totals (test_report.ReportTests.test_totals) ... FAIL
+L16: FAIL: test_totals (test_report.ReportTests.test_totals)
+L18: Traceback (most recent call last):
+L19:   File "/tmp/tmpyrv27lof/demo project with spaces/artifacts/work/case.cUnRF2/tests/test_report.py", line 12, in test_totals
+L20:     self.assertEqual(result, {"rows": 3, "items": 6, "total": "99.00"})
+L21: AssertionError: {'rows': 3, 'items': 6, 'total': '13.00'} != {'rows': 3, 'items': 6, 'total': '99.00'}
+L22: - {'items': 6, 'rows': 3, 'total': '13.00'}
+L23: ?                                   ^^
+L24: 
+L25: + {'items': 6, 'rows': 3, 'total': '99.00'}
+L26: ?                                   ^^
+L27: 
+L28: 
+L30: Ran 1 test in 0.002s
+L32: FAILED (failures=1)
+L37: ERROR: Job failed: exit code 1
+Next check: Inspect the failing assertion and compare its actual and expected values with the input data and specification. Verify both application behaviour and the test expectation before deciding which needs changing.
+
+=== unknown_failure ===
+Log: /tmp/tmpyrv27lof/demo project with spaces/artifacts/logs/unknown_failure.log
+Outcome: failed
+Category: unknown
+Stage: test
+Command: unknown
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L7: install
+L8: No external application dependencies are required.
+L10: test
+L11: Command exited with status 7 without diagnostic details.
+L13: cleanup
+L14: Temporary workspace cleanup follows.
+L16: ERROR: Job failed: exit code 7
+Next check: Obtain the failing command echo and detailed command output, or rerun with tracing if needed. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: The job failed, but its summary does not identify a supported cause.
+PASS healthy: exit=0, evidence=True, outcome=success (expected success), category=success (expected success)
+FAIL dependency_failure: exit=1, evidence=False, outcome=failed (expected failed), category=unknown (expected dependency_installation)
+PASS missing_module: exit=1, evidence=True, outcome=failed (expected failed), category=import_failure (expected import_failure)
+PASS missing_input: exit=1, evidence=True, outcome=failed (expected failed), category=file_or_configuration (expected file_or_configuration)
+PASS test_failure: exit=1, evidence=True, outcome=failed (expected failed), category=test_assertion (expected test_assertion)
+PASS unknown_failure: exit=7, evidence=True, outcome=failed (expected failed), category=unknown (expected unknown)
+Scenario checks: 5/6 passed.
+Diagnosis checks: 5/6 passed.
+These are development checks, not held-out accuracy or benefit measurements.
+
+
+======================================================================
+FAIL: test_reproductions_match_expected_failures (test_scenario.ScenarioTests.test_reproductions_match_expected_failures) (case='dependency_failure')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/srv/home/tche0186/fit2109-verify-20261105/fit2109-unit-check.ZKkKnJ/project/tests/test_scenario.py", line 45, in test_reproductions_match_expected_failures
+    self.assertRegex(output, case["evidence_pattern"])
+AssertionError: Regex didn't match: 'No matching distribution found' not found in 'LOG_ORIGIN=local_reproduction\nSection markers are simulated; command output and exit status are captured from local execution.\n\x1b[0Ksection_start:1793839103:prepare\n\x1b[0Kprepare\nPreparing CSV report project\nPython 3.12.3\n\x1b[0Ksection_end:1793839103:prepare\n\x1b[0K\n\x1b[0Ksection_start:1793839103:install\n\x1b[0Kinstall\n$ python -m pip install --no-index fit2109-intentionally-missing-demo-package==0.0.0\n\x1b[0Ksection_end:1793839103:install\n\x1b[0K\n\x1b[0Ksection_start:1793839103:cleanup\n\x1b[0Kcleanup\nTemporary workspace cleanup follows.\n\x1b[0Ksection_end:1793839103:cleanup\n\x1b[0K\nERROR: Job failed: exit code 1\n/usr/bin/python3.12: No module named pip\n'
+
+----------------------------------------------------------------------
+Ran 94 tests in 8.731s
+
+FAILED (failures=3)
