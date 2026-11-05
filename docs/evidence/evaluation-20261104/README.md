@@ -44,7 +44,7 @@ unchanged. The first-run CSV is a static snapshot of the owner-reviewed workbook
 reviewed key, owner-reviewed workbook and original `run-1.rar`. These are retained
 for audit rather than duplicated as parallel reading documents. Source hashes and
 translation boundaries are in `provenance/sources.json`; external originals were
-not edited. The original trial summary is preserved inside the ZIP; its description
+not edited. The source index and retest summaries use filenames for the redacted personal paths. The original trial summary is preserved inside the ZIP; its description
 of post-fix results as independent holdout results is corrected in the English analysis.
 
 The first-run rule snapshot is reconstructed from equivalent local files with
@@ -68,5 +68,6 @@ TRIAGE_PYTHON=python3.12 bash provenance/code/next-check-fix/scripts/triage.sh i
 
 This reads only the selected log. Compare the report body with the saved report;
 the displayed input path can differ. Replay does not reproduce human timings or
-make the exposed logs unseen again. Clean-extraction verification on the unit server,
-separate non-owner implementation review and final submission are not claimed here.
+make the exposed logs unseen again. See the [unit-server record](../unit-server-20261105/README.md)
+and [Jason's scoped peer review](../../real-observation.md#consolidated-review--groups-b-e--5-november-2026) for the candidate check
+and independent review of the scoring and interpretation.

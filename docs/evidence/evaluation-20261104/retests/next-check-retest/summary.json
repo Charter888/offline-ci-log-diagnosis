@@ -29,8 +29,8 @@
   },
   "review": "AI-assisted implementation and automated checks address the three reported omissions. Semantic acceptance and non-owner review remain human tasks; no new next-check accuracy result is claimed.",
   "protected_sources_sha256": {
-    "/Users/charter80/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_3082qse6dpiu22_806e/msg/file/2026-11/answer_key_reviewed.csv": "eefd581f59662935fbe44740f33eb4ca3bbaf71a73c504e1178c0ea345306b54",
-    "/Users/charter80/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_3082qse6dpiu22_806e/msg/file/2026-11/run-1.rar": "a4447903692bda94fde1c255cdcd1b7e1d575367b510c1e64f6a0bbe52c6ebe4",
+    "answer_key_reviewed.csv": "eefd581f59662935fbe44740f33eb4ca3bbaf71a73c504e1178c0ea345306b54",
+    "run-1.rar": "a4447903692bda94fde1c255cdcd1b7e1d575367b510c1e64f6a0bbe52c6ebe4",
     "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/run1_scoring.xlsx": "3c1900119c7820ae718806399e60eba4d2e44ac9c7b51059001801608167c5f6",
     "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/summary.json": "5d066387e9b0d450e0febcf8e0df380f8bba549dfe238f68e04c11eb8ddf709f",
     "/Users/charter80/Documents/FIT2109 Group/output/evaluation-run1/evidence-retest/case06.report.txt": "942054d385c11a94dc0817082f3ef63b95936f6e7249293d31cc1f0b0b51e410",

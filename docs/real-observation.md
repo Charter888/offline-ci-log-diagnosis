@@ -21,7 +21,27 @@ OBS-002 records completed local command execution; OBS-001 retains a historical 
 | unconfirmed-cleanup | Printed completion text alone does not confirm a command exit. Final failure stays known while category/stage/command become unknown, retaining the earlier exception evidence. |
 
 - Decision: **Accepted for Group A's exercised behaviours.** Tai explicitly accepted the cleanup distinction and reported no defect requiring a fix. All eight supplied CLI invocations returned 0, meaning a report was generated; their job outcomes remain separate.
-- Scope: This checks Jason/Ian-owned rule behaviour after integration. It does not establish earlier pre-merge review or a complete code audit. Tai's `f007a48`, evidence/next-check patches, acceptance/demo work and evaluation interpretation still require the non-owner checks in B-E. Neither the shared run nor this acceptance completes B-E on another member's behalf.
+- Scope: This checks Jason/Ian-owned rule behaviour after integration. It does not establish earlier pre-merge review or a complete code audit. Jason separately checked the Tai-owned work in [Jason's B–E review](real-observation.md#consolidated-review--groups-b-e--5-november-2026).
+
+## Consolidated review — Groups B-E — 5 November 2026
+
+Jason Huang reviewed Tai-owned work after integration on a clean checkout of
+`TaiChen-consolidated-review` at `15d7001`. Its application, scripts and tests
+match `d87c3c5`. He compared source and tests against Tai's saved
+[shared run](evidence/consolidated-review-20261105/shared-run/), whose worktree
+record lists five documentation edits. These findings come from Jason's
+review supplied by Tai. Jason's independent check scripts are not archived.
+
+| Group | Jason's findings and scoped decision |
+|---|---|
+| B · Scenario provenance | **Accepted.** Checked the runner, source-preservation test and saved logs, exits and reports for dependency failure, missing module and unknown failure. Exits were 1/1/7. Logs support the categories and stages, and the unknown case leaves its command unknown. The runner uses a temporary copy and a cleanup trap. The pip echo omits `--no-deps`, `--no-cache-dir` and `--disable-pip-version-check`. The source-preservation test excludes dependency failure. That case uses the selected Python environment and relies on the intentionally unavailable package and `--no-index`. Jason's earlier healthy, missing-input and assertion reviews are recorded below. |
+| C · Tests and demo | **Accepted.** Read the acceptance tests, all three demo tests, demo script and scenario validator. The real demo checks pass 6/6. An always-success fake gives exit 1 and 1/6 diagnoses. An analyser exit 2 propagates and removes the stale manifest. Both mutations use temporary copies. The demo's diagnosis comparison covers outcome and category. The acceptance tests separately cover original line references, traceback evidence, unknown and invalid input. |
+| D · Fixes | **Accepted.** Inspected `f007a48`, `dee8616`, `0bcd6a4` and regressions. Removing the shell-control guard in a temporary copy caused six regression assertions to fail. Across 12 cases, Jason independently confirmed first-run citation accuracy 114/114, required coverage 54/77 and complete lists 0/12. The evidence retest gave 181/181, 77/77 and 12/12. Only case06/10/12 advice changed in the next-check retest, with no OOM conclusion from exit 137. These are development retests on disclosed cases. Jason requested removal of personal paths from retest metadata. |
+| E · Evaluation and server evidence | **Accepted.** Independently scored all 12 first-run classifications (8/8, 2/2, 2/2), checked case06/10/12 next-check scores and recalculated the CSV summaries. Manual/tool means were 63.72s/48.06s across 18 tasks each (24.59% observed reduction), with four-part evidence completeness 8/18 and 17/18. Inspected only P2 case12 (stage) and P3 case06 (strict vs tolerant command scoring) from the 36 raw participant responses. Confirmed the study limits and the server archive checksums. The second clean extraction passed setup/test/demo with 94 tests, both 6/6 demo checks and 222 unchanged source files. The verified artifact was the candidate ZIP. |
+
+Evidence: [evaluation archive](evidence/evaluation-20261104/README.md) and
+[unit-server record](evidence/unit-server-20261105/README.md). The decisions
+cover the stated checks on this version and were made after integration.
 
 ## Tai Bash and interface review — 5 November 2026
 

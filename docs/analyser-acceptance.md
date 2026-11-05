@@ -3,7 +3,7 @@
 Contract for the shared Bash/Python analyser's `triage.sh` entry point. Tai owns
 expectations/tests, Ian Bash processing, and Jason Python classification.
 Tai's six scoped checks and consolidated Group A are recorded in
-`real-observation.md`. B-E remain open for an actual non-owner reviewer.
+`real-observation.md`. [Jason's B–E review](real-observation.md#consolidated-review--groups-b-e--5-november-2026) records the separate non-owner acceptance.
 
 ## Interface
 
@@ -89,11 +89,10 @@ a development check, not a new held-out run.
 ## One consolidated review session
 
 Tai has [completed A](real-observation.md#consolidated-review--group-a--5-november-2026).
-One available peer (Ian or Jason) checks B-E. Tai's shared execution is preserved
-in [the evidence bundle](evidence/consolidated-review-20261105/shared-run/);
-the peer may inspect those outputs with the sources instead of repeating the
-run solely for a different name. Record actual inspection, reviewer and date;
-activity owners stay the same. These are post-integration checks.
+Jason completed B-E on 5 November 2026. See [Jason's B–E review](real-observation.md#consolidated-review--groups-b-e--5-november-2026) for
+his decisions and limits. He reused Tai's saved
+[shared run](evidence/consolidated-review-20261105/shared-run/) and performed
+the additional checks recorded there. Both reviews took place after integration.
 
 ### Shared execution, once
 
@@ -130,10 +129,10 @@ Passing commands alone do not complete the source/output checks below.
 | Group and reviewer | Inspect and decide |
 |---|---|
 | **A. Rule boundaries — Tai; owners Jason/Ian** | Compare `_contexts`/`_failures` in `src/analyser.py` with malformed-marker, truncated-log, chained-exception and assertion-diff fixtures in `tests/test_analyser.py`. Check Ian's `923d103`, `83f8900`, `02d86d7` against later-command/echo/cleanup regressions. Missing context must not borrow an earlier cause; complete chains stay one failure. Tai's `f007a48` belongs to D. His six recorded checks need not be repeated. |
-| **B. Scenario provenance — Ian or Jason; owner Tai** | Compare `scripts/run_case.sh` with fresh dependency_failure, missing_module and unknown_failure logs, `.exit` files and reports. Check offline pip, temporary-only module deletion, actual exit 7 versus the preprinted hint, and source-preservation assertions. Jason's earlier three-case verification remains recorded. |
-| **C. Tests/demo — the same peer; owner Tai** | Inspect `tests/test_triage_acceptance.py` and the three `DemoTests` in `tests/test_scenario.py`. An always-success fake returning 0 must fail diagnosis validation; analyser exit 2 must propagate and remove a stale manifest. Read the assertions and confirm test mutations affect temporary copies. |
-| **D. Fixes — the same peer; owner Tai** | Read `git show f007a48`, `git show dee8616`, `git show 0bcd6a4` and their regressions. Compare preserved reports with the reviewed key: LF references/required evidence, case06 timeout, case10 unavailable symbol and case12 sparse exit 137. Advice must not invent a cause, installation need or OOM. |
-| **E. Interpretation — the same peer; owner Tai** | Follow the [evaluation index](evidence/evaluation-20261104/README.md). Recalculate numbers below; inspect first-run errors, case06/10/12 advice, P2 case12, P3 case06 and evidence-completeness grading against original reports/responses. Record inspected rows and distinguish numeric from semantic checks. Compare the [server record](evidence/unit-server-20261105/README.md) with both attempts, wrapper correction and candidate identity. |
+| **B. Scenario provenance — Jason; owner Tai** | Compare `scripts/run_case.sh` with fresh dependency_failure, missing_module and unknown_failure logs, `.exit` files and reports. Check offline pip, temporary-only module deletion, actual exit 7 versus the preprinted hint, and source-preservation assertions. Jason's earlier three-case verification remains recorded. |
+| **C. Tests/demo — Jason; owner Tai** | Inspect `tests/test_triage_acceptance.py` and the three `DemoTests` in `tests/test_scenario.py`. An always-success fake returning 0 must fail diagnosis validation; analyser exit 2 must propagate and remove a stale manifest. Read the assertions and confirm test mutations affect temporary copies. |
+| **D. Fixes — Jason; owner Tai** | Read `git show f007a48`, `git show dee8616`, `git show 0bcd6a4` and their regressions. Compare preserved reports with the reviewed key: LF references/required evidence, case06 timeout, case10 unavailable symbol and case12 sparse exit 137. Advice must not invent a cause, installation need or OOM. |
+| **E. Interpretation — Jason; owner Tai** | Follow the [evaluation index](evidence/evaluation-20261104/README.md). Recalculate numbers below; inspect first-run errors, case06/10/12 advice, P2 case12, P3 case06 and evidence-completeness grading against original reports/responses. Record inspected rows and distinguish numeric from semantic checks. Compare the [server record](evidence/unit-server-20261105/README.md) with both attempts, wrapper correction and candidate identity. |
 
 For E's numeric check, use the project Python below; on Windows/Git Bash replace
 `.venv/bin/python` with `.venv/Scripts/python.exe`. This recalculates supplied

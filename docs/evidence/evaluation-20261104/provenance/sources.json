@@ -16,7 +16,7 @@
     },
     {
       "archive_entry": "answer_key_reviewed.csv",
-      "source_path": "/Users/charter80/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_3082qse6dpiu22_806e/msg/file/2026-11/answer_key_reviewed.csv",
+      "source_path": "answer_key_reviewed.csv",
       "sha256": "eefd581f59662935fbe44740f33eb4ca3bbaf71a73c504e1178c0ea345306b54"
     },
     {
@@ -41,7 +41,7 @@
     },
     {
       "archive_entry": "run-1.rar",
-      "source_path": "/Users/charter80/Library/Containers/com.tencent.xinWeChat/Data/Documents/xwechat_files/wxid_3082qse6dpiu22_806e/msg/file/2026-11/run-1.rar",
+      "source_path": "run-1.rar",
       "sha256": "a4447903692bda94fde1c255cdcd1b7e1d575367b510c1e64f6a0bbe52c6ebe4"
     }
   ],
