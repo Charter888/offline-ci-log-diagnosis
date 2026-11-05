@@ -12,10 +12,11 @@ completed work; team execution does not imply another member's personal review.
 - [x] Review and accept first-run scoring and the revised reports/advice; archive original results, separate development retests and the three-classmate comparison in the [evaluation archive](evidence/evaluation-20261104/README.md). AI-assisted analysis and its limits remain disclosed.
 - [x] Draft the report's evaluation section and update README with results and limitations; final team review is still required.
 - [x] Execute fresh-extraction checks on the unit server: setup/test/demo exit 0, 94 tests, both 6/6 demo checks and 222 unchanged source files. Preserve both attempts in the [server record](evidence/unit-server-20261105/README.md).
+- [x] Personally check six Bash/interface groups on application version `3e6b3d6`: original LF references, ANSI/CR/sections, spaced paths and cross-directory CLI/input preservation, invalid inputs, unknown-stage attribution without the hint, and ordinary output following a traceback. Accept the scoped results, including small adjacent surplus evidence; see the [review](real-observation.md#tai-bash-and-interface-review--5-november-2026).
 
 ## Remaining
 
-- [ ] Complete and record the outstanding Bash/interface peer review with Ian and Jason, including input preservation, paths, status attribution and traceback boundaries. Automated tests and MR approval alone do not document this personal check.
+- [ ] Close the remaining team boundary review with Ian and Jason: malformed/truncated markers, other uncertain-status combinations and chained/multiline exception boundaries. The six check groups above are complete; Tai-owned changes still need a non-owner checker.
 - [ ] With the team, finish and check report Sections 2, 4 and 5, contribution details and the evaluation interpretation. Correct the acceptance-test activity's stage to Verify and reconcile significant AI activities with actual non-owner checks and Accepted/Modified/Rejected decisions.
 - [ ] Record the personal on-camera contribution for the <=5-minute team video; complete individual FeedbackFruits.
 - [ ] Check the final committed ZIP and submission contents against the verified source and README; repeat server verification if application/setup behaviour changes. The tested candidate is not the final submission ZIP.

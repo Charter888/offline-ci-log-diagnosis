@@ -1,0 +1,15 @@
+LOG_ORIGIN=local_reproduction
+Section markers are simulated; command output and exit status are captured from local execution.
+[0Ksection_start:1792128666:prepare[0Kprepare
+Preparing CSV report project
+Python 3.12.14
+[0Ksection_end:1792128666:prepare[0K
+[0Ksection_start:1792128666:install[0Kinstall
+No external application dependencies are required.
+[0Ksection_end:1792128666:install[0K
+[0Ksection_start:1792128666:test[0Ktest
+[0Ksection_end:1792128666:test[0K
+[0Ksection_start:1792128666:cleanup[0Kcleanup
+Temporary workspace cleanup follows.
+[0Ksection_end:1792128666:cleanup[0K
+ERROR: Job failed: exit code 7

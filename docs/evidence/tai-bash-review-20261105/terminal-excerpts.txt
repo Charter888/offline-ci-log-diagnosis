@@ -1,0 +1,95 @@
+Tai Chen's Bash/interface checks, 5 November 2026
+Reviewed source: 3e6b3d6d6b7909d9b772ab12900213fde32fea0e
+
+Transcribed from terminal output supplied by Tai in chat, grouped by check.
+This file is not a contemporaneously captured combined shell transcript.
+The formatting fixture and full diagnostic report are copied from his existing
+local files. Tai personally compared the outputs and reported all four groups
+of checks passing. This is a development review, not a new held-out trial.
+
+1. Original LF references
+Command: nl -ba docs/evidence/obs-002/raw/missing_input.log | sed -n '12p;18p;28p'
+12: $ python -m unittest discover -s tests -v
+18: Traceback (most recent call last):
+28: FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
+Command: bash scripts/normalise_log.sh docs/evidence/obs-002/raw/missing_input.log | sed -n '12p;18p;28p'
+12	line		$ python -m unittest discover -s tests -v
+18	line		Traceback (most recent call last):
+28	line		FileNotFoundError: [Errno 2] No such file or directory: '/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/work/case.BVFTir/data/items.csv'
+
+2. ANSI, CR and section formatting
+Input: formatting-input.log (AI-provided formatting test text, not job output).
+Original display through nl -ba followed by cat -v:
+1: before
+2: ^[[0Ksection_start:123:test[collapsed=true]^M^[[0KRunning tests
+3: ^[[31mTraceback (most recent call last):^[[0m
+4: progress 10%^Mprogress 100%
+Normaliser output:
+1	line		before
+2	section_start	test	Running tests
+3	line		Traceback (most recent call last):
+4	line		progress 100%
+
+3. Cross-directory invocation and input preservation
+Tai copied the existing OBS-002 missing-input log to a path containing spaces,
+saved its SHA-256, and invoked triage.sh from /private/tmp:
+bash "$project_dir/scripts/triage.sh" "$review_dir/missing input.log" > "$review_dir/triage.report.txt"
+triage exit: 0
+Full report: missing-input.report.txt
+Original pre-run hash file: original-input.sha256 (retains its original local path).
+shasum -a 256 -c "$review_dir/input.sha256" output:
+/Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/missing input.log: OK
+The copied input is byte-identical to docs/evidence/obs-002/raw/missing_input.log.
+
+4. Invalid inputs
+Command: bash scripts/triage.sh "$review_dir/not-present.log"
+Invalid input: expected a readable, nonempty regular log file.
+missing exit: 2
+Command: bash scripts/triage.sh "$review_dir"
+Invalid input: expected a readable, nonempty regular log file.
+directory exit: 2
+Preparation: : > "$review_dir/empty.log"
+Command: bash scripts/triage.sh "$review_dir/empty.log"
+Invalid input: expected a readable, nonempty regular log file.
+empty exit: 2
+Tai confirmed no Outcome/Category/Stage/Command fields were emitted in these
+three checks. stdout and stderr were not captured separately.
+
+5. Unknown stage without the authored status hint
+Input: unknown-without-hint.log, the existing OBS-002 unknown log with only
+"Command exited with status 7 without diagnostic details." removed.
+Command: bash scripts/triage.sh "$review_dir/unknown without hint.log"
+The following report is transcribed from Tai's supplied terminal output;
+no separately saved report file was available for this check.
+Log: /Users/charter80/Documents/FIT2109 Group/Assignment code/artifacts/manual-review/format.I3WcYR/unknown without hint.log
+Outcome: failed
+Category: unknown
+Stage: unknown
+Command: unknown
+Evidence:
+L1: LOG_ORIGIN=local_reproduction
+L2: Section markers are simulated; command output and exit status are captured from local execution.
+L3: prepare
+L5: Python 3.12.14
+L7: install
+L8: No external application dependencies are required.
+L12: cleanup
+L13: Temporary workspace cleanup follows.
+L15: ERROR: Job failed: exit code 7
+Next check: Obtain the failing command echo and detailed command output, or rerun with tracing if needed. Check unsupported errors against source or configuration before assigning a cause.
+Limitations: The job failed, but its summary does not identify a supported cause.
+triage exit: 0
+Tai confirmed that section markers alone did not establish a failed stage.
+
+6. Ordinary output following a traceback
+Preparation: awk '{print} NR==28 {print "Report generation skipped."}' docs/evidence/obs-002/raw/missing_input.log > "$review_dir/traceback follow-up.log"
+Command: bash scripts/triage.sh "$review_dir/traceback follow-up.log" > "$review_dir/traceback follow-up.report.txt"
+triage exit: 0
+Original local files copied as traceback-follow-up.log and
+traceback-follow-up.report.txt. Tai confirmed unchanged diagnosis, complete
+traceback L18-L28 and final status shifted from L38 to L39. Evidence also
+contains L29 "Report generation skipped." and L30 blank. He accepted this
+small adjacent surplus as not impairing clarity or required evidence.
+These transformed familiar logs are development inputs, not fresh job runs.
+Documentation-only edits were present on TaiChen-bash-review for the later
+check; application scripts and tests remained at source version 3e6b3d6.
