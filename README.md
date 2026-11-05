@@ -8,7 +8,7 @@ bash scripts/test.sh
 bash scripts/demo.sh
 ```
 
-Expected result: the tests pass, and the demonstration runs all six scenarios and displays each diagnosis, including its evidence and next check. It then prints six `PASS` results and:
+Expected result: all 94 development tests pass, and the demonstration runs all six scenarios and displays each diagnosis, including its evidence and next check. It then prints six `PASS` results and:
 
 ```text
 Scenario checks: 6/6 passed.
@@ -61,7 +61,26 @@ Unknown means the available evidence does not justify one supported diagnosis. T
 A later command with shell control operators remains unconfirmed even if its output says `Command exited with status 0`; punctuation inside quoted arguments does not by itself make a command compound.
 Inputs must be nonempty readable UTF-8 text files; directories and binary/NUL-containing inputs are rejected. Quote paths containing spaces.
 
-The six archived logs and new regression cases are development inputs. Their checks do not replace the proposal's independent held-out evaluation or manual-versus-tool study.
+The six archived scenario logs and regression cases are development inputs. The separate first-run evaluation and participant comparison are recorded below.
+
+## Recorded Evaluation
+
+The [eight-step evidence archive](docs/evidence/evaluation-20261104/README.md) contains the twelve new evaluation logs, Ian-reviewed answers, original reports, scoring, separate development retests and participant records. English reading copies preserve the recorded answers and scores; exact original source records are sealed separately with checksums.
+
+Jason's first run (`7dbfafe`, Python 3.12.16) classified supported failures in 8/8 cases, healthy cases in 2/2 and unknown cases in 2/2, meeting the separate proposal targets. Outcome, Stage and Command were correct in all twelve reports. All 114 cited lines were accurate, but only 54/77 required lines were cited: complete evidence coverage was 0/12 reports and next checks scored 9/12. These original results are retained.
+
+After the evidence and next-check fixes, development retests covered 77/77 required lines in 12/12 reports, with 181/181 accurate citations, and the three deficient suggestions were revised and accepted by Tai. These retests used disclosed inputs and are not new independent held-out evaluations.
+
+Three external classmates completed 36 tasks using the corrected version (`0bcd6a4`):
+
+| Measure | Manual (18 tasks) | Tool-assisted (18 tasks) |
+| --- | --- | --- |
+| Mean time per task | 63.72 s | 48.06 s |
+| Category correct | 18/18 | 18/18 |
+| All four core fields correct, strict | 16/18 | 18/18 |
+| Predefined four-part evidence complete | 8/18 | 17/18 |
+
+The observed mean time reduction was 15.67 seconds (24.59%). This small descriptive study involved three participants, method orders split 2:1 and short controlled logs already used to improve the tool. It does not establish a general productivity gain or improved classification accuracy. Four-part evidence completeness differs from full required-line-list coverage; see the [comparison and limitations](docs/evidence/evaluation-20261104/trials/comparison.md) for definitions and scoring details.
 
 ## Run the Application Normally
 
@@ -109,7 +128,7 @@ Implementation prioritises techniques taught in the unit, using the Python stand
 | Course content | Role in this project | Current status |
 | --- | --- | --- |
 | Weeks 1–2: Bash, redirection, conditions, loops, exit status, and quoting | Copy isolated scenarios, organise stages, skip later steps after failure, and capture logs and exit codes | Implemented |
-| Week 10: Data Wrangling, including input inspection, extraction, transformation, and summarisation | Bash normalisation and section extraction followed by Python evidence grouping and contextual classification | Implemented; independent evaluation remains pending |
+| Week 10: Data Wrangling, including input inspection, extraction, transformation, and summarisation | Bash normalisation and section extraction followed by Python evidence grouping and contextual classification | Implemented; first-run evaluation and separate development retests archived |
 | Week 8: Automated testing with `unittest` and regression checks | Verify scenarios, analyser rules and Bash-to-Python integration with scripts/test.sh | Development tests implemented; GitLab runner execution out of scope |
 | Week 6: `venv` and reproducible environments | Create a project environment with Python 3.12 and exclude locally generated environment files | Implemented |
 | Weeks 4–5: Git branches, merge requests, and review | Record each member's actual development and independent review | Branch/MR workflow established; member contributions and peer reviews continue |
@@ -121,12 +140,33 @@ The CSV application is the project being diagnosed; its data processing does not
 
 No course GitLab runner is provided. Run setup, tests and the demonstration locally with Bash and Python 3.12 in a virtual environment.
 Scenario logs capture real command output and exit statuses; only GitLab section formatting and final status text are simulated. Section markers follow the [documented GitLab format](https://docs.gitlab.com/ci/jobs/job_logs/#create-custom-collapsible-sections).
-`.gitlab-ci.yml` permits only UI-triggered pipelines; GitLab runner execution and compatibility testing are outside the project scope. Final clean-extraction verification on the unit server remains required.
+`.gitlab-ci.yml` permits only UI-triggered pipelines; GitLab runner execution and compatibility testing are outside the project scope. Candidate clean-extraction verification on the unit server is recorded below.
+
+## Clean-Extraction Verification on the Unit Server
+
+Use the non-Docker route: Bash and Python 3.12 in a fresh virtual environment. The project has no third-party Python dependencies; setup uses `requirements.txt` with package indexes disabled. No system packages, fixed ports or files from another checkout are required.
+
+Copy the project ZIP to the unit server and extract it into a new directory, without copying an existing `.venv/` or `artifacts/`. For a ZIP whose repository files are at its root, run:
+
+```bash
+verification_dir=$(mktemp -d "$PWD/fit2109-check.XXXXXX")
+python3.12 -m zipfile -e project.zip "$verification_dir"
+cd "$verification_dir"
+bash scripts/setup.sh
+bash scripts/test.sh
+bash scripts/demo.sh
+```
+
+If necessary, select the server's Python 3.12 executable with `TRIAGE_PYTHON=/absolute/path/to/python3.12 bash scripts/setup.sh`. Apply this override to setup only; subsequent commands should select the project's new `.venv`. Expected results are 94 passing tests and both 6/6 demo summaries. Record the archive SHA-256, source revision, server environment, exact commands, complete output and command exit statuses. Fault-scenario job failures are expected; setup, test and demo must themselves exit zero.
+
+On 5 November 2026, Tai ran the candidate ZIP on `fit2109s2.rep.monash.edu` (Linux, Python 3.12.3). Setup, all 94 tests and both 6/6 demo checks passed with exit status 0; all 222 packaged source files were unchanged. The first capture-wrapper run kept forcing the system interpreter after setup and failed three tests because that interpreter lacked pip. Correcting the wrapper's interpreter selection allowed the unchanged project to pass from another fresh extraction. Both attempts, their hashes and the exact README used are preserved in the [verification record](docs/evidence/unit-server-20261105/README.md).
+
+The tested candidate used committed application code from `be34a7f` plus a README-only overlay; it is distinct from the final submission ZIP. Preserve this source identity when packaging the final committed project, and repeat verification if application code or setup instructions change.
 
 ## Complete Team Observations
 
 Follow the [observation instructions](docs/real-observation.md): inspect the saved local execution logs, record actual member investigation, and have another member independently reproduce and verify the result.
-OBS-002 preserves six controlled local cases. Tai has completed manual, untimed log investigation of the healthy, missing-input and assertion-failure cases, and Jason has completed member verification of those three cases. The completed checks verified command outcomes, diagnostic evidence, the two controlled failure causes and source preservation. The reporting requirements are design choices informed by these checks and AI-assisted planning. The analyser was added after these observations; independent comparative evaluation remains pending and no analyser benefit has been measured. The observation route uses local execution; GitLab runner execution is outside scope. Final clean-extraction verification on the unit server is still required.
+OBS-002 preserves six controlled local cases. Tai's original untimed investigation and Jason's reproduction checks covered the healthy, missing-input and assertion-failure cases, including command outcomes, evidence, the controlled causes and source preservation. The analyser was added afterwards; the later twelve-case evaluation, three-classmate comparison and candidate unit-server checks are recorded separately above. GitLab runner execution is outside scope.
 For failures encountered during development, record the original command, log, verified cause, and investigation process.
 Keep injected faults labelled as injected; do not describe them as incidents the team previously encountered.
 Record observations in [the observation record](docs/real-observation.md) and have another member check them.
@@ -147,6 +187,8 @@ src/                      Deterministic Python evidence grouping, diagnosis and 
 docs/scenario.md          Scenario description
 docs/real-observation.md  Actual team observation record
 docs/evidence/obs-002/    Preserved local logs, exit statuses and execution provenance
+docs/evidence/evaluation-20261104/  First-run evaluation, development retests and participant comparison
+docs/evidence/unit-server-20261105/  Original server failure, wrapper correction and successful fresh-extraction run
 docs/ai-use.md            AI assistance and human verification status
 artifacts/                Generated logs and temporary files, excluded from Git
 ```
