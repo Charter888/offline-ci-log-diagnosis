@@ -3,6 +3,26 @@
 Each record represents an actual observation. Retain project, commit, and job provenance, and clearly identify injected faults.
 OBS-002 records completed local command execution; OBS-001 retains a historical runner-availability inspection, excluded from pain-point validation. Tai has completed manual, untimed log investigation of three cases. Jason has completed verification and final decisions for all three: healthy, missing input and assertion failure. His checks include fresh execution of each case, source inspection of both failures, calculation for the assertion case and original-file preservation checks for missing input. Actual execution alone does not establish a developer pain point or improvement from the future analyser.
 
+## Consolidated review — Group A — 5 November 2026
+
+- Reviewer/operator: Tai Chen. Application code: `d87c3c5`; branch `TaiChen-consolidated-review` had documentation-only edits. Tai executed the commands, compared outputs with the referenced development tests/source and supplied his decisions. ChatGPT supplied the commands/fixture harness and consolidated the record. The eight fixtures reproduce existing tests; they are not new job executions or held-out inputs.
+- Shared execution: Tai reported setup exit 0. Captured output records all 94 tests passing in 5.122s, test/demo exit 0 and both 6/6 demo summaries. He additionally reported 35 regression tests passing without skips; no separate invocation/log was supplied for that subset. The captured full-suite result remains the primary automated record.
+- Evidence: [eight inputs and reports](evidence/consolidated-review-20261105/group-a/), [shared test/demo output and six fresh scenarios](evidence/consolidated-review-20261105/shared-run/), [session provenance](evidence/consolidated-review-20261105/session.json) and [checksums](evidence/consolidated-review-20261105/SHA256SUMS.txt). Original files were copied byte-for-byte; outputs and source references match Tai's supplied results. Setup and individual CLI exit statuses are attributed to his terminal output, not fabricated exit files.
+
+| Development case | Tai's finding and accepted behaviour |
+|---|---|
+| malformed-marker | Final failure remains known; category/stage/command are unknown. The invalid timestamp cannot establish install context. Tai checked the context reset and unreliable-context limitation. |
+| truncated | Outcome/category are unknown without a final status. A valid test marker, unittest command and complete observed exception remain available as context/evidence. Both missing-completion limitations are present. |
+| chained | Both exceptions, traceback segments and the connecting phrase remain one import failure in test context. Tai checked the chain flag and final-exception classification. |
+| assertion-diff | The +/- differences remain evidence for a test assertion. The unittest command is retained; the plus line is not a command prompt. |
+| echoed-error | A literal echo of pip-error text is excluded as a failure signal; the completed job remains success. |
+| later-command | The final job fails, but its cause/command remain unknown; an earlier tolerated missing-file exception is not assigned to the later command. |
+| confirmed-cleanup | An eligible cleanup command with explicit status 0 and no conflicting error leaves the original unittest missing-file diagnosis intact. |
+| unconfirmed-cleanup | Printed completion text alone does not confirm a command exit. Final failure stays known while category/stage/command become unknown, retaining the earlier exception evidence. |
+
+- Decision: **Accepted for Group A's exercised behaviours.** Tai explicitly accepted the cleanup distinction and reported no defect requiring a fix. All eight supplied CLI invocations returned 0, meaning a report was generated; their job outcomes remain separate.
+- Scope: This checks Jason/Ian-owned rule behaviour after integration. It does not establish earlier pre-merge review or a complete code audit. Tai's `f007a48`, evidence/next-check patches, acceptance/demo work and evaluation interpretation still require the non-owner checks in B-E. Neither the shared run nor this acceptance completes B-E on another member's behalf.
+
 ## Tai Bash and interface review — 5 November 2026
 
 - Reviewer and version: Tai Chen executed the commands locally against application code `3e6b3d6` and supplied terminal output and his own findings. Initial checks used a clean checkout; later documentation-only edits on `TaiChen-bash-review` did not change the application/scripts/tests. ChatGPT supplied the commands and formatting variants and consolidated this record; it did not execute these checks for Tai.
